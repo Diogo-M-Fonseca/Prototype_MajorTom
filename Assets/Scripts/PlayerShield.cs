@@ -9,7 +9,7 @@ public class PlayerShield : MonoBehaviour
     private float _max;
     private float _remaining;
 
-    public event Action<float, float> Changed;
+    public event Action<float, float> OnChanged;
 
     public bool IsActive => _current > 0f && _remaining > 0f;
     public float Current => _current;
@@ -61,6 +61,6 @@ public class PlayerShield : MonoBehaviour
         if (_visual != null)
             _visual.SetActive(IsActive);
 
-        Changed?.Invoke(_current, _max);
+        OnChanged?.Invoke(_current, _max);
     }
 }

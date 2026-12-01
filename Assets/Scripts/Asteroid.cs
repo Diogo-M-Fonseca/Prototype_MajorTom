@@ -32,7 +32,7 @@ public class Asteroid : MonoBehaviour, IDamageable
     private bool _isBroken;
     private bool _isPooledFragment;
 
-    public event System.Action Damaged;
+    public event System.Action OnDamaged;
 
     private AsteroidPool Pool => _field != null && _field.Pool != null ? _field.Pool : _pool;
     private int FragmentGenerations => _field != null ? _field.FragmentGenerations : _fragmentGenerations;
@@ -93,7 +93,7 @@ public class Asteroid : MonoBehaviour, IDamageable
             return;
 
         _health -= damage;
-        Damaged?.Invoke();
+        OnDamaged?.Invoke();
 
         if (_health <= 0f)
             Break();

@@ -13,8 +13,8 @@ public class ShipBoost : MonoBehaviour
     private float _remaining;
     private float _intensity;
 
-    public event Action Started;
-    public event Action Ended;
+    public event Action OnStarted;
+    public event Action OnEnded;
 
     public bool IsActive => _remaining > 0f;
     public float Intensity => _intensity;
@@ -43,7 +43,7 @@ public class ShipBoost : MonoBehaviour
         _remaining = Mathf.Max(0.01f, duration);
 
         if (!wasActive)
-            Started?.Invoke();
+            OnStarted?.Invoke();
     }
 
     private void Update()
@@ -57,7 +57,7 @@ public class ShipBoost : MonoBehaviour
             if (_remaining <= 0f)
             {
                 _remaining = 0f;
-                Ended?.Invoke();
+                OnEnded?.Invoke();
             }
         }
 

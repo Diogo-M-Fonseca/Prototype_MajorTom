@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: FlockEnemy_Close
   m_EditorClassIdentifier: Assembly-CSharp::TargetDistanceCondition
   _mode: 0
-  _distance: 40
+  _distance: 80

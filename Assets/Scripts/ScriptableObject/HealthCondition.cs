@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/AI/Conditions/Health")]
+[CreateAssetMenu(menuName = "Game/AI/Conditions/Health")]
 public class HealthCondition : StateCondition
 {
     [SerializeField] private ComparisonMode _mode = ComparisonMode.Below;
@@ -11,5 +11,5 @@ public class HealthCondition : StateCondition
     {
         return Compare(context.HealthFraction, _mode, _fraction);
     }
-    
+
 }

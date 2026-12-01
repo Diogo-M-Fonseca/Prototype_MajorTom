@@ -4,61 +4,61 @@ using UnityEngine;
 public class WeaponManager : MonoBehaviour
 {
     [Header("Weapon Slots")]
-    [SerializeField] private WeaponData[] weaponSlots;
+    [SerializeField] private WeaponData[] _weaponSlots;
 
     [Header("References")]
-    [SerializeField] private Transform firingPoint;
-    [SerializeField] private ProjectilePool projectilePool;
-    [SerializeField] private AudioSource audioSource;
-    [SerializeField] private Behaviour movementController;
-    [SerializeField] private LaserBeam laserBeam;
+    [SerializeField] private Transform _firingPoint;
+    [SerializeField] private ProjectilePool _projectilePool;
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private Behaviour _movementController;
+    [SerializeField] private LaserBeam _laserBeam;
 
-    private Weapon[] weapons;
-    private int selectedSlotIndex = -1;
-    private bool hasBeenEnabled;
-    private Rigidbody shipBody;
-    private ShipBoost shipBoost;
-    private SpaceshipController ship;
+    private Weapon[] _weapons;
+    private int _selectedSlotIndex = -1;
+    private bool _hasBeenEnabled;
+    private Rigidbody _shipBody;
+    private ShipBoost _shipBoost;
+    private SpaceshipController _ship;
 
-    public Transform FiringPoint => firingPoint;
+    public Transform FiringPoint => _firingPoint;
 
-    public Vector3 ShooterVelocity => shipBody != null ? shipBody.linearVelocity : Vector3.zero;
-    public float SpeedMultiplier => shipBoost != null ? shipBoost.CurrentMultiplier : 1f;
+    public Vector3 ShooterVelocity => _shipBody != null ? _shipBody.linearVelocity : Vector3.zero;
+    public float SpeedMultiplier => _shipBoost != null ? _shipBoost.CurrentMultiplier : 1f;
 
     public Weapon CurrentWeapon =>
-        selectedSlotIndex >= 0 ? weapons[selectedSlotIndex] : null;
+        _selectedSlotIndex >= 0 ? _weapons[_selectedSlotIndex] : null;
 
-    public int SelectedSlotIndex => selectedSlotIndex;
-    public int SlotCount => weapons.Length;
+    public int SelectedSlotIndex => _selectedSlotIndex;
+    public int SlotCount => _weapons.Length;
 
     public Weapon GetWeapon(int slotIndex)
     {
-        if (weapons == null || slotIndex < 0 || slotIndex >= weapons.Length)
+        if (_weapons == null || slotIndex < 0 || slotIndex >= _weapons.Length)
             return null;
 
-        return weapons[slotIndex];
+        return _weapons[slotIndex];
     }
 
     public event Action<Weapon> OnSelectedWeaponChanged;
 
     private void Awake()
     {
-        shipBody = GetComponentInParent<Rigidbody>();
-        if (shipBody == null && firingPoint != null)
-            shipBody = firingPoint.GetComponentInParent<Rigidbody>();
+        _shipBody = GetComponentInParent<Rigidbody>();
+        if (_shipBody == null && _firingPoint != null)
+            _shipBody = _firingPoint.GetComponentInParent<Rigidbody>();
 
-        Transform shipRoot = shipBody != null ? shipBody.transform : transform.root;
-        shipBoost = shipRoot.GetComponentInChildren<ShipBoost>();
-        ship = shipRoot.GetComponentInParent<SpaceshipController>();
-        if (ship == null)
-            ship = shipRoot.GetComponentInChildren<SpaceshipController>();
+        Transform shipRoot = _shipBody != null ? _shipBody.transform : transform.root;
+        _shipBoost = shipRoot.GetComponentInChildren<ShipBoost>();
+        _ship = shipRoot.GetComponentInParent<SpaceshipController>();
+        if (_ship == null)
+            _ship = shipRoot.GetComponentInChildren<SpaceshipController>();
 
         InitializeWeapons();
     }
 
     private void Update()
     {
-        foreach (Weapon weapon in weapons)
+        foreach (Weapon weapon in _weapons)
         {
             weapon?.Tick(Time.deltaTime);
         }
@@ -66,10 +66,10 @@ public class WeaponManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (hasBeenEnabled)
+        if (_hasBeenEnabled)
             CurrentWeapon?.Equip();
 
-        hasBeenEnabled = true;
+        _hasBeenEnabled = true;
     }
 
     private void OnDisable()
@@ -79,23 +79,23 @@ public class WeaponManager : MonoBehaviour
 
     private void InitializeWeapons()
     {
-        weapons = new Weapon[weaponSlots.Length];
+        _weapons = new Weapon[_weaponSlots.Length];
 
         WeaponContext context = new WeaponContext(
-            firingPoint,
+            _firingPoint,
             this,
-            projectilePool,
-            audioSource,
-            laserBeam,
+            _projectilePool,
+            _audioSource,
+            _laserBeam,
             SetMovementLocked,
             () => ShooterVelocity,
             () => SpeedMultiplier,
             SetMovementLimit
         );
 
-        for (int i = 0; i < weaponSlots.Length; i++)
+        for (int i = 0; i < _weaponSlots.Length; i++)
         {
-            WeaponData data = weaponSlots[i];
+            WeaponData data = _weaponSlots[i];
 
             if (data == null)
                 continue;
@@ -110,12 +110,12 @@ public class WeaponManager : MonoBehaviour
                 continue;
             }
 
-            weapons[i] = new Weapon(data, context);
+            _weapons[i] = new Weapon(data, context);
         }
 
-        for (int i = 0; i < weapons.Length; i++)
+        for (int i = 0; i < _weapons.Length; i++)
         {
-            if (weapons[i] != null)
+            if (_weapons[i] != null)
             {
                 SelectSlot(i);
                 break;
@@ -135,17 +135,17 @@ public class WeaponManager : MonoBehaviour
 
     public void SelectSlot(int slotIndex)
     {
-        if (slotIndex < 0 || slotIndex >= weapons.Length)
+        if (slotIndex < 0 || slotIndex >= _weapons.Length)
             return;
 
-        Weapon newWeapon = weapons[slotIndex];
+        Weapon newWeapon = _weapons[slotIndex];
 
-        if (newWeapon == null || slotIndex == selectedSlotIndex)
+        if (newWeapon == null || slotIndex == _selectedSlotIndex)
             return;
 
         CurrentWeapon?.Unequip();
 
-        selectedSlotIndex = slotIndex;
+        _selectedSlotIndex = slotIndex;
 
         CurrentWeapon.Equip();
 
@@ -154,16 +154,16 @@ public class WeaponManager : MonoBehaviour
 
     private void SelectRelativeWeapon(int direction)
     {
-        if (weapons.Length <= 1)
+        if (_weapons.Length <= 1)
             return;
 
-        for (int i = 1; i <= weapons.Length; i++)
+        for (int i = 1; i <= _weapons.Length; i++)
         {
             int nextIndex =
-                (selectedSlotIndex + direction * i + weapons.Length)
-                % weapons.Length;
+                (_selectedSlotIndex + direction * i + _weapons.Length)
+                % _weapons.Length;
 
-            if (weapons[nextIndex] != null)
+            if (_weapons[nextIndex] != null)
             {
                 SelectSlot(nextIndex);
                 return;
@@ -173,18 +173,18 @@ public class WeaponManager : MonoBehaviour
 
     private void SetMovementLimit(float speedFraction, float turnScale)
     {
-        if (ship == null)
+        if (_ship == null)
             return;
 
         if (speedFraction >= 0.999f && turnScale >= 0.999f)
-            ship.ClearMovementLimit();
+            _ship.ClearMovementLimit();
         else
-            ship.SetMovementLimit(speedFraction, turnScale);
+            _ship.SetMovementLimit(speedFraction, turnScale);
     }
 
     private void SetMovementLocked(bool locked)
     {
-        if (movementController != null)
-            movementController.enabled = !locked;
+        if (_movementController != null)
+            _movementController.enabled = !locked;
     }
 }

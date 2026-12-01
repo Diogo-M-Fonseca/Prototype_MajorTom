@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "ShipStats", menuName = "ScriptableObjects/ShipStats")]
+[CreateAssetMenu(fileName = "ShipStats", menuName = "Game/Ships/Ship Stats")]
 public class ShipStats : ScriptableObject
 {
     [SerializeField] private float _maxHealth = 100f;

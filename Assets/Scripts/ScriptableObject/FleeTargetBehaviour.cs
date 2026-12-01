@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/Steering/Flee Target")]
+[CreateAssetMenu(menuName = "Game/AI/Steering/Flee Target")]
 public class FleeTargetBehaviour : SteeringBehaviour
 {
     public override Vector3 Calculate(in SteeringContext context)

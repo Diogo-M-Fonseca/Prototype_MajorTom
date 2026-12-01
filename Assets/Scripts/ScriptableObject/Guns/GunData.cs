@@ -1,25 +1,27 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 
-[CreateAssetMenu(fileName = "NewGun", menuName = "ScriptableObjects/New Gun")]
+[CreateAssetMenu(fileName = "NewGun", menuName = "Game/Weapons/Gun Data")]
 public class GunData : ScriptableObject
 {
     [Header("Gun Info")]
-    [SerializeField] private string gunName;
+    [FormerlySerializedAs("gunName")]
+    [SerializeField] private string _gunName;
 
     [Header("Gun Stats")]
-    [SerializeField] private float damage;
-    [SerializeField] private float fireRate;
-    [SerializeField] private float projectileSpeed;
-    [SerializeField] private float range;
-    [SerializeField] private int maxAmmo;
-    [SerializeField] private float reloadDuration;
+    [SerializeField] private float _damage;
+    [SerializeField] private float _fireRate;
+    [SerializeField] private float _projectileSpeed;
+    [SerializeField] private float _range;
+    [SerializeField] private int _maxAmmo;
+    [SerializeField] private float _reloadDuration;
 
-    public string GunName => gunName;
-    public float Damage => damage;
-    public float FireRate => fireRate;
-    public float ProjectileSpeed => projectileSpeed;
-    public float Range => range;
-    public int MaxAmmo => maxAmmo;
-    public float ReloadDuration => reloadDuration;
+    public string GunName => _gunName;
+    public float Damage => _damage;
+    public float FireRate => _fireRate;
+    public float ProjectileSpeed => _projectileSpeed;
+    public float Range => _range;
+    public int MaxAmmo => _maxAmmo;
+    public float ReloadDuration => _reloadDuration;
 }

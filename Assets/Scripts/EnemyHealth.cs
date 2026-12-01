@@ -1,34 +1,38 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
     [Header("Stats")]
-    [SerializeField] private ShipStats stats;
+    [SerializeField] private ShipStats _stats;
 
     [Header("Score")]
-    [SerializeField, Min(0)] private int scoreValue = 10;
-    [SerializeField] private ScoreManager scoreManager;
+    [SerializeField, Min(0)] private int _scoreValue = 10;
+    [FormerlySerializedAs("scoreManager")]
+    [SerializeField] private ScoreManager _scoreManager;
 
     [Header("Audio")]
-    [SerializeField] private AudioClip deathClip;
+    [FormerlySerializedAs("deathClip")]
+    [SerializeField] private AudioClip _deathClip;
 
     private float _currentHealth;
     private bool _isDead;
 
-    public event System.Action Damaged;
+    public event System.Action OnDamaged;
+    public event System.Action OnDied;
 
     public float HealthFraction =>
-        stats != null && stats.MaxHealth > 0f ? Mathf.Clamp01(_currentHealth / stats.MaxHealth) : 1f;
+        _stats != null && _stats.MaxHealth > 0f ? Mathf.Clamp01(_currentHealth / _stats.MaxHealth) : 1f;
 
     private void Awake()
     {
-        if (stats == null)
+        if (_stats == null)
         {
             Debug.LogError($"{name}: falta o ShipStats.", this);
             return;
         }
 
-        _currentHealth = stats.MaxHealth;
+        _currentHealth = _stats.MaxHealth;
     }
 
     public void TakeDamage(float damage)
@@ -37,7 +41,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             return;
 
         _currentHealth -= damage;
-        Damaged?.Invoke();
+        OnDamaged?.Invoke();
 
         if (_currentHealth <= 0f)
         {
@@ -52,14 +56,16 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         _isDead = true;
 
-        if (scoreManager != null)
+        OnDied?.Invoke();
+
+        if (_scoreManager != null)
         {
-            scoreManager.AddScore(scoreValue);
+            _scoreManager.AddScore(_scoreValue);
         }
 
-        if (deathClip != null)
+        if (_deathClip != null)
         {
-            AudioSource.PlayClipAtPoint(deathClip, transform.position);
+            AudioSource.PlayClipAtPoint(_deathClip, transform.position);
         }
 
         Destroy(gameObject);

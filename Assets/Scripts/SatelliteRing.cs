@@ -46,7 +46,6 @@ public class SatelliteRing : MonoBehaviour
 
         if (boost == null)
         {
-            Debug.Log($"{name}: '{other.name}' entrou mas nao tem ShipBoost (root: '{root.name}').", this); // TEMP
             return;
         }
 
@@ -56,8 +55,6 @@ public class SatelliteRing : MonoBehaviour
         {
             shield = root.GetComponentInChildren<PlayerShield>();
         }
-
-        Debug.Log($"{name}: boost ativado em '{boost.name}'.", this); // TEMP
 
         OnPlayerPassed(boost, shield, boost.transform.position);
     }

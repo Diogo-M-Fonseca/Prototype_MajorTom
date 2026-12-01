@@ -1,55 +1,57 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class CameraFollow : MonoBehaviour
 {
     [SerializeField]
-    Transform target;
+    Transform _target;
 
     [SerializeField]
-    bool invertForward = true;
+    bool _invertForward = true;
 
     [SerializeField, Min(0f)]
-    float distance = 10f;
+    float _distance = 10f;
 
     [SerializeField]
-    float height = 3f;
+    float _height = 3f;
 
     [SerializeField, Min(0f)]
-    float lookAheadDistance = 15f;
+    float _lookAheadDistance = 15f;
 
     [SerializeField, Min(0.01f)]
-    float positionSmoothTime = 0.08f;
+    float _positionSmoothTime = 0.08f;
 
     [SerializeField, Min(0.1f)]
-    float rotationSharpness = 8f;
+    float _rotationSharpness = 8f;
 
     [Header("Target Focus")]
-    [Tooltip(
-        "Quanto a nave do player pode afastar-se do centro do ecrã ao focar um alvo, "
-            + "como fração do meio-FOV vertical. 0.7 = a nave nunca passa dos 70% até à borda."
-    )]
+    [Tooltip("Quanto a nave do player pode afastar-se do centro do ecrã ao focar um alvo, " + "como fração do meio-FOV vertical. 0.7 = a nave nunca passa dos 70% até à borda.")]
     [SerializeField, Range(0.1f, 0.95f)]
-    float shipSafeZone = 0.7f;
+    float _shipSafeZone = 0.7f;
 
-    Vector3 posVelocity;
-    Camera cam;
+    Vector3 _posVelocity;
+    Camera _cam;
 
     public float ExtraDistance { get; set; }
 
-    /// <summary>Alvo para onde a câmara roda (parcialmente). Null = comportamento normal.</summary>
+    /// <summary>
+    /// Alvo para onde a câmara roda (parcialmente). Null = comportamento normal.
+    /// </summary>
     public Transform FocusTarget { get; set; }
 
-    /// <summary>0 = ignora o alvo, 1 = olha diretamente para o alvo.</summary>
+    /// <summary>
+    /// 0 = ignora o alvo, 1 = olha diretamente para o alvo.
+    /// </summary>
     public float FocusBlend { get; set; } = 0.5f;
 
     void Awake()
     {
-        cam = GetComponent<Camera>();
+        _cam = GetComponent<Camera>();
     }
 
     void Start()
     {
-        if (target == null)
+        if (_target == null)
         {
             enabled = false;
             return;
@@ -57,13 +59,13 @@ public class CameraFollow : MonoBehaviour
         SnapToTarget();
     }
 
-    Vector3 Forward => target.forward * (invertForward ? -1f : 1f);
+    Vector3 Forward => _target.forward * (_invertForward ? -1f : 1f);
 
-    Vector3 DesiredPosition => target.position - Forward * (distance + ExtraDistance) + target.up * height;
+    Vector3 DesiredPosition => _target.position - Forward * (_distance + ExtraDistance) + _target.up * _height;
 
     Quaternion DesiredRotation()
     {
-        Vector3 lookPoint = target.position + Forward * lookAheadDistance;
+        Vector3 lookPoint = _target.position + Forward * _lookAheadDistance;
         Vector3 dir = lookPoint - transform.position;
 
         if (FocusTarget != null)
@@ -77,19 +79,19 @@ public class CameraFollow : MonoBehaviour
             }
         }
 
-        return Quaternion.LookRotation(dir, target.up);
+        return Quaternion.LookRotation(dir, _target.up);
     }
 
     Vector3 KeepShipInView(Vector3 dir, Vector3 baseDir)
     {
-        Vector3 toShip = target.position - transform.position;
+        Vector3 toShip = _target.position - transform.position;
         if (toShip.sqrMagnitude < 0.0001f)
             return dir;
         toShip.Normalize();
 
-        float halfFov = (cam != null ? cam.fieldOfView : 60f) * 0.5f;
+        float halfFov = (_cam != null ? _cam.fieldOfView : 60f) * 0.5f;
         float baseline = Vector3.Angle(baseDir, toShip);
-        float limit = Mathf.Max(halfFov * shipSafeZone, baseline);
+        float limit = Mathf.Max(halfFov * _shipSafeZone, baseline);
 
         if (Vector3.Angle(dir, toShip) <= limit)
             return dir;
@@ -112,22 +114,22 @@ public class CameraFollow : MonoBehaviour
         transform.position = Vector3.SmoothDamp(
             transform.position,
             DesiredPosition,
-            ref posVelocity,
-            positionSmoothTime
+            ref _posVelocity,
+            _positionSmoothTime
         );
 
         transform.rotation = Quaternion.Slerp(
             transform.rotation,
             DesiredRotation(),
-            1f - Mathf.Exp(-rotationSharpness * dt)
+            1f - Mathf.Exp(-_rotationSharpness * dt)
         );
 
         if (FocusTarget != null)
         {
-            Vector3 baseDir = (target.position + Forward * lookAheadDistance - transform.position).normalized;
+            Vector3 baseDir = (_target.position + Forward * _lookAheadDistance - transform.position).normalized;
             Vector3 limited = KeepShipInView(transform.forward, baseDir);
             if (limited != transform.forward)
-                transform.rotation = Quaternion.LookRotation(limited, target.up);
+                transform.rotation = Quaternion.LookRotation(limited, _target.up);
         }
     }
 }

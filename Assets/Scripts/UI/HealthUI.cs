@@ -1,13 +1,15 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class HealthUI : MonoBehaviour
 {
-    [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private Image healthBar;
+    [SerializeField] private PlayerHealth _playerHealth;
+    [SerializeField] private Image _healthBar;
 
     private void Update()
     {
-        healthBar.fillAmount = playerHealth.CurrentHealth / playerHealth.MaxHealth;
+        _healthBar.fillAmount = _playerHealth.CurrentHealth / _playerHealth.MaxHealth;
     }
 }
+

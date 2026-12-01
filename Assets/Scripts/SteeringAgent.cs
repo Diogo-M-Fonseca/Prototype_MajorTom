@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [RequireComponent(typeof(ShipMovementVelocity))]
 public class SteeringAgent : MonoBehaviour
@@ -7,6 +6,10 @@ public class SteeringAgent : MonoBehaviour
     [SerializeField] private BehaviourProfile _behaviour;
     [SerializeField] private Transform _target;
     [SerializeField] private Flock _flock;
+
+    [Header("Distância ao alvo")]
+    [Tooltip("Abaixo desta distância o inimigo abranda; a metade dela fica à velocidade mínima.")]
+    [SerializeField, Min(1f)] private float _slowRadius = 80f;
 
     private readonly TargetTracker _tracker = new();
     private ShipMovementVelocity _movement;
@@ -80,6 +83,13 @@ public class SteeringAgent : MonoBehaviour
 
         _desiredDirection = sum;
         _throttle = Vector3.Dot(transform.forward, sum.normalized);
+
+        if (target.HasTarget)
+        {
+            float dist = Vector3.Distance(Position, target.Position);
+            float slow = Mathf.InverseLerp(_slowRadius * 0.5f, _slowRadius, dist);
+            _throttle *= slow;
+        }
     }
 
     public void Act(float dt) => _movement.Steer(_desiredDirection, _throttle, dt);

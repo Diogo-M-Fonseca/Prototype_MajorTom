@@ -3,25 +3,22 @@ using UnityEngine.InputSystem;
 
 public class ShipInputAdapter : MonoBehaviour
 {
-    [SerializeField] SpaceshipController ship;
-
-    [SerializeField] InputActionReference move;
-
-    [SerializeField] InputActionReference look;
-
-    [SerializeField] bool lockCursor = true;
+    [SerializeField] SpaceshipController _ship;
+    [SerializeField] InputActionReference _move;
+    [SerializeField] InputActionReference _look;
+    [SerializeField] bool _lockCursor = true;
 
     void OnEnable()
     {
-        move.action.Enable();
-        look.action.Enable();
-        SetCursorLocked(lockCursor);
+        _move.action.Enable();
+        _look.action.Enable();
+        SetCursorLocked(_lockCursor);
     }
 
     void OnDisable()
     {
-        move.action.Disable();
-        look.action.Disable();
+        _move.action.Disable();
+        _look.action.Disable();
         SetCursorLocked(false);
     }
 
@@ -31,24 +28,24 @@ public class ShipInputAdapter : MonoBehaviour
         Mouse mouse = Mouse.current;
         if (kb != null && kb.escapeKey.wasPressedThisFrame)
             SetCursorLocked(false);
-        else if (mouse != null && mouse.leftButton.wasPressedThisFrame && !lockedNow)
+        else if (mouse != null && mouse.leftButton.wasPressedThisFrame && !_lockedNow)
             SetCursorLocked(true);
 
-        Vector2 m = move.action.ReadValue<Vector2>();
-        ship.SetInput(m.x, m.y);
+        Vector2 m = _move.action.ReadValue<Vector2>();
+        _ship.SetInput(m.x, m.y);
 
-        if (lockedNow)
+        if (_lockedNow)
         {
-            Vector2 l = look.action.ReadValue<Vector2>();
-            ship.AddLook(l.x, l.y);
+            Vector2 l = _look.action.ReadValue<Vector2>();
+            _ship.AddLook(l.x, l.y);
         }
     }
 
-    bool lockedNow;
+    bool _lockedNow;
 
     void SetCursorLocked(bool locked)
     {
-        lockedNow = locked;
+        _lockedNow = locked;
         Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !locked;
     }

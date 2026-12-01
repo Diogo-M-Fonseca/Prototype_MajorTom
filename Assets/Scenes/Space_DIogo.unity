@@ -192,8 +192,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -241,7 +257,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -401,8 +425,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -450,7 +490,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -743,8 +791,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -792,7 +856,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -818,7 +890,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 703831032}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 48805789}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -867,6 +955,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -1067,22 +1159,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
---- !u!4 &71078231 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 9174869726136627699, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &71078233 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3622304282542691290, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
 --- !u!1001 &74858538
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1494,14 +1570,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d79921abfa9c79428525f232cdfd106, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimAssist
-  autoTrackLockedTarget: 1
-  lockOnDegreesPerSecond: 180
-  lockOnSharpness: 100
-  assistLevel: 1
-  maxCaptureAngle: 45
-  maxPullRate: 1000
-  maxDegreesPerSecond: 1000
-  debugDraw: 0
+  _autoTrackLockedTarget: 1
+  _lockOnDegreesPerSecond: 180
+  _lockOnSharpness: 8
+  _assistLevel: 0.5
+  _maxCaptureAngle: 20
+  _maxPullRate: 8
+  _maxDegreesPerSecond: 90
+  _debugDraw: 0
 --- !u!114 &120162544
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1514,18 +1590,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b633e7391be4e8d4399157c99c06dcc9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetLockSystem
-  selectionRadius: 0.59
-  cameraFocusBlend: 0.5
-  fallbackProjectileSpeed: 300
-  aimDistance: 200
-  leadSmoothing: 0.05
-  leadBoxSize: 44
-  targetBoxSize: 70
-  predictBoxSize: 15
-  aimedTolerance: 1
-  idleColor: {r: 1, g: 0.85, b: 0.2, a: 1}
-  aimedColor: {r: 0.2, g: 1, b: 0.3, a: 1}
-  unreachableColor: {r: 1, g: 0.25, b: 0.25, a: 0.8}
+  _ui: {fileID: 2109587175}
+  _lockAction: {fileID: -2664531894441065722, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  _selectionRadius: 0.25
+  _cameraFocusBlend: 0.5
+  _fallbackProjectileSpeed: 100
+  _aimDistance: 100
+  _leadSmoothing: 0.05
+  _leadBoxSize: 44
+  _targetBoxSize: 70
+  _predictBoxSize: 26
+  _aimedTolerance: 1
+  _idleColor: {r: 1, g: 0.85, b: 0.2, a: 1}
+  _aimedColor: {r: 0.2, g: 1, b: 0.3, a: 1}
+  _unreachableColor: {r: 1, g: 0.25, b: 0.25, a: 0.8}
 --- !u!4 &120162545
 Transform:
   m_ObjectHideFlags: 0
@@ -1800,6 +1878,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &142281486 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 275348279}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &150962299
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2021,8 +2104,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4026697e5768354db4cb3ca53a6ef22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthUI
-  playerHealth: {fileID: 1061515124}
-  healthBar: {fileID: 21072096}
+  _playerHealth: {fileID: 1061515124}
+  _healthBar: {fileID: 177173641}
 --- !u!1001 &181068711
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2355,8 +2438,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -2404,7 +2503,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -2488,6 +2595,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &208909703 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1993211540}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &209490025 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -2505,8 +2617,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -2554,7 +2682,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -2859,6 +2995,16 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &234014483 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 2119499122}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &242495717 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 719047709}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &250256205
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2943,7 +3089,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -2994,6 +3148,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3017,7 +3175,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 142281486}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 275348280}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -3068,6 +3242,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3091,7 +3269,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1169273099}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 277463331}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -3140,6 +3334,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -3213,6 +3411,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!1 &282144070
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 282144071}
+  - component: {fileID: 282144073}
+  - component: {fileID: 282144072}
+  m_Layer: 0
+  m_Name: Line
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &282144071
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282144070}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2117554770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &282144072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282144070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 305cd3270c0ec5c478e220d17b652f8f, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &282144073
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 282144070}
+  m_CullTransparentMesh: 1
 --- !u!4 &287045182 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -3525,6 +3798,82 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1683013362}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &326760577
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 326760578}
+  - component: {fileID: 326760580}
+  - component: {fileID: 326760579}
+  m_Layer: 0
+  m_Name: TargetBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &326760578
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326760577}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 391957507}
+  m_Father: {fileID: 2117554770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &326760579
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326760577}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 2fce899a33e72194aa2b6c40333154ae, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &326760580
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 326760577}
+  m_CullTransparentMesh: 1
 --- !u!1001 &326994611
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3667,6 +4016,11 @@ Transform:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 96973423}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &367539548 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1453474136}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &367892282
 PrefabInstance:
@@ -3937,6 +4291,143 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
   m_PrefabInstance: {fileID: 1079865288}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &391957506
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 391957507}
+  - component: {fileID: 391957509}
+  - component: {fileID: 391957508}
+  m_Layer: 0
+  m_Name: Distance
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &391957507
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391957506}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 326760578}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: -4}
+  m_SizeDelta: {x: 120, y: 24}
+  m_Pivot: {x: 0.5, y: 1}
+--- !u!114 &391957508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391957506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: 
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: 0
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 16
+  m_fontSizeBase: 16
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &391957509
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 391957506}
+  m_CullTransparentMesh: 1
 --- !u!1001 &392949742
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3986,11 +4477,31 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
+      propertyPath: _defeatPanel
+      value: 
+      objectReference: {fileID: 1052399685}
+    - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
+      propertyPath: _levelConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: 6c8a24286687db241a341f80fe78940b, type: 2}
+    - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
       propertyPath: victoryPanel
+      value: 
+      objectReference: {fileID: 315252818}
+    - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
+      propertyPath: _playerHealth
+      value: 
+      objectReference: {fileID: 1061515124}
+    - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
+      propertyPath: _victoryPanel
       value: 
       objectReference: {fileID: 315252818}
     - target: {fileID: 3994488466035747562, guid: 8c6278458bc66434ea17c0fd5964f725, type: 3}
@@ -4748,7 +5259,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1434602945}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 476008361}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -4797,6 +5324,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -5010,7 +5541,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -5059,6 +5598,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -5541,7 +6084,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1336410666}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 537568076}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -5592,6 +6151,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5601,6 +6164,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
   m_PrefabInstance: {fileID: 537568075}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &538939576 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1288198924}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &542584073 stripped
 Transform:
@@ -5780,7 +6348,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1068946532}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 548029968}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -5829,6 +6413,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -7133,7 +7721,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 2031703315}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 660458801}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -7182,6 +7786,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -7601,6 +8209,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1094120225}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &703831032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 48805788}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &708870330 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -7624,7 +8237,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 242495717}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 719047710}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -7673,6 +8302,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -8431,8 +9064,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -8480,7 +9129,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -8492,6 +9149,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 122590318}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &793840290 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1950433453}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &799312817 stripped
 Transform:
@@ -8647,8 +9309,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -8696,7 +9374,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -8777,8 +9463,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -8826,7 +9528,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -8978,8 +9688,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -9027,7 +9753,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -9538,8 +10272,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -9587,7 +10337,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -10480,7 +11238,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1824811954}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 967495809}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -10531,6 +11305,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10553,8 +11331,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -10602,7 +11396,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -10810,8 +11612,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -10859,7 +11677,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -10965,7 +11791,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1040308076}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1023094770}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -11014,6 +11856,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -11158,6 +12004,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &1040308076 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1023094769}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1043849757
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11323,7 +12174,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7482595437975787540, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
   m_PrefabInstance: {fileID: 4910618835761662057}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101065806}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b1f1f0ee3e18d0843854dc0f3910c248, type: 3}
@@ -11342,7 +12193,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1957608872}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1068538161}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -11393,6 +12260,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11402,6 +12273,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
   m_PrefabInstance: {fileID: 1068538160}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1068946532 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 548029967}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &1071011291 stripped
 Transform:
@@ -11420,8 +12296,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -11469,7 +12361,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -11611,8 +12511,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -11660,7 +12576,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -11851,51 +12775,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
---- !u!1 &1101065806 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1577505838454925386, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1101065807 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7289594192650225488, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101065806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8267b97b4de26ed4d98bc842e7071eeb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourceCollector
---- !u!114 &1101065820
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101065806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 683782125de7a8345a2aaf2b9c3eb6df, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourceDelivery
-  _collector: {fileID: 1101065807}
-  _deliverAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _deliverClip: {fileID: 0}
-  _flySpeed: 60
-  _flyAcceleration: 120
-  _launchInterval: 0.12
---- !u!114 &1101065826 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7416462058844762301, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101065806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0b5140e229071cc419ee097536e81509, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShipBoost
 --- !u!4 &1110276530 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -12122,10 +13001,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20d3d3de798050c46a16bf09c445c118, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHeatUI
-  weaponManager: {fileID: 1883874863}
-  heatFill: {fileID: 853453133}
-  normalColor: {r: 0, g: 1, b: 0, a: 1}
-  overheatedColor: {r: 1, g: 0, b: 0, a: 1}
+  _weaponManager: {fileID: 1883874863}
+  _heatFill: {fileID: 853453133}
+  _normalColor: {r: 0, g: 1, b: 0, a: 1}
+  _overheatedColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!1001 &1150183115
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12260,8 +13139,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -12309,7 +13204,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -12329,8 +13232,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -12378,7 +13297,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -12390,6 +13317,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 65349307}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1169273099 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 277463330}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1170309254
 GameObject:
@@ -12528,6 +13460,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1362514889}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1178757799 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 2076256899}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1180487951
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12540,8 +13477,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -12589,7 +13542,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -12667,6 +13628,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
   m_PrefabInstance: {fileID: 1864526730}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1209166835 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1746834530}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1209445582
 PrefabInstance:
@@ -13003,6 +13969,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &1253611800 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1971865296}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1258398652 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -13223,8 +14194,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -13272,7 +14259,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -13313,7 +14308,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 538939576}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1288198925}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -13362,6 +14373,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -13518,8 +14533,12 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 778802464}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: projectilePool
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -13567,7 +14586,7 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: scoreManager
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -13702,6 +14721,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &1336410666 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 537568075}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1338452444 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -13719,8 +14743,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -13768,7 +14808,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -13923,6 +14971,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1683276556}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1365407570 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1772712451}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1372978442
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14004,6 +15057,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1242207717}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1387889921 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1536058846}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1393706722
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14017,7 +15075,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1753740934}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1393706723}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -14066,6 +15140,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -14250,8 +15328,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -14299,7 +15393,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -14395,8 +15497,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -14444,7 +15562,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -14635,6 +15761,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &1434602945 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 476008360}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1435948327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14775,7 +15906,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 367539548}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1453474137}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -14824,6 +15971,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -14902,6 +16053,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!1 &1462187512
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1462187513}
+  - component: {fileID: 1462187515}
+  - component: {fileID: 1462187514}
+  m_Layer: 0
+  m_Name: LeadBox
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1462187513
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462187512}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2117554770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1462187514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462187512}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 91b393e07c52aab4eb0162c55f3b5e2f, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1462187515
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1462187512}
+  m_CullTransparentMesh: 1
 --- !u!1001 &1464817327
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15324,7 +16550,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1988793929}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1479765368}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -15373,6 +16615,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -15539,7 +16785,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1589547290}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1488744636}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -15588,6 +16850,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -15717,8 +16983,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -15766,7 +17048,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -15791,8 +17081,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -15840,7 +17146,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -16120,7 +17434,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1387889921}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1536058847}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -16169,6 +17499,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -16457,8 +17791,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -16506,7 +17856,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -16656,17 +18014,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
---- !u!114 &1577131532 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
 --- !u!1001 &1577628045
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -16883,8 +18230,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -16932,7 +18295,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -16940,6 +18311,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+--- !u!4 &1589547290 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1488744635}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1612773043
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18506,14 +19882,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf07305946ebbec44a428dda8c860959, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
-  target: {fileID: 1061515120}
-  invertForward: 1
-  distance: 5
-  height: 3
-  lookAheadDistance: 15
-  positionSmoothTime: 0.08
-  rotationSharpness: 8
-  shipSafeZone: 0.95
+  _target: {fileID: 1061515120}
+  _invertForward: 1
+  _distance: 10
+  _height: 3
+  _lookAheadDistance: 15
+  _positionSmoothTime: 0.08
+  _rotationSharpness: 8
+  _shipSafeZone: 0.7
 --- !u!4 &1727690420 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -18674,7 +20050,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1746834531}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1209166835}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -18725,6 +20117,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18753,7 +20149,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: projectilePool
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -18801,7 +20197,7 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: scoreManager
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -18813,6 +20209,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
   m_PrefabInstance: {fileID: 1753129343}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1753740934 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1393706722}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1756805343
 PrefabInstance:
@@ -18953,8 +20354,117 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.9046054
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -24.124416
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10.793635
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.22991031
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.13921554
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.8239262
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.49890476
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8389490400881655520, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: m_Name
+      value: FlockEnemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+--- !u!1001 &1772712451
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 778802465}
+    m_Modifications:
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _flock
+      value: 
+      objectReference: {fileID: 778802464}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1365407570}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1772712452}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -19005,73 +20515,8 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
---- !u!1001 &1772712451
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 778802465}
-    m_Modifications:
-    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: _flock
-      value: 
-      objectReference: {fileID: 778802464}
-    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: projectilePool
-      value: 
-      objectReference: {fileID: 2101729373}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 4.9046054
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -24.124416
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 10.793635
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.22991031
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.13921554
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.8239262
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.49890476
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8389490400881655520, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: m_Name
-      value: FlockEnemy
-      objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
-      propertyPath: scoreManager
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -19363,6 +20808,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1464817327}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1824811954 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 967495808}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1827983543 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -19429,6 +20879,81 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!1 &1833819348
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1833819349}
+  - component: {fileID: 1833819351}
+  - component: {fileID: 1833819350}
+  m_Layer: 0
+  m_Name: PredictedPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1833819349
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833819348}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2117554770}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1833819350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833819348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: ac2a6954af2616940ba8dfa806d85bb4, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1833819351
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1833819348}
+  m_CullTransparentMesh: 1
 --- !u!4 &1834192095 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -19447,7 +20972,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -19496,6 +21029,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -19663,7 +21200,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1864670681}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1859323328}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -19714,6 +21267,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -19741,8 +21298,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -19790,7 +21363,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -19798,6 +21379,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+--- !u!4 &1864670681 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1859323327}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1879369581
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19948,8 +21534,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -19997,7 +21599,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -20165,6 +21775,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 284911300172261122, guid: 3219c6476afb1234fb7bbae9aadcef72, type: 3}
+      propertyPath: _projectilePrefab
+      value: 
+      objectReference: {fileID: 1956412244449875419, guid: cb5c476a001f92147ab70d7dae692c84, type: 3}
     - target: {fileID: 791688431726539132, guid: 3219c6476afb1234fb7bbae9aadcef72, type: 3}
       propertyPath: m_Name
       value: ProjectilePool
@@ -20516,7 +22130,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 793840290}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1950433454}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -20567,6 +22197,10 @@ PrefabInstance:
       propertyPath: scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20587,6 +22221,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1701408057}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &1957608872 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1068538160}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1958608716 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
@@ -20604,8 +22243,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -20653,7 +22308,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -20750,7 +22413,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1253611800}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1971865297}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -20799,6 +22478,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -20933,6 +22616,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
+--- !u!4 &1988793929 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 1479765367}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1989297646
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21068,7 +22756,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 208909703}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 1993211541}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -21117,6 +22821,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -21337,6 +23045,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 109089269}
   m_PrefabAsset: {fileID: 0}
+--- !u!4 &2031703315 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5657813684993031851, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+  m_PrefabInstance: {fileID: 660458800}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2034881256
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21474,11 +23187,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
---- !u!4 &2052683559 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 6236280472161567542, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2060484916
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21835,7 +23543,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 1178757799}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 2076256900}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -21884,6 +23608,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -22118,9 +23846,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21d1bb26448073244bef9285935f26cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectilePool
-  projectilePrefab: {fileID: 1956412244449875419, guid: 6e64f25dc115e8b4490c0f026a2809aa, type: 3}
-  initialCapacity: 20
-  maxCapacity: 400
+  _projectilePrefab: {fileID: 1956412244449875419, guid: 6e64f25dc115e8b4490c0f026a2809aa, type: 3}
+  _initialCapacity: 10
+  _maxCapacity: 100
 --- !u!4 &2101729374
 Transform:
   m_ObjectHideFlags: 0
@@ -22148,6 +23876,7 @@ GameObject:
   - component: {fileID: 2109587173}
   - component: {fileID: 2109587172}
   - component: {fileID: 2109587171}
+  - component: {fileID: 2109587175}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -22237,6 +23966,7 @@ RectTransform:
   - {fileID: 1127436313}
   - {fileID: 584245044}
   - {fileID: 1483808192}
+  - {fileID: 2117554770}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -22244,6 +23974,28 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &2109587175
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2109587170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b678d5dcc4a9554b8a9a1784e379bda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TargetLockUI
+  _root: {fileID: 2117554770}
+  _line: {fileID: 282144071}
+  _lineImage: {fileID: 282144072}
+  _targetBox: {fileID: 326760578}
+  _targetImage: {fileID: 326760579}
+  _distanceLabel: {fileID: 391957508}
+  _leadBox: {fileID: 1462187513}
+  _leadImage: {fileID: 1462187514}
+  _predictBox: {fileID: 1833819349}
+  _predictImage: {fileID: 1833819350}
 --- !u!1 &2110018312
 GameObject:
   m_ObjectHideFlags: 0
@@ -22398,8 +24150,24 @@ PrefabInstance:
       propertyPath: _flock
       value: 
       objectReference: {fileID: 864021877}
+    - target: {fileID: 1149941160672194693, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _target
+      value: 
+      objectReference: {fileID: 1061515120}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shootClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -22447,7 +24215,15 @@ PrefabInstance:
       value: FlockEnemy
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _stats
+      value: 
+      objectReference: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -22521,6 +24297,45 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1971282197}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2117554769
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2117554770}
+  m_Layer: 0
+  m_Name: Root
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &2117554770
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2117554769}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 282144071}
+  - {fileID: 326760578}
+  - {fileID: 1462187513}
+  - {fileID: 1833819349}
+  m_Father: {fileID: 2109587174}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &2118392011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22595,7 +24410,23 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 778802464}
     - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _gunData
+      value: 
+      objectReference: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _firingPoint
+      value: 
+      objectReference: {fileID: 234014483}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _shipTransform
+      value: 
+      objectReference: {fileID: 2119499123}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: projectilePool
+      value: 
+      objectReference: {fileID: 2101729373}
+    - target: {fileID: 2372126844215373664, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 2101729373}
     - target: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -22644,6 +24475,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
       propertyPath: scoreManager
+      value: 
+      objectReference: {fileID: 1577628046}
+    - target: {fileID: 8434428945768344462, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
+      propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
     m_RemovedComponents: []
@@ -22873,183 +24708,43 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: gun
-      value: 
-      objectReference: {fileID: 1577131532}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: aimRect
+      propertyPath: _aimRect
       value: 
       objectReference: {fileID: 1483808192}
     - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: aimCamera
+      propertyPath: _aimCamera
       value: 
       objectReference: {fileID: 1725915435}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: secondGun
-      value: 
-      objectReference: {fileID: 71078233}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: followWeapons
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: guns.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: screenSmoothing
+    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+      propertyPath: _maxSpeed
       value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: 'guns.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1577131532}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: 'guns.Array.data[1]'
-      value: 
-      objectReference: {fileID: 71078233}
-    - target: {fileID: 342447495475942450, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: proximityMask.m_Bits
-      value: 391
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: maxSpeed
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: flightMode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: maxYawRate
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: enginePower
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: aimSmoothing
-      value: 0.0535
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: bankResponse
-      value: 8
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: idleThrottle
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: invertMouseX
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: invertMouseY
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: maxPitchRate
-      value: 50
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: invertForward
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: reticleConeAngle
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: turnAcceleration
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: reticleConeBySpeed
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: reticleConeResponse
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: alignSpeedAtMaxSpeed
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: reticleConeAtMaxSpeed
-      value: 60
-      objectReference: {fileID: 0}
-    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: alignSpeedAtStandstill
-      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 1382303700593088073, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: shipBoost
-      value: 
-      objectReference: {fileID: 1101065826}
-    - target: {fileID: 1382303700593088073, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: firingPoint
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 1382303700593088073, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: aimTransform
+      propertyPath: _aimTransform
       value: 
       objectReference: {fileID: 1483808192}
+    - target: {fileID: 1382303700593088073, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 1916096744}
     - target: {fileID: 1577505838454925386, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: shipBoost
+      propertyPath: _aimTransform
       value: 
-      objectReference: {fileID: 1101065826}
+      objectReference: {fileID: 1483808192}
     - target: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: shipTransform
-      value: 
-      objectReference: {fileID: 1061515120}
-    - target: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: projectilePool
-      value: 
-      objectReference: {fileID: 1916096744}
-    - target: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: alternateMuzzles
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: extraFiringPoints.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: 'extraFiringPoints.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2052683559}
-    - target: {fileID: 1989770688179462431, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: 'extraFiringPoints.Array.data[1]'
-      value: 
-      objectReference: {fileID: 71078231}
-    - target: {fileID: 3103285540798920149, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: maxSpeed
-      value: 300
-      objectReference: {fileID: 0}
-    - target: {fileID: 3565307754162159869, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: firingPoint
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3565307754162159869, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: projectilePool
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 1916096744}
     - target: {fileID: 3622304282542691290, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: shipBoost
+      propertyPath: _aimTransform
       value: 
-      objectReference: {fileID: 1101065826}
+      objectReference: {fileID: 1483808192}
     - target: {fileID: 3622304282542691290, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: shipTransform
-      value: 
-      objectReference: {fileID: 1061515120}
-    - target: {fileID: 3622304282542691290, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: projectilePool
+      propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 1916096744}
     - target: {fileID: 5244849243988955689, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
@@ -23092,19 +24787,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7482595437975787540, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      propertyPath: DefeatPanel
+    - target: {fileID: 7495690803499764122, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+      propertyPath: _rightAction
       value: 
-      objectReference: {fileID: 1052399685}
+      objectReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 85693010133121225, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-    - {fileID: 5520217090759071399, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1577505838454925386, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1101065820}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

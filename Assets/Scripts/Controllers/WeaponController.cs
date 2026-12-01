@@ -4,29 +4,29 @@ using UnityEngine.InputSystem;
 public class WeaponController : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private WeaponManager weaponManager;
+    [SerializeField] private WeaponManager _weaponManager;
 
     [Header("Input")]
-    [SerializeField] private InputActionReference fireAction;
-    [SerializeField] private InputActionReference weaponScrollAction;
+    [SerializeField] private InputActionReference _fireAction;
+    [SerializeField] private InputActionReference _weaponScrollAction;
 
     private void OnEnable()
     {
-        fireAction?.action.Enable();
-        weaponScrollAction?.action.Enable();
+        _fireAction?.action.Enable();
+        _weaponScrollAction?.action.Enable();
     }
 
     private void OnDisable()
     {
-        fireAction?.action.Disable();
-        weaponScrollAction?.action.Disable();
+        _fireAction?.action.Disable();
+        _weaponScrollAction?.action.Disable();
 
-        weaponManager?.CurrentWeapon?.StopFiring();
+        _weaponManager?.CurrentWeapon?.StopFiring();
     }
 
     private void Update()
     {
-        if (weaponManager == null)
+        if (_weaponManager == null)
             return;
 
         HandleWeaponSelection();
@@ -35,29 +35,29 @@ public class WeaponController : MonoBehaviour
 
     private void HandleWeaponSelection()
     {
-        if (weaponScrollAction == null)
+        if (_weaponScrollAction == null)
             return;
 
-        float scroll = weaponScrollAction.action.ReadValue<Vector2>().y;
+        float scroll = _weaponScrollAction.action.ReadValue<Vector2>().y;
 
         if (scroll > 0.1f)
         {
-            weaponManager.SelectNextWeapon();
+            _weaponManager.SelectNextWeapon();
         }
         else if (scroll < -0.1f)
         {
-            weaponManager.SelectPreviousWeapon();
+            _weaponManager.SelectPreviousWeapon();
         }
     }
 
     private void HandleFiring()
     {
-        Weapon currentWeapon = weaponManager.CurrentWeapon;
+        Weapon currentWeapon = _weaponManager.CurrentWeapon;
 
-        if (currentWeapon == null || fireAction == null)
+        if (currentWeapon == null || _fireAction == null)
             return;
 
-        if (fireAction.action.IsPressed())
+        if (_fireAction.action.IsPressed())
             currentWeapon.StartFiring();
         else
             currentWeapon.StopFiring();

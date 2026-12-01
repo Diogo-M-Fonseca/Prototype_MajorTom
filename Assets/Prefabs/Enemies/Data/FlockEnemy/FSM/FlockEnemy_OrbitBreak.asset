@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: FlockEnemy_OrbitBreak
   m_EditorClassIdentifier: Assembly-CSharp::TargetDistanceCondition
   _mode: 1
-  _distance: 120
+  _distance: 110

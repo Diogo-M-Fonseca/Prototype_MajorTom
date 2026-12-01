@@ -1,33 +1,35 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using TMPro;
 
 public class ScoreUI : MonoBehaviour
 {
-    [SerializeField] private TMP_Text scoreText;
-    [SerializeField] private ScoreManager scoreManager;
+    [SerializeField] private TMP_Text _scoreText;
+    [SerializeField] private ScoreManager _scoreManager;
 
     private void OnEnable()
     {
-        if (scoreManager != null)
+        if (_scoreManager != null)
         {
-            scoreManager.OnScoreChanged += UpdateScore;
-            UpdateScore(scoreManager.CurrentScore);
+            _scoreManager.OnScoreChanged += UpdateScore;
+            UpdateScore(_scoreManager.CurrentScore);
         }
     }
 
     private void OnDisable()
     {
-        if (scoreManager != null)
+        if (_scoreManager != null)
         {
-            scoreManager.OnScoreChanged -= UpdateScore;
+            _scoreManager.OnScoreChanged -= UpdateScore;
         }
     }
 
     private void UpdateScore(int score)
     {
-        if (scoreText != null)
+        if (_scoreText != null)
         {
-            scoreText.text = $"Score: {score}";
+            _scoreText.text = $"Score: {score}";
         }
     }
 }
+

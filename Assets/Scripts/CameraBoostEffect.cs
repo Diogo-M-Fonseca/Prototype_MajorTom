@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CameraBoostEffect : MonoBehaviour
 {
-    [Header("Referências")]
+    [Header("Referencias")]
     [SerializeField] private ShipBoost _boost;
     [SerializeField] private CameraFollow _follow;
 
@@ -12,7 +12,7 @@ public class CameraBoostEffect : MonoBehaviour
     [SerializeField, Min(0f)] private float _punchFov = 15f;
     [SerializeField, Min(0.1f)] private float _punchDecay = 2.5f;
 
-    [Header("Recuo da câmara")]
+    [Header("Recuo da camara")]
     [SerializeField, Min(0f)] private float _extraDistance = 6f;
 
     [Header("Riscos de estrelas (opcional)")]
@@ -60,15 +60,15 @@ public class CameraBoostEffect : MonoBehaviour
             return;
 
         if (_bound != null)
-            _bound.Started -= OnBoostStarted;
+            _bound.OnStarted -= HandleBoostStarted;
 
         _bound = boost;
 
         if (_bound != null)
-            _bound.Started += OnBoostStarted;
+            _bound.OnStarted += HandleBoostStarted;
     }
 
-    private void OnBoostStarted()
+    private void HandleBoostStarted()
     {
         _punch = 1f;
     }

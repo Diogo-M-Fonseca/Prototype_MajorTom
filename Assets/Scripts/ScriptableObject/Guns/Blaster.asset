@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98f66daeb6c9346459dd7d8d3694826e, type: 3}
   m_Name: Blaster
   m_EditorClassIdentifier: Assembly-CSharp::GunData
-  gunName: Blaster
-  damage: 10
-  fireRate: 5
-  projectileSpeed: 200
-  range: 100
-  maxAmmo: 30
-  reloadDuration: 3
+  _gunName: Blaster
+  _damage: 10
+  _fireRate: 10
+  _projectileSpeed: 100
+  _range: 100
+  _maxAmmo: 50
+  _reloadDuration: 2

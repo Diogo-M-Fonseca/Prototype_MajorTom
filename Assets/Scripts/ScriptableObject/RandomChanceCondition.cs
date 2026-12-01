@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/AI/Conditions/Random Chance")]
+[CreateAssetMenu(menuName = "Game/AI/Conditions/Random Chance")]
 public class RandomChanceCondition : StateCondition
 {
 
@@ -10,5 +10,5 @@ public class RandomChanceCondition : StateCondition
     {
         return context.Roll < _chancePerSecond * context.DeltaTime;
     }
-    
+
 }

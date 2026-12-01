@@ -18,7 +18,7 @@ public class ResourceDelivery : MonoBehaviour
 
     public ResourcePlanet NearbyPlanet { get; private set; }
 
-    public string KeyLabel => _deliverAction != null ? _deliverAction.action.GetBindingDisplayString() : "E";
+    public string KeyLabel => _deliverAction != null ? _deliverAction.action.GetBindingDisplayString() : "?";
 
     public event System.Action<ResourcePlanet, int> Delivered;
 
@@ -34,6 +34,8 @@ public class ResourceDelivery : MonoBehaviour
     {
         if (_deliverAction != null)
             _deliverAction.action.Enable();
+        else
+            Debug.LogWarning($"{name}: falta a ação de entrega (Player/Deliver) no ResourceDelivery.", this);
     }
 
     private void Update()
@@ -46,10 +48,7 @@ public class ResourceDelivery : MonoBehaviour
 
     private bool WasPressed()
     {
-        if (_deliverAction != null)
-            return _deliverAction.action.WasPressedThisFrame();
-
-        return Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame;
+        return _deliverAction != null && _deliverAction.action.WasPressedThisFrame();
     }
 
     private ResourcePlanet FindNearestPlanet()

@@ -21,7 +21,7 @@ public class ResourcePlanet : MonoBehaviour
     public float DeliveryRadius => _deliveryRadius;
     public float Progress => _capacity > 0 ? (float)_delivered / _capacity : 1f;
 
-    public event System.Action<int, int> Changed;
+    public event System.Action<int, int> OnChanged;
 
     private int _incoming;
 
@@ -52,7 +52,7 @@ public class ResourcePlanet : MonoBehaviour
             return 0;
 
         _delivered += accepted;
-        Changed?.Invoke(_delivered, _capacity);
+        OnChanged?.Invoke(_delivered, _capacity);
         return accepted;
     }
 
@@ -69,7 +69,7 @@ public class ResourcePlanet : MonoBehaviour
             _incoming--;
 
         _delivered = Mathf.Min(_capacity, _delivered + 1);
-        Changed?.Invoke(_delivered, _capacity);
+        OnChanged?.Invoke(_delivered, _capacity);
     }
 
     public void CancelReservation()

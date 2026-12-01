@@ -1,92 +1,91 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.InputSystem;
 
 public class GunController : MonoBehaviour
 {
-    private const string FireActionPath = "Player/Attack";
-
     [Header("Gun Configuration")]
     [SerializeField]
-    private GunData gunData;
+    private GunData _gunData;
 
     [SerializeField]
-    private ProjectilePool projectilePool;
+    private ProjectilePool _projectilePool;
 
     [Header("Firing Point")]
     [SerializeField]
-    private Transform firingPoint;
+    private Transform _firingPoint;
 
     [Header("Velocity Inheritance")]
     [SerializeField]
-    private Transform shipTransform;
+    private Transform _shipTransform;
 
     [SerializeField]
-    private bool scaleSpeedWithBoost = true;
+    private bool _scaleSpeedWithBoost = true;
 
     [SerializeField]
-    private ShipBoost shipBoost;
+    private ShipBoost _shipBoost;
 
     [Header("Audio")]
     [SerializeField]
-    private AudioSource audioSource;
+    private AudioSource _audioSource;
 
     [SerializeField]
-    private AudioClip shootClip;
+    private AudioClip _shootClip;
 
     [SerializeField]
-    private AudioClip reloadClip;
+    private AudioClip _reloadClip;
 
     [Header("Input")]
     [SerializeField]
-    private InputActionReference fireAction;
+    private InputActionReference _fireAction;
 
     [SerializeField]
-    private InputActionReference reloadAction;
+    private InputActionReference _reloadAction;
 
     [Header("Aim Animation")]
     [SerializeField]
-    private Transform aimTransform;
+    private Transform _aimTransform;
 
     [SerializeField]
-    private AnimationCurve aimCurve = new AnimationCurve(
+    private AnimationCurve _aimCurve = new AnimationCurve(
         new Keyframe(0f, 0f),
         new Keyframe(0.3f, 1f),
         new Keyframe(1f, 0f)
     );
 
     [SerializeField]
-    private float aimDuration = 0.1f;
+    private float _aimDuration = 0.1f;
 
     [SerializeField]
-    private float aimScaleAmount = 0.3f;
+    private float _aimScaleAmount = 0.3f;
 
-    private Vector3 aimBaseScale = Vector3.one;
-    private Coroutine aimCoroutine;
+    private Vector3 _aimBaseScale = Vector3.one;
+    private Coroutine _aimCoroutine;
 
-    private float nextFireTime;
-    private bool isFiring;
-    private bool playerInputAllowed = true;
-    private bool isReloading;
-    private Coroutine reloadCoroutine;
+    private float _nextFireTime;
+    private bool _isFiring;
+    private bool _playerInputAllowed = true;
+    private bool _isReloading;
+    private Coroutine _reloadCoroutine;
 
-    private Vector3 lastShipPosition;
-    private Vector3 shipVelocity;
-    private Rigidbody shipBody;
+    private Vector3 _lastShipPosition;
+    private Vector3 _shipVelocity;
+    private Rigidbody _shipBody;
 
     private const int MaxShotsPerFrame = 5;
 
-    public float Range => gunData != null ? gunData.Range : 0f;
-    public float ProjectileSpeed => gunData != null ? gunData.ProjectileSpeed * BoostMultiplier : 0f;
+    public float Range => _gunData != null ? _gunData.Range : 0f;
+    public float ProjectileSpeed => _gunData != null ? _gunData.ProjectileSpeed * BoostMultiplier : 0f;
 
     private float BoostMultiplier =>
-        scaleSpeedWithBoost && shipBoost != null ? shipBoost.CurrentMultiplier : 1f;
-    public Transform FiringPoint => firingPoint;
+        _scaleSpeedWithBoost && _shipBoost != null ? _shipBoost.CurrentMultiplier : 1f;
+    public Transform FiringPoint => _firingPoint;
     public event Action<int, int> OnAmmoChanged;
     public int CurrentAmmo { get; private set; }
-    public int MaxAmmo => gunData != null ? gunData.MaxAmmo : 0;
-    public bool IsReloading => isReloading;
+    public int MaxAmmo => _gunData != null ? _gunData.MaxAmmo : 0;
+    public bool IsReloading => _isReloading;
 
     private void NotifyAmmoChanged()
     {
@@ -95,37 +94,37 @@ public class GunController : MonoBehaviour
 
     public void SetFiring(bool firing)
     {
-        isFiring = firing;
+        _isFiring = firing;
     }
 
     public void SetPlayerInput(bool allowed)
     {
-        playerInputAllowed = allowed;
+        _playerInputAllowed = allowed;
     }
 
     private void Awake()
     {
-        if (shipTransform == null)
+        if (_shipTransform == null)
         {
             Rigidbody body = GetComponentInParent<Rigidbody>();
-            shipTransform = body != null ? body.transform : transform.root;
+            _shipTransform = body != null ? body.transform : transform.root;
         }
-        lastShipPosition = shipTransform.position;
-        shipTransform.TryGetComponent(out shipBody);
+        _lastShipPosition = _shipTransform.position;
+        _shipTransform.TryGetComponent(out _shipBody);
 
-        if (shipBoost == null)
+        if (_shipBoost == null)
         {
-            shipBoost = shipTransform.GetComponentInChildren<ShipBoost>();
-            if (shipBoost == null)
-                shipBoost = shipTransform.GetComponentInParent<ShipBoost>();
+            _shipBoost = _shipTransform.GetComponentInChildren<ShipBoost>();
+            if (_shipBoost == null)
+                _shipBoost = _shipTransform.GetComponentInParent<ShipBoost>();
         }
 
-        if (aimTransform != null)
+        if (_aimTransform != null)
         {
-            aimBaseScale = aimTransform.localScale;
+            _aimBaseScale = _aimTransform.localScale;
         }
 
-        if (gunData == null)
+        if (_gunData == null)
         {
             Debug.LogError("GunController: GunData não foi atribuído.", this);
             return;
@@ -136,75 +135,75 @@ public class GunController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (fireAction != null && fireAction.action != null)
+        if (_fireAction != null && _fireAction.action != null)
         {
-            fireAction.action.Enable();
+            _fireAction.action.Enable();
         }
 
-        if (reloadAction != null && reloadAction.action != null)
+        if (_reloadAction != null && _reloadAction.action != null)
         {
-            reloadAction.action.Enable();
+            _reloadAction.action.Enable();
         }
     }
 
     private void OnDisable()
     {
-        if (fireAction != null && fireAction.action != null)
+        if (_fireAction != null && _fireAction.action != null)
         {
-            fireAction.action.Disable();
+            _fireAction.action.Disable();
         }
 
-        if (reloadAction != null && reloadAction.action != null)
+        if (_reloadAction != null && _reloadAction.action != null)
         {
-            reloadAction.action.Disable();
+            _reloadAction.action.Disable();
         }
 
-        if (reloadCoroutine != null)
+        if (_reloadCoroutine != null)
         {
-            StopCoroutine(reloadCoroutine);
-            reloadCoroutine = null;
+            StopCoroutine(_reloadCoroutine);
+            _reloadCoroutine = null;
         }
 
-        isReloading = false;
+        _isReloading = false;
     }
 
     private void Update()
     {
         if (Time.deltaTime > 0f)
         {
-            shipVelocity = shipBody != null
-                ? shipBody.linearVelocity
-                : (shipTransform.position - lastShipPosition) / Time.deltaTime;
-            lastShipPosition = shipTransform.position;
+            _shipVelocity = _shipBody != null
+                ? _shipBody.linearVelocity
+                : (_shipTransform.position - _lastShipPosition) / Time.deltaTime;
+            _lastShipPosition = _shipTransform.position;
         }
 
-        if (gunData == null || projectilePool == null || firingPoint == null)
+        if (_gunData == null || _projectilePool == null || _firingPoint == null)
         {
             return;
         }
 
         if (
-            playerInputAllowed
-            && reloadAction != null
-            && reloadAction.action != null
-            && reloadAction.action.WasPressedThisFrame()
+            _playerInputAllowed
+            && _reloadAction != null
+            && _reloadAction.action != null
+            && _reloadAction.action.WasPressedThisFrame()
         )
         {
             StartReload();
         }
 
-        if (isReloading)
+        if (_isReloading)
         {
             return;
         }
 
         bool inputPressed =
-            playerInputAllowed
-            && fireAction != null
-            && fireAction.action != null
-            && fireAction.action.IsPressed();
+            _playerInputAllowed
+            && _fireAction != null
+            && _fireAction.action != null
+            && _fireAction.action.IsPressed();
 
-        if (isFiring || inputPressed)
+        if (_isFiring || inputPressed)
         {
             TryFire();
         }
@@ -212,25 +211,25 @@ public class GunController : MonoBehaviour
 
     private void TryFire()
     {
-        if (isReloading || Time.time < nextFireTime)
+        if (_isReloading || Time.time < _nextFireTime)
         {
             return;
         }
 
-        if (gunData.FireRate <= 0f)
+        if (_gunData.FireRate <= 0f)
         {
             return;
         }
 
-        float fireInterval = 1f / gunData.FireRate;
+        float fireInterval = 1f / _gunData.FireRate;
 
-        if (Time.time - nextFireTime > fireInterval)
+        if (Time.time - _nextFireTime > fireInterval)
         {
-            nextFireTime = Time.time;
+            _nextFireTime = Time.time;
         }
         int shots = 0;
 
-        while (Time.time >= nextFireTime && shots < MaxShotsPerFrame)
+        while (Time.time >= _nextFireTime && shots < MaxShotsPerFrame)
         {
             if (CurrentAmmo <= 0)
             {
@@ -238,54 +237,53 @@ public class GunController : MonoBehaviour
                 return;
             }
 
-            nextFireTime += fireInterval;
+            _nextFireTime += fireInterval;
             shots++;
 
-            float lateBy = Time.time - (nextFireTime - fireInterval);
+            float lateBy = Time.time - (_nextFireTime - fireInterval);
             FireOne(lateBy);
 
-            if (isReloading)
+            if (_isReloading)
             {
                 return;
             }
         }
 
-        if (Time.time >= nextFireTime)
+        if (Time.time >= _nextFireTime)
         {
-            nextFireTime = Time.time + fireInterval;
+            _nextFireTime = Time.time + fireInterval;
         }
     }
 
     private void FireOne(float lateBy)
     {
-        Vector3 position = firingPoint.position;
-        float range = gunData.Range;
+        Vector3 position = _firingPoint.position;
+        float range = _gunData.Range;
         float projectileSpeed = ProjectileSpeed;
 
         if (lateBy > 0f)
         {
             float advance = Mathf.Min(projectileSpeed * lateBy, range);
-            position += firingPoint.forward * advance;
+            position += _firingPoint.forward * advance;
             range -= advance;
         }
 
-        projectilePool.GetProjectile(
+        _projectilePool.GetProjectile(
             position,
-            firingPoint.rotation,
+            _firingPoint.rotation,
             projectileSpeed,
             range,
-            gunData.Damage,
-            shipVelocity
+            _gunData.Damage,
+            _shipVelocity
         );
 
         CurrentAmmo--;
         NotifyAmmoChanged();
 
-        if (audioSource != null && shootClip != null)
-        {
-            audioSource.PlayOneShot(shootClip);
-            AnimateAIM();
-        }
+        if (_audioSource != null && _shootClip != null)
+            _audioSource.PlayOneShot(_shootClip);
+
+        AnimateAIM();
 
         if (CurrentAmmo <= 0)
         {
@@ -295,60 +293,60 @@ public class GunController : MonoBehaviour
 
     private void StartReload()
     {
-        if (isReloading || CurrentAmmo == MaxAmmo)
+        if (_isReloading || CurrentAmmo == MaxAmmo)
         {
             return;
         }
 
-        isReloading = true;
+        _isReloading = true;
 
-        if (audioSource != null && reloadClip != null)
+        if (_audioSource != null && _reloadClip != null)
         {
-            audioSource.PlayOneShot(reloadClip);
+            _audioSource.PlayOneShot(_reloadClip);
         }
 
-        reloadCoroutine = StartCoroutine(ReloadCoroutine());
+        _reloadCoroutine = StartCoroutine(ReloadCoroutine());
     }
 
     private IEnumerator ReloadCoroutine()
     {
-        yield return new WaitForSeconds(gunData.ReloadDuration);
+        yield return new WaitForSeconds(_gunData.ReloadDuration);
 
         CurrentAmmo = MaxAmmo;
         NotifyAmmoChanged();
-        isReloading = false;
-        reloadCoroutine = null;
+        _isReloading = false;
+        _reloadCoroutine = null;
 
         NotifyAmmoChanged();
     }
 
     private void AnimateAIM()
     {
-        if (aimTransform == null)
+        if (_aimTransform == null)
         {
             return;
         }
 
-        if (aimCoroutine != null)
+        if (_aimCoroutine != null)
         {
-            StopCoroutine(aimCoroutine);
+            StopCoroutine(_aimCoroutine);
         }
 
-        aimCoroutine = StartCoroutine(AimAnimation());
+        _aimCoroutine = StartCoroutine(AimAnimation());
     }
 
     private IEnumerator AimAnimation()
     {
         float t = 0f;
-        while (t < aimDuration)
+        while (t < _aimDuration)
         {
             t += Time.deltaTime;
-            float curveValue = aimCurve.Evaluate(Mathf.Clamp01(t / aimDuration));
-            aimTransform.localScale = aimBaseScale * (1f + curveValue * aimScaleAmount);
+            float curveValue = _aimCurve.Evaluate(Mathf.Clamp01(t / _aimDuration));
+            _aimTransform.localScale = _aimBaseScale * (1f + curveValue * _aimScaleAmount);
             yield return null;
         }
 
-        aimTransform.localScale = aimBaseScale;
-        aimCoroutine = null;
+        _aimTransform.localScale = _aimBaseScale;
+        _aimCoroutine = null;
     }
 }

@@ -1,7 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using System.Collections;
 
 public class PlayerHealth : MonoBehaviour, IDamageable
 {
@@ -9,26 +7,17 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private AudioClip _deathClip;
     [SerializeField] private PlayerShield _shield;
 
-    [Header("Defeat")]
-    [SerializeField] private GameObject DefeatPanel;
-    [SerializeField] private Behaviour[] gameplayBehaviourToDisableOnVictory;
-    [SerializeField] private float slowDownDuration = 1.5f;
-    [SerializeField] private string mainMenuSceneName = "MainMenu";
-    [SerializeField] private GameObject playerShipToDisableOnDeath;
-
     private float _currentHealth;
 
-    public event Action<float, float> HealthChanged;
-    public event Action Damaged;
-    public event Action Died;
+    public event Action<float, float> OnHealthChanged;
+    public event Action OnDamaged;
+    public event Action OnDied;
 
     public float CurrentHealth => _currentHealth;
     public float MaxHealth => _stats != null ? _stats.MaxHealth : 0f;
 
     private void Awake()
     {
-        Time.timeScale = 1f;
-
         if (_shield == null)
             _shield = GetComponent<PlayerShield>();
 
@@ -53,8 +42,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
             return;
 
         _currentHealth = Mathf.Max(0f, _currentHealth - damage);
-        HealthChanged?.Invoke(_currentHealth, MaxHealth);
-        Damaged?.Invoke();
+        OnHealthChanged?.Invoke(_currentHealth, MaxHealth);
+        OnDamaged?.Invoke();
 
         if (_currentHealth <= 0f)
             Die();
@@ -65,61 +54,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (_deathClip != null)
             AudioSource.PlayClipAtPoint(_deathClip, transform.position);
 
-        Died?.Invoke();
-
-        StartCoroutine(DefeatSequence());
-
-        if (playerShipToDisableOnDeath != null)
-            playerShipToDisableOnDeath.SetActive(false);
-
-        if (DefeatPanel != null)
-            DefeatPanel.SetActive(true);
-
-        if (gameplayBehaviourToDisableOnVictory != null)
-        {
-            foreach (Behaviour behaviour in gameplayBehaviourToDisableOnVictory)
-            {
-                if (behaviour != null)
-                    behaviour.enabled = false;
-            }
-        }
-
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-    }
-
-    private IEnumerator DefeatSequence()
-    {
-        float elapsedTime = 0f;
-        float initialTimeScale = Time.timeScale;
-
-        while (elapsedTime < slowDownDuration)
-        {
-            elapsedTime += Time.unscaledDeltaTime;
-
-            float progress = elapsedTime / slowDownDuration;
-            Time.timeScale = Mathf.Lerp(initialTimeScale, 0f, progress);
-
-            yield return null;
-        }
-
-        Time.timeScale = 0f;
-
-        if (DefeatPanel != null)
-            DefeatPanel.SetActive(true);
-    }
-
-    public void RestartLevel()
-    {
-        StopAllCoroutines();
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-    }
-
-    public void ReturnToMainMenu()
-    {
-        StopAllCoroutines();
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        OnDied?.Invoke();
     }
 }

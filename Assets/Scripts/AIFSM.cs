@@ -9,6 +9,8 @@ public class AIFSM : MonoBehaviour
 
     [SerializeField, Min(1f)] private float _maxTimeAwayFromInitial = 15f;
 
+    [SerializeField, Min(1f)] private float _combatRange = 300f;
+
 
     private SteeringAgent _agent;
 
@@ -44,7 +46,7 @@ public class AIFSM : MonoBehaviour
     private void OnEnable()
     {
         if (_health != null)
-            _health.Damaged += OnDamaged;
+            _health.OnDamaged += HandleDamaged;
 
         Enter(_initialState);
     }
@@ -52,10 +54,10 @@ public class AIFSM : MonoBehaviour
     private void OnDisable()
     {
         if (_health != null)
-            _health.Damaged -= OnDamaged;
+            _health.OnDamaged -= HandleDamaged;
     }
 
-    private void OnDamaged()
+    private void HandleDamaged()
     {
         _lastDamageTime = Time.time;
     }
@@ -72,7 +74,13 @@ public class AIFSM : MonoBehaviour
 
         if (_current != _initialState)
         {
-            _timeAway += dt;
+            Transform target = _agent.TargetTransform;
+            bool targetNear = target != null &&
+                (target.position - transform.position).sqrMagnitude < _combatRange * _combatRange;
+            if (targetNear)
+                _timeAway = 0f;
+            else
+                _timeAway += dt;
 
             if (_initialState != null && _timeAway > _maxTimeAwayFromInitial)
             {

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "MovementProfile", menuName = "ScriptableObjects/MovementProfile")]
+[CreateAssetMenu(fileName = "MovementProfile", menuName = "Game/Ships/Movement Profile")]
 public class MovementProfile : ScriptableObject
 {
     [SerializeField] private float _minSpeed = 15f;
@@ -14,6 +14,4 @@ public class MovementProfile : ScriptableObject
     public float Acceleration => _acceleration;
     public float LateralGrip => _lateralGrip;
     public float MaxTurnRate => _maxTurnRate;
-
-
 }

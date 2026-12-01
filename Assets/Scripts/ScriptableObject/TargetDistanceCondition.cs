@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/AI/Conditions/Target Distance")]
+[CreateAssetMenu(menuName = "Game/AI/Conditions/Target Distance")]
 public class TargetDistanceCondition : StateCondition
 {
     [SerializeField] private ComparisonMode _mode = ComparisonMode.Below;

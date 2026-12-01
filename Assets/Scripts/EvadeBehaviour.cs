@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[CreateAssetMenu(menuName = "Game/AI/Steering/Evade")]
 public class EvadeBehaviour : SteeringBehaviour
 {
     [SerializeField, Min(1f)] private float _maxDistance = 300f;

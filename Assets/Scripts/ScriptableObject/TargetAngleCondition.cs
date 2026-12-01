@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/AI/Conditions/Target Angle")]
+[CreateAssetMenu(menuName = "Game/AI/Conditions/Target Angle")]
 public class TargetAngleCondition : StateCondition
 {
     [SerializeField] private ComparisonMode _mode = ComparisonMode.Above;
@@ -11,5 +11,5 @@ public class TargetAngleCondition : StateCondition
     {
         return context.HasTarget && Compare(context.AngleToTarget, _mode, _angle);
     }
-    
+
 }

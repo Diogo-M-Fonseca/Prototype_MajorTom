@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 
 [DefaultExecutionOrder(10000)]
@@ -6,87 +7,86 @@ public class AimPositioner : MonoBehaviour
 {
     [Header("References")]
     [SerializeField]
-    private Transform shipTransform;
-
-
-    [SerializeField]
-    private Transform aimOrigin;
+    private Transform _shipTransform;
 
     [SerializeField]
-    private RectTransform aimRect;
+    private Transform _aimOrigin;
 
     [SerializeField]
-    private Camera aimCamera;
+    private RectTransform _aimRect;
+
+    [SerializeField]
+    private Camera _aimCamera;
 
     [Header("Settings")]
     [SerializeField]
-    private float aimDistance = 100f;
+    private float _aimDistance = 100f;
 
     [Header("Armas")]
     [SerializeField]
-    private bool followWeapons = true;
+    private bool _followWeapons = true;
 
     [SerializeField]
-    private GunController[] guns;
+    private GunController[] _guns;
 
     [Header("Proximidade (a mira cresce perto de objetos)")]
     [SerializeField]
-    private bool scaleNearObjects = true;
+    private bool _scaleNearObjects = true;
 
     [SerializeField]
-    private LayerMask proximityMask = ~0;
+    private LayerMask _proximityMask = ~0;
 
     [SerializeField, Min(1f)]
-    private float proximityRange = 150f;
+    private float _proximityRange = 150f;
 
     [SerializeField, Min(0f)]
-    private float proximityRadius = 2f;
+    private float _proximityRadius = 2f;
 
     [SerializeField, Min(1f)]
-    private float maxScale = 2.2f;
+    private float _maxScale = 2.2f;
 
     [SerializeField, Min(0.1f)]
-    private float scaleSharpness = 12f;
+    private float _scaleSharpness = 12f;
 
     [Header("Profundidade da mira")]
     [SerializeField]
-    private bool snapToTargetDepth = true;
+    private bool _snapToTargetDepth = true;
 
     [SerializeField, Min(1f)]
-    private float depthRange = 500f;
+    private float _depthRange = 500f;
 
     [SerializeField, Min(0.1f)]
-    private float depthSharpness = 6f;
+    private float _depthSharpness = 6f;
 
     [Header("Conforto")]
     [SerializeField, Min(0f)]
-    private float screenSmoothing = 18f;
+    private float _screenSmoothing = 18f;
 
     [SerializeField, Min(0f)]
-    private float maxLag = 120f;
+    private float _maxLag = 120f;
 
-    public float AimDistance => aimDistance;
+    public float AimDistance => _aimDistance;
 
     public static AimPositioner Instance { get; private set; }
 
-    public RectTransform AimRect => aimRect;
+    public RectTransform AimRect => _aimRect;
 
     public bool HasAimRay { get; private set; }
     public Ray AimRay { get; private set; }
 
-    public Transform AimOriginTransform => aimOrigin != null ? aimOrigin : shipTransform;
+    public Transform AimOriginTransform => _aimOrigin != null ? _aimOrigin : _shipTransform;
 
-    private SpaceshipController ship;
-    private RectTransform aimParentRect;
-    private Camera aimUICamera;
-    private Vector3 baseScale = Vector3.one;
-    private float currentScale = 1f;
-    private float currentDepth = -1f;
-    private Vector2 smoothedLocal;
-    private bool hasSmoothedLocal;
-    private readonly RaycastHit[] hits = new RaycastHit[16];
-    private WeaponManager weaponManager;
-    private readonly System.Collections.Generic.List<Transform> muzzles = new System.Collections.Generic.List<Transform>();
+    private SpaceshipController _ship;
+    private RectTransform _aimParentRect;
+    private Camera _aimUICamera;
+    private Vector3 _baseScale = Vector3.one;
+    private float _currentScale = 1f;
+    private float _currentDepth = -1f;
+    private Vector2 _smoothedLocal;
+    private bool _hasSmoothedLocal;
+    private readonly RaycastHit[] _hits = new RaycastHit[16];
+    private WeaponManager _weaponManager;
+    private readonly System.Collections.Generic.List<Transform> _muzzles = new System.Collections.Generic.List<Transform>();
 
     private void OnEnable() => Instance = this;
 
@@ -100,46 +100,46 @@ public class AimPositioner : MonoBehaviour
     {
         Instance = this;
 
-        if (aimCamera == null)
+        if (_aimCamera == null)
         {
-            aimCamera = Camera.main;
+            _aimCamera = Camera.main;
         }
 
-        if (aimCamera == null)
+        if (_aimCamera == null)
         {
             Debug.LogError("AimPositioner: não há câmara (Aim Camera vazio e sem Camera.main).", this);
         }
 
-        Transform shipRoot = shipTransform != null ? shipTransform : aimOrigin;
+        Transform shipRoot = _shipTransform != null ? _shipTransform : _aimOrigin;
         if (shipRoot != null)
-            ship = shipRoot.GetComponentInParent<SpaceshipController>();
+            _ship = shipRoot.GetComponentInParent<SpaceshipController>();
 
-        if (followWeapons && ship != null)
+        if (_followWeapons && _ship != null)
         {
-            if (guns == null || guns.Length == 0)
-                guns = ship.GetComponentsInChildren<GunController>();
+            if (_guns == null || _guns.Length == 0)
+                _guns = _ship.GetComponentsInChildren<GunController>();
 
-            weaponManager = ship.GetComponentInChildren<WeaponManager>();
+            _weaponManager = _ship.GetComponentInChildren<WeaponManager>();
         }
 
-        if (shipTransform == null && aimOrigin == null)
+        if (_shipTransform == null && _aimOrigin == null)
         {
             Debug.LogError("AimPositioner: Ship Transform (ou Aim Origin) não foi atribuído.", this);
         }
 
-        if (aimRect == null)
+        if (_aimRect == null)
         {
             Debug.LogError("AimPositioner: Aim Rect não foi atribuído.", this);
             return;
         }
 
-        aimParentRect = aimRect.parent as RectTransform;
-        baseScale = aimRect.localScale;
+        _aimParentRect = _aimRect.parent as RectTransform;
+        _baseScale = _aimRect.localScale;
 
-        Canvas canvas = aimRect.GetComponentInParent<Canvas>();
+        Canvas canvas = _aimRect.GetComponentInParent<Canvas>();
         if (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
         {
-            aimUICamera = canvas.worldCamera;
+            _aimUICamera = canvas.worldCamera;
         }
     }
 
@@ -155,31 +155,31 @@ public class AimPositioner : MonoBehaviour
     {
         float target = 1f;
 
-        if (scaleNearObjects && aimRect != null && nearest < proximityRange)
-            target = Mathf.Lerp(maxScale, 1f, nearest / proximityRange);
+        if (_scaleNearObjects && _aimRect != null && nearest < _proximityRange)
+            target = Mathf.Lerp(_maxScale, 1f, nearest / _proximityRange);
 
-        currentScale = Mathf.Lerp(currentScale, target, 1f - Mathf.Exp(-scaleSharpness * Time.deltaTime));
+        _currentScale = Mathf.Lerp(_currentScale, target, 1f - Mathf.Exp(-_scaleSharpness * Time.deltaTime));
 
-        if (aimRect != null)
-            aimRect.localScale = baseScale * currentScale;
+        if (_aimRect != null)
+            _aimRect.localScale = _baseScale * _currentScale;
     }
 
     private float NearestHit(Vector3 start, Vector3 direction, float range)
     {
-        int count = Physics.SphereCastNonAlloc(start, proximityRadius, direction, hits, range,
-            proximityMask, QueryTriggerInteraction.Ignore);
+        int count = Physics.SphereCastNonAlloc(start, _proximityRadius, direction, _hits, range,
+            _proximityMask, QueryTriggerInteraction.Ignore);
 
-        Transform self = ship != null ? ship.transform : null;
+        Transform self = _ship != null ? _ship.transform : null;
         float nearest = float.MaxValue;
 
         for (int i = 0; i < count; i++)
         {
-            Collider collider = hits[i].collider;
+            Collider collider = _hits[i].collider;
 
             if (self != null && collider.transform.IsChildOf(self))
                 continue;
 
-            nearest = Mathf.Min(nearest, hits[i].distance);
+            nearest = Mathf.Min(nearest, _hits[i].distance);
         }
 
         return nearest;
@@ -187,79 +187,79 @@ public class AimPositioner : MonoBehaviour
 
     private void UpdateAimPosition()
     {
-        Transform origin = aimOrigin != null ? aimOrigin : shipTransform;
+        Transform origin = _aimOrigin != null ? _aimOrigin : _shipTransform;
 
-        if (aimRect == null || aimParentRect == null || aimCamera == null || origin == null)
+        if (_aimRect == null || _aimParentRect == null || _aimCamera == null || origin == null)
         {
             return;
         }
 
-        muzzles.Clear();
+        _muzzles.Clear();
 
-        if (followWeapons)
+        if (_followWeapons)
         {
-            if (guns != null)
+            if (_guns != null)
             {
-                foreach (GunController source in guns)
+                foreach (GunController source in _guns)
                 {
                     Transform muzzle = source != null ? source.FiringPoint : null;
 
-                    if (muzzle != null && !muzzles.Contains(muzzle))
-                        muzzles.Add(muzzle);
+                    if (muzzle != null && !_muzzles.Contains(muzzle))
+                        _muzzles.Add(muzzle);
                 }
             }
         }
 
-        if (followWeapons && muzzles.Count == 0 && weaponManager != null && weaponManager.FiringPoint != null)
-            muzzles.Add(weaponManager.FiringPoint);
+        if (_followWeapons && _muzzles.Count == 0 && _weaponManager != null && _weaponManager.FiringPoint != null)
+            _muzzles.Add(_weaponManager.FiringPoint);
 
-        float castRange = Mathf.Max(proximityRange, snapToTargetDepth ? depthRange : 0f);
+        float castRange = Mathf.Max(_proximityRange, _snapToTargetDepth ? _depthRange : 0f);
         float nearest = float.MaxValue;
 
-        if (muzzles.Count == 0)
+        if (_muzzles.Count == 0)
         {
-            Vector3 direction = ship != null && ship.UsesFreeReticle
-                ? ship.AimDirection
-                : origin.forward * Mathf.Sign(aimDistance);
+            Vector3 direction = _ship != null && _ship.UsesFreeReticle
+                ? _ship.AimDirection
+                : origin.forward * Mathf.Sign(_aimDistance);
             nearest = NearestHit(origin.position, direction, castRange);
         }
         else
         {
-            foreach (Transform muzzle in muzzles)
+            foreach (Transform muzzle in _muzzles)
                 nearest = Mathf.Min(nearest, NearestHit(muzzle.position, muzzle.forward, castRange));
         }
 
-        float targetDepth = snapToTargetDepth && nearest < castRange ? Mathf.Max(nearest, 5f) : Mathf.Abs(aimDistance);
-        currentDepth = currentDepth < 0f
+        float targetDepth = _snapToTargetDepth && nearest < castRange ? Mathf.Max(nearest, 5f) : Mathf.Abs(_aimDistance);
+        _currentDepth = _currentDepth < 0f
             ? targetDepth
-            : Mathf.Lerp(currentDepth, targetDepth, 1f - Mathf.Exp(-depthSharpness * Time.deltaTime));
-        float distance = currentDepth;
+            : Mathf.Lerp(_currentDepth, targetDepth, 1f - Mathf.Exp(-_depthSharpness * Time.deltaTime));
+        float distance = _currentDepth;
 
         Vector3 worldPoint;
         Vector3 rayOrigin;
 
-        if (muzzles.Count > 0)
+        if (_muzzles.Count > 0)
         {
             Vector3 sum = Vector3.zero;
             Vector3 originSum = Vector3.zero;
 
-            foreach (Transform muzzle in muzzles)
+            foreach (Transform muzzle in _muzzles)
             {
                 sum += AimPoint(muzzle, distance);
                 originSum += muzzle.position;
             }
 
-            worldPoint = sum / muzzles.Count;
-            rayOrigin = originSum / muzzles.Count;
+            worldPoint = sum / _muzzles.Count;
+            rayOrigin = originSum / _muzzles.Count;
         }
-        else if (ship != null && ship.UsesFreeReticle)
+        else if (_ship != null && _ship.UsesFreeReticle)
         {
-            worldPoint = origin.position + ship.AimDirection * distance;
+            worldPoint = origin.position + _ship.AimDirection * distance;
             rayOrigin = origin.position;
         }
         else
         {
-            worldPoint = origin.position + origin.forward * (distance * Mathf.Sign(aimDistance));
+            worldPoint = origin.position + origin.forward * (distance * Mathf.Sign(_aimDistance));
             rayOrigin = origin.position;
         }
 
@@ -270,7 +270,7 @@ public class AimPositioner : MonoBehaviour
             AimRay = new Ray(rayOrigin, rayDirection.normalized);
 
         UpdateProximityScale(nearest);
-        Vector3 screenPoint = aimCamera.WorldToScreenPoint(worldPoint);
+        Vector3 screenPoint = _aimCamera.WorldToScreenPoint(worldPoint);
 
         if (screenPoint.z <= 0f)
         {
@@ -279,33 +279,33 @@ public class AimPositioner : MonoBehaviour
 
         if (
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                aimParentRect,
+                _aimParentRect,
                 screenPoint,
-                aimUICamera,
+                _aimUICamera,
                 out Vector2 localPoint
             )
         )
         {
-            if (screenSmoothing > 0f && hasSmoothedLocal)
+            if (_screenSmoothing > 0f && _hasSmoothedLocal)
             {
-                smoothedLocal = Vector2.Lerp(
-                    smoothedLocal, localPoint, 1f - Mathf.Exp(-screenSmoothing * Time.deltaTime));
+                _smoothedLocal = Vector2.Lerp(
+                    _smoothedLocal, localPoint, 1f - Mathf.Exp(-_screenSmoothing * Time.deltaTime));
 
-                Vector2 lag = smoothedLocal - localPoint;
+                Vector2 lag = _smoothedLocal - localPoint;
 
-                if (maxLag > 0f && lag.magnitude > maxLag)
-                    smoothedLocal = localPoint + lag.normalized * maxLag;
+                if (_maxLag > 0f && lag.magnitude > _maxLag)
+                    _smoothedLocal = localPoint + lag.normalized * _maxLag;
             }
             else
             {
-                smoothedLocal = localPoint;
-                hasSmoothedLocal = true;
+                _smoothedLocal = localPoint;
+                _hasSmoothedLocal = true;
             }
 
-            aimRect.localPosition = new Vector3(
-                smoothedLocal.x,
-                smoothedLocal.y,
-                aimRect.localPosition.z
+            _aimRect.localPosition = new Vector3(
+                _smoothedLocal.x,
+                _smoothedLocal.y,
+                _aimRect.localPosition.z
             );
         }
     }

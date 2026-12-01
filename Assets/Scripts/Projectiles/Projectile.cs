@@ -3,33 +3,33 @@ using UnityEngine;
 public class Projectile : MonoBehaviour
 {
     [Header("Hit Detection")]
-    [SerializeField] private LayerMask hitMask;
-    [SerializeField] private float hitRadius = 0.2f;
+    [SerializeField] private LayerMask _hitMask;
+    [SerializeField] private float _hitRadius = 0.2f;
 
     [Header("Audio")]
-    [SerializeField] private AudioClip hitClip;
+    [SerializeField] private AudioClip _hitClip;
 
     [Header("Debug")]
-    [SerializeField] private bool debugLogs = true;
+    [SerializeField] private bool _logHits = false;
 
-    private ProjectilePool projectilePool;
+    private ProjectilePool _projectilePool;
 
-    private float speed;
-    private Vector3 inheritedVelocity;
-    private float remainingRange;
-    private float damage;
+    private float _speed;
+    private Vector3 _inheritedVelocity;
+    private float _remainingRange;
+    private float _damage;
 
     public void SetPool(ProjectilePool pool)
     {
-        projectilePool = pool;
+        _projectilePool = pool;
     }
 
     public void Initialize(float projectileSpeed, float range, float projectileDamage, Vector3 shooterVelocity)
     {
-        speed = projectileSpeed;
-        inheritedVelocity = shooterVelocity;
-        remainingRange = range;
-        damage = projectileDamage;
+        _speed = projectileSpeed;
+        _inheritedVelocity = shooterVelocity;
+        _remainingRange = range;
+        _damage = projectileDamage;
     }
 
     public void Initialize(float projectileSpeed, float range, float projectileDamage, float shooterSpeed = 0f)
@@ -39,12 +39,12 @@ public class Projectile : MonoBehaviour
 
     private void Update()
     {
-        Vector3 displacement = (transform.forward * speed + inheritedVelocity) * Time.deltaTime;
+        Vector3 displacement = (transform.forward * _speed + _inheritedVelocity) * Time.deltaTime;
         float distanceThisFrame = displacement.magnitude;
         Vector3 moveDirection = distanceThisFrame > 1e-6f ? displacement / distanceThisFrame : transform.forward;
 
-        if (debugLogs &&
-            Physics.SphereCast(transform.position, hitRadius, moveDirection, out RaycastHit any,
+        if (_logHits &&
+            Physics.SphereCast(transform.position, _hitRadius, moveDirection, out RaycastHit any,
                 distanceThisFrame, ~0, QueryTriggerInteraction.Collide))
         {
             Debug.Log($"[Projectile] no caminho: {any.collider.name} " +
@@ -52,8 +52,8 @@ public class Projectile : MonoBehaviour
                       $"trigger={any.collider.isTrigger})", this);
         }
 
-        if (Physics.SphereCast(transform.position, hitRadius, moveDirection, out RaycastHit hit,
-                distanceThisFrame, hitMask, QueryTriggerInteraction.Ignore))
+        if (Physics.SphereCast(transform.position, _hitRadius, moveDirection, out RaycastHit hit,
+                distanceThisFrame, _hitMask, QueryTriggerInteraction.Ignore))
         {
             HandleHit(hit);
             return;
@@ -61,9 +61,9 @@ public class Projectile : MonoBehaviour
 
         transform.position += displacement;
 
-        remainingRange -= speed * Time.deltaTime;
+        _remainingRange -= _speed * Time.deltaTime;
 
-        if (remainingRange <= 0f)
+        if (_remainingRange <= 0f)
         {
             ReturnToPool();
         }
@@ -73,19 +73,19 @@ public class Projectile : MonoBehaviour
     {
         IDamageable damageable = hit.collider.GetComponentInParent<IDamageable>();
 
-        if (debugLogs)
+        if (_logHits)
         {
             Debug.Log($"[Projectile] HIT {hit.collider.name}, damageable={(damageable != null)}", this);
         }
 
         if (damageable != null)
         {
-            if (hitClip != null)
+            if (_hitClip != null)
             {
-                AudioSource.PlayClipAtPoint(hitClip, hit.point);
+                AudioSource.PlayClipAtPoint(_hitClip, hit.point);
             }
 
-            damageable.TakeDamage(damage);
+            damageable.TakeDamage(_damage);
         }
 
         ReturnToPool();
@@ -93,13 +93,13 @@ public class Projectile : MonoBehaviour
 
     private void ReturnToPool()
     {
-        if (projectilePool == null)
+        if (_projectilePool == null)
         {
             Debug.LogError("Projectile has no pool assigned!", this);
             gameObject.SetActive(false);
             return;
         }
 
-        projectilePool.ReturnProjectile(this);
+        _projectilePool.ReturnProjectile(this);
     }
 }

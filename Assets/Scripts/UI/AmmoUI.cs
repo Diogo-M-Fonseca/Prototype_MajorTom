@@ -1,33 +1,35 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using TMPro;
 
 public class AmmoUI : MonoBehaviour
 {
-    [SerializeField] private TMP_Text ammoText;
-    [SerializeField] private GunController gunController;
+    [SerializeField] private TMP_Text _ammoText;
+    [SerializeField] private GunController _gunController;
 
     private void OnEnable()
     {
-        if (gunController == null)
+        if (_gunController == null)
             return;
 
-        gunController.OnAmmoChanged += UpdateAmmo;
-        UpdateAmmo(gunController.CurrentAmmo, gunController.MaxAmmo);
+        _gunController.OnAmmoChanged += UpdateAmmo;
+        UpdateAmmo(_gunController.CurrentAmmo, _gunController.MaxAmmo);
     }
 
     private void OnDisable()
     {
-        if (gunController != null)
+        if (_gunController != null)
         {
-            gunController.OnAmmoChanged -= UpdateAmmo;
+            _gunController.OnAmmoChanged -= UpdateAmmo;
         }
     }
 
     private void UpdateAmmo(int currentAmmo, int maxAmmo)
     {
-        if (ammoText != null)
+        if (_ammoText != null)
         {
-            ammoText.text = $"{currentAmmo}";
+            _ammoText.text = $"{currentAmmo}";
         }
     }
 }
+

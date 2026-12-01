@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class StateContext
+public readonly struct StateContext
 {
     public float TimeInState { get; }
 

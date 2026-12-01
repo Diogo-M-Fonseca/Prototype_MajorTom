@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/Steering/Orbit Target")]
+[CreateAssetMenu(menuName = "Game/AI/Steering/Orbit Target")]
 public class OrbitTargetBehaviour : SteeringBehaviour
 {
     [SerializeField] private float _desiredDistance = 60f;

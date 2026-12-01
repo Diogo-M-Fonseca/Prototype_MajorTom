@@ -15,7 +15,7 @@ MonoBehaviour:
   _profile: {fileID: 11400000, guid: f10c34f789d3a754bb6d699f1ff7a8cd, type: 2}
   _minDuration: 3
   _maxDuration: 6
-  _commitTime: 1
+  _commitTime: 0.4
   _transitions:
   - _condition: {fileID: 11400000, guid: e7c71c9a1ae30d24399984e46b287c05, type: 2}
     _next: {fileID: 11400000, guid: 1f7481b7f5d8b0748881f132a094cbac, type: 2}

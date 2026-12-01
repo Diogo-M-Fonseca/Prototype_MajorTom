@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/Steering/Wander")]
+[CreateAssetMenu(menuName = "Game/AI/Steering/Wander")]
 public class WanderBehaviour : SteeringBehaviour
 {
     [SerializeField] private float _frequency = 0.8f;

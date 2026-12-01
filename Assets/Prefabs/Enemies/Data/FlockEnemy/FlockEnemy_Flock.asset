@@ -13,15 +13,15 @@ MonoBehaviour:
   m_Name: FlockEnemy_Flock
   m_EditorClassIdentifier: Assembly-CSharp::BehaviourProfile
   _neighbourRadius: 60
-  _separationRadius: 15
+  _separationRadius: 25
   _entries:
   - _behaviour: {fileID: 11400000, guid: 5bf9a6c1a22b0874e92ad3aa8f8fd07b, type: 2}
     _weight: 2
   - _behaviour: {fileID: 11400000, guid: ba22a6c67ed79024faa2f54c9389a37f, type: 2}
-    _weight: 1.5
+    _weight: 4
   - _behaviour: {fileID: 11400000, guid: 86f33991aa1f75b46b2a7a42bcfd5d69, type: 2}
     _weight: 1
   - _behaviour: {fileID: 11400000, guid: a7bf5bc651ac90644aabb1d02d4a6e23, type: 2}
     _weight: 0.8
   - _behaviour: {fileID: 11400000, guid: e4590c3ec92394545bf275c4b085b541, type: 2}
-    _weight: 5
+    _weight: 6

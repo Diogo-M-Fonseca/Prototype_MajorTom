@@ -28,7 +28,7 @@ public class HitFlash : MonoBehaviour
     {
         if (_damageable != null)
         {
-            _damageable.Damaged += OnDamaged;
+            _damageable.OnDamaged += HandleDamaged;
         }
     }
 
@@ -36,7 +36,7 @@ public class HitFlash : MonoBehaviour
     {
         if (_damageable != null)
         {
-            _damageable.Damaged -= OnDamaged;
+            _damageable.OnDamaged -= HandleDamaged;
         }
 
         Restore();
@@ -91,11 +91,11 @@ public class HitFlash : MonoBehaviour
         }
     }
 
-    private void OnDamaged()
+    private void HandleDamaged()
     {
         if (_flashMaterial == null)
         {
-            Debug.LogWarning($"{name}: HitFlash sem Flash Material atribuído.", this);
+            Debug.LogWarning($"{name}: HitFlash sem Flash Material atribuido.", this);
             return;
         }
 

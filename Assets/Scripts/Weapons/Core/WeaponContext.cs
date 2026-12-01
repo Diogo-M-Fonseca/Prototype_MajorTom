@@ -9,36 +9,36 @@ public class WeaponContext
     public AudioSource AudioSource { get; }
     public LaserBeam LaserBeam { get; }
 
-    private readonly Action<bool> setMovementLocked;
-    private readonly Action<float, float> setMovementLimit;
-    private readonly Func<Vector3> getShooterVelocity;
-    private readonly Func<float> getSpeedMultiplier;
+    private readonly Action<bool> _setMovementLocked;
+    private readonly Action<float, float> _setMovementLimit;
+    private readonly Func<Vector3> _getShooterVelocity;
+    private readonly Func<float> _getSpeedMultiplier;
 
-    public Vector3 ShooterVelocity => getShooterVelocity != null ? getShooterVelocity() : Vector3.zero;
-    public float SpeedMultiplier => getSpeedMultiplier != null ? getSpeedMultiplier() : 1f;
+    public Vector3 ShooterVelocity => _getShooterVelocity != null ? _getShooterVelocity() : Vector3.zero;
+    public float SpeedMultiplier => _getSpeedMultiplier != null ? _getSpeedMultiplier() : 1f;
 
     public WeaponContext(Transform firingPoint, MonoBehaviour coroutineRunner, ProjectilePool projectilePool, AudioSource audioSource, LaserBeam laserBeam, Action<bool> setMovementLocked,
         Func<Vector3> getShooterVelocity = null, Func<float> getSpeedMultiplier = null,
         Action<float, float> setMovementLimit = null)
     {
-        this.setMovementLimit = setMovementLimit;
-        this.getShooterVelocity = getShooterVelocity;
-        this.getSpeedMultiplier = getSpeedMultiplier;
+        _setMovementLimit = setMovementLimit;
+        _getShooterVelocity = getShooterVelocity;
+        _getSpeedMultiplier = getSpeedMultiplier;
         FiringPoint = firingPoint;
         CoroutineRunner = coroutineRunner;
         ProjectilePool = projectilePool;
         AudioSource = audioSource;
         LaserBeam = laserBeam;
-        this.setMovementLocked = setMovementLocked;
+        _setMovementLocked = setMovementLocked;
     }
 
     public void SetMovementLimit(float speedFraction, float turnScale)
     {
-        setMovementLimit?.Invoke(speedFraction, turnScale);
+        _setMovementLimit?.Invoke(speedFraction, turnScale);
     }
 
     public void SetMovementLocked(bool locked)
     {
-        setMovementLocked?.Invoke(locked);
+        _setMovementLocked?.Invoke(locked);
     }
 }

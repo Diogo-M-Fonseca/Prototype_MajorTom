@@ -1,88 +1,89 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [DefaultExecutionOrder(100)]
 public class AimAssist : MonoBehaviour
 {
     [Header("Auto-track (alvo bloqueado)")]
     [SerializeField]
-    private bool autoTrackLockedTarget = true;
+    private bool _autoTrackLockedTarget = true;
 
     [SerializeField, Min(1f)]
-    private float lockOnDegreesPerSecond = 180f;
+    private float _lockOnDegreesPerSecond = 180f;
 
     [SerializeField, Min(0.1f)]
-    private float lockOnSharpness = 8f;
+    private float _lockOnSharpness = 8f;
 
     [Header("Assist suave (só quando o auto-track está desligado)")]
     [SerializeField, Range(0f, 1f)]
-    private float assistLevel = 0.5f;
+    private float _assistLevel = 0.5f;
 
     [SerializeField, Min(1f)]
-    private float maxCaptureAngle = 20f;
+    private float _maxCaptureAngle = 20f;
 
     [SerializeField, Min(0.1f)]
-    private float maxPullRate = 8f;
+    private float _maxPullRate = 8f;
 
     [SerializeField, Min(1f)]
-    private float maxDegreesPerSecond = 90f;
+    private float _maxDegreesPerSecond = 90f;
 
     [Header("Debug")]
     [Tooltip("Desenha no Scene/Game (Gizmos): azul = nariz, amarelo = cano, verde = direção para onde a mira deve ir.")]
     [SerializeField]
-    private bool debugDraw;
+    private bool _debugDraw;
 
-    private TargetLockSystem lockSystem;
-    private SpaceshipController ship;
-    private bool warnedMuzzleMismatch;
+    private TargetLockSystem _lockSystem;
+    private SpaceshipController _ship;
+    private bool _warnedMuzzleMismatch;
 
     public float AssistLevel
     {
-        get => assistLevel;
-        set => assistLevel = Mathf.Clamp01(value);
+        get => _assistLevel;
+        set => _assistLevel = Mathf.Clamp01(value);
     }
 
     public bool AutoTrackLockedTarget
     {
-        get => autoTrackLockedTarget;
-        set => autoTrackLockedTarget = value;
+        get => _autoTrackLockedTarget;
+        set => _autoTrackLockedTarget = value;
     }
 
     private void Awake()
     {
-        lockSystem = GetComponent<TargetLockSystem>();
+        _lockSystem = GetComponent<TargetLockSystem>();
     }
 
     private void Update()
     {
-        if (ship == null)
-            ship = FindFirstObjectByType<SpaceshipController>();
-        if (ship == null)
+        if (_ship == null)
+            _ship = FindFirstObjectByType<SpaceshipController>();
+        if (_ship == null)
             return;
 
         // O pedido do frame anterior termina aqui; só é renovado se houver assistência ativa.
-        ship.ClearAimAssist();
+        _ship.ClearAimAssist();
 
         if (Time.timeScale <= 0f)
             return;
 
-        if (!autoTrackLockedTarget && assistLevel <= 0f)
+        if (!_autoTrackLockedTarget && _assistLevel <= 0f)
             return;
 
-        if (lockSystem == null)
-            lockSystem = FindFirstObjectByType<TargetLockSystem>();
-        if (lockSystem == null)
+        if (_lockSystem == null)
+            _lockSystem = FindFirstObjectByType<TargetLockSystem>();
+        if (_lockSystem == null)
             return;
 
-        if (!lockSystem.TryGetAimDirection(out Transform muzzle, out Vector3 aimTarget))
+        if (!_lockSystem.TryGetAimDirection(out Transform muzzle, out Vector3 aimTarget))
             return;
 
-        bool free = ship.UsesFreeReticle;
-        Vector3 nose = ship.Nose;
+        bool free = _ship.UsesFreeReticle;
+        Vector3 nose = _ship.Nose;
         Vector3 from;
 
         if (free)
         {
-            from = ship.AimDirection;
+            from = _ship.AimDirection;
         }
         else
         {
@@ -93,9 +94,9 @@ public class AimAssist : MonoBehaviour
             if (Vector3.Dot(from, nose) < 0f)
             {
                 from = nose;
-                if (!warnedMuzzleMismatch)
+                if (!_warnedMuzzleMismatch)
                 {
-                    warnedMuzzleMismatch = true;
+                    _warnedMuzzleMismatch = true;
                     Debug.LogWarning(
                         "[AimAssist] O FiringPoint aponta para o lado oposto do nariz da nave "
                         + "(SpaceshipController.invertForward vs rotação do FiringPoint). "
@@ -105,7 +106,7 @@ public class AimAssist : MonoBehaviour
             }
         }
 
-        if (debugDraw)
+        if (_debugDraw)
         {
             Vector3 o = muzzle.position;
             Debug.DrawRay(o, nose * 30f, Color.blue);
@@ -120,20 +121,20 @@ public class AimAssist : MonoBehaviour
         float sharpness;
         float maxDegPerSec;
 
-        if (autoTrackLockedTarget)
+        if (_autoTrackLockedTarget)
         {
-            sharpness = lockOnSharpness;
-            maxDegPerSec = lockOnDegreesPerSecond;
+            sharpness = _lockOnSharpness;
+            maxDegPerSec = _lockOnDegreesPerSecond;
         }
         else
         {
-            float capture = maxCaptureAngle * assistLevel;
+            float capture = _maxCaptureAngle * _assistLevel;
             if (error > capture)
                 return;
 
             float weight = Mathf.Clamp01((capture - error) / (capture * 0.4f));
-            sharpness = maxPullRate * assistLevel * weight;
-            maxDegPerSec = maxDegreesPerSecond * assistLevel;
+            sharpness = _maxPullRate * _assistLevel * weight;
+            maxDegPerSec = _maxDegreesPerSecond * _assistLevel;
         }
 
         if (free)
@@ -141,17 +142,17 @@ public class AimAssist : MonoBehaviour
             float speed = Mathf.Min(error * sharpness, maxDegPerSec);
             float step = Mathf.Min(error, speed * Time.deltaTime);
             if (step > 0f)
-                ship.RotateAimToward(aimTarget, step / error);
+                _ship.RotateAimToward(aimTarget, step / error);
         }
         else
         {
-            ship.SetAimAssist(aimTarget, from, sharpness, maxDegPerSec);
+            _ship.SetAimAssist(aimTarget, from, sharpness, maxDegPerSec);
         }
     }
 
     private void OnDisable()
     {
-        if (ship != null)
-            ship.ClearAimAssist();
+        if (_ship != null)
+            _ship.ClearAimAssist();
     }
 }

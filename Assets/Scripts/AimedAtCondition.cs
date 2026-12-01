@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[CreateAssetMenu(menuName = "Game/AI/Conditions/Aimed At")]
 public class AimedAtCondition : StateCondition
 {
     [SerializeField, Range(1f, 90f)] private float _angle = 15f;

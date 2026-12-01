@@ -3,32 +3,32 @@ using UnityEngine;
 public class LaserBeam : MonoBehaviour
 {
     [Header("Laser Settings")]
-    [SerializeField, Min(0.1f)] private float range = 500f;
-    [SerializeField, Min(0f)] private float damagePerSecond = 20f;
-    [SerializeField] private LayerMask hitMask = ~0;
+    [SerializeField, Min(0.1f)] private float _range = 500f;
+    [SerializeField, Min(0f)] private float _damagePerSecond = 20f;
+    [SerializeField] private LayerMask _hitMask = ~0;
 
     [Header("Visual")]
-    [SerializeField] private LineRenderer laserLine;
+    [SerializeField] private LineRenderer _laserLine;
 
-    private Transform firingPoint;
-    private bool isActive;
+    private Transform _firingPoint;
+    private bool _isActive;
 
     private void Awake()
     {
-        if (laserLine == null)
+        if (_laserLine == null)
         {
             Debug.LogError("LaserBeam: LineRenderer não configurado.", this);
             return;
         }
 
-        laserLine.useWorldSpace = true;
-        laserLine.positionCount = 2;
-        laserLine.enabled = false;
+        _laserLine.useWorldSpace = true;
+        _laserLine.positionCount = 2;
+        _laserLine.enabled = false;
     }
 
     private void Update()
     {
-        if (!isActive || firingPoint == null || laserLine == null)
+        if (!_isActive || _firingPoint == null || _laserLine == null)
             return;
 
         UpdateBeam();
@@ -36,51 +36,51 @@ public class LaserBeam : MonoBehaviour
 
     public void StartBeam(Transform origin)
     {
-        if (origin == null || laserLine == null)
+        if (origin == null || _laserLine == null)
             return;
 
-        firingPoint = origin;
-        isActive = true;
-        laserLine.enabled = true;
+        _firingPoint = origin;
+        _isActive = true;
+        _laserLine.enabled = true;
     }
 
     public void StopBeam()
     {
-        isActive = false;
-        firingPoint = null;
+        _isActive = false;
+        _firingPoint = null;
 
-        if (laserLine != null)
-            laserLine.enabled = false;
+        if (_laserLine != null)
+            _laserLine.enabled = false;
     }
 
     private void UpdateBeam()
     {
-        Vector3 origin = firingPoint.position;
-        Vector3 direction = firingPoint.forward;
+        Vector3 origin = _firingPoint.position;
+        Vector3 direction = _firingPoint.forward;
 
-        Vector3 endPosition = origin + direction * range;
+        Vector3 endPosition = origin + direction * _range;
 
         if (Physics.Raycast(
             origin,
             direction,
             out RaycastHit hit,
-            range,
-            hitMask,
+            _range,
+            _hitMask,
             QueryTriggerInteraction.Ignore))
         {
             endPosition = hit.point;
-            Debug.Log($"Laser hit: {hit.collider.name} (layer={LayerMask.LayerToName(hit.collider.gameObject.layer)}, damageable={hit.collider.GetComponentInParent<IDamageable>() != null})", this);
 
             IDamageable damageable =
                 hit.collider.GetComponentInParent<IDamageable>();
 
             if (damageable != null)
             {
-                damageable.TakeDamage(damagePerSecond * Time.deltaTime);
+                damageable.TakeDamage(_damagePerSecond * Time.deltaTime);
             }
         }
 
-        laserLine.SetPosition(0, origin);
-        laserLine.SetPosition(1, endPosition);
+        _laserLine.SetPosition(0, origin);
+        _laserLine.SetPosition(1, endPosition);
     }
 }
+

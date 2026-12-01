@@ -141,10 +141,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a62203c10b1892a4da1e5cb7b3e08858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  stats: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
-  scoreValue: 10
-  scoreManager: {fileID: 0}
-  deathClip: {fileID: 8300000, guid: 0819fe5f4bc821e4b88144fc760cbbca, type: 3}
+  _stats: {fileID: 11400000, guid: 84d9396f631e4a145b2c1d5822cff0fd, type: 2}
+  _scoreValue: 10
+  _scoreManager: {fileID: 0}
+  _deathClip: {fileID: 8300000, guid: 0819fe5f4bc821e4b88144fc760cbbca, type: 3}
 --- !u!135 &8021357176176194541
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -181,6 +181,7 @@ MonoBehaviour:
   _initialState: {fileID: 11400000, guid: 725c95acd217b35498cd0a0f800e9411, type: 2}
   _health: {fileID: 8434428945768344462}
   _maxTimeAwayFromInitial: 15
+  _combatRange: 300
 --- !u!114 &2372126844215373664
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,19 +194,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunController
-  gunData: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
-  projectilePool: {fileID: 0}
-  firingPoint: {fileID: 5657813684993031851}
-  shipTransform: {fileID: 0}
-  scaleSpeedWithBoost: 1
-  shipBoost: {fileID: 0}
-  audioSource: {fileID: 0}
-  shootClip: {fileID: 0}
-  reloadClip: {fileID: 0}
-  fireAction: {fileID: 0}
-  reloadAction: {fileID: 0}
-  aimTransform: {fileID: 0}
-  aimCurve:
+  _gunData: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
+  _projectilePool: {fileID: 0}
+  _firingPoint: {fileID: 5657813684993031851}
+  _shipTransform: {fileID: 7265071298528938118}
+  _scaleSpeedWithBoost: 1
+  _shipBoost: {fileID: 0}
+  _audioSource: {fileID: 0}
+  _shootClip: {fileID: 0}
+  _reloadClip: {fileID: 0}
+  _fireAction: {fileID: 0}
+  _reloadAction: {fileID: 0}
+  _aimTransform: {fileID: 0}
+  _aimCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
@@ -238,8 +239,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  aimDuration: 0.1
-  aimScaleAmount: 0.3
+  _aimDuration: 0.1
+  _aimScaleAmount: 0.3
 --- !u!114 &2758392674510494713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254,7 +255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AIGunTrigger
   _gun: {fileID: 2372126844215373664}
   _agent: {fileID: 1149941160672194693}
-  _coneAngle: 10
+  _coneAngle: 20
   _rangeFraction: 0.9
 --- !u!114 &3976131854059403542
 MonoBehaviour:

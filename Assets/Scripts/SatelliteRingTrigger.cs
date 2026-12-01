@@ -17,7 +17,6 @@ public class SatelliteRingTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log($"Trigger: {other.name}", this);
         if (_ring != null)
         {
             _ring.OnZoneEntered(other);

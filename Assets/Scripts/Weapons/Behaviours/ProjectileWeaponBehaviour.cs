@@ -1,20 +1,20 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Projectile Weapon", menuName = "Weapons/Behaviours/Projectile Weapon Behaviour")]
+[CreateAssetMenu(fileName = "New Projectile Weapon", menuName = "Game/Weapons/Behaviours/Projectile Weapon Behaviour")]
 public class ProjectileWeaponBehaviour : WeaponBehaviour
 {
     [Header("Projectile Settings")]
-    [SerializeField, Min(0.1f)] private float fireRate = 10f;
-    [SerializeField, Min(0.1f)] private float projectileSpeed = 100f;
-    [SerializeField, Min(1f)] private float range = 500f;
-    [SerializeField, Min(0f)] private float damage = 10f;
+    [SerializeField, Min(0.1f)] private float _fireRate = 10f;
+    [SerializeField, Min(0.1f)] private float _projectileSpeed = 100f;
+    [SerializeField, Min(1f)] private float _range = 500f;
+    [SerializeField, Min(0f)] private float _damage = 10f;
 
     [Header("Audio Settings")]
-    [SerializeField] private AudioClip shootClip;
+    [SerializeField] private AudioClip _shootClip;
 
-    public float ProjectileSpeed => projectileSpeed;
-    public float Range => range;
+    public float ProjectileSpeed => _projectileSpeed;
+    public float Range => _range;
 
     public override void Tick(Weapon weapon, float deltaTime)
     {
@@ -22,17 +22,17 @@ public class ProjectileWeaponBehaviour : WeaponBehaviour
             return;
 
         FireProjectile(weapon);
-        weapon.StartFireCooldown(1f / fireRate);
+        weapon.StartFireCooldown(1f / _fireRate);
     }
 
     public override void StartFiring(Weapon weapon)
     {
-        // O disparo √© tratado continuamente no Tick.
+        // O disparo È tratado continuamente no Tick.
     }
 
     public override void StopFiring(Weapon weapon)
     {
-        // N√£o √© necess√°rio interromper um proj√©til j√° disparado.
+        // N„o È necess·rio interromper um projÈtil j· disparado.
     }
 
     private void FireProjectile(Weapon weapon)
@@ -45,14 +45,14 @@ public class ProjectileWeaponBehaviour : WeaponBehaviour
         context.ProjectilePool.GetProjectile(
             context.FiringPoint.position,
             context.FiringPoint.rotation,
-            projectileSpeed * context.SpeedMultiplier,
-            range,
-            damage,
+            _projectileSpeed * context.SpeedMultiplier,
+            _range,
+            _damage,
             context.ShooterVelocity);
 
-        if (shootClip != null && context.AudioSource != null)
+        if (_shootClip != null && context.AudioSource != null)
         {
-            context.AudioSource.PlayOneShot(shootClip);
+            context.AudioSource.PlayOneShot(_shootClip);
         }
     }
 }

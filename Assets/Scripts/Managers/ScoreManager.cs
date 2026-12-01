@@ -11,6 +11,5 @@ public class ScoreManager : MonoBehaviour
         CurrentScore += points;
         OnScoreChanged?.Invoke(CurrentScore);
 
-        Debug.Log($"ScoreManager: Added {points} points. Current score: {CurrentScore}");
     }
 }

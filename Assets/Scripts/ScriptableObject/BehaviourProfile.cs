@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-[CreateAssetMenu(menuName = "Ships/Behaviour Profile")]
+[CreateAssetMenu(menuName = "Game/AI/Behaviour Profile")]
 public class BehaviourProfile : ScriptableObject
 {
     [Serializable]

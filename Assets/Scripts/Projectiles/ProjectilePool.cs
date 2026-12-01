@@ -4,28 +4,28 @@ using UnityEngine.Pool;
 public class ProjectilePool : MonoBehaviour
 {
     [Header("Pool Settings")]
-    [SerializeField] private Projectile projectilePrefab;
-    [SerializeField] private int initialCapacity = 10;
-    [SerializeField] private int maxCapacity = 100;
+    [SerializeField] private Projectile _projectilePrefab;
+    [SerializeField] private int _initialCapacity = 10;
+    [SerializeField] private int _maxCapacity = 100;
 
-    private ObjectPool<Projectile> pool;
+    private ObjectPool<Projectile> _pool;
 
     private void Awake()
     {
-        pool = new ObjectPool<Projectile>(
+        _pool = new ObjectPool<Projectile>(
             createFunc: CreateProjectile,
             actionOnGet: OnTakeFromPool,
             actionOnRelease: OnReturnedToPool,
             actionOnDestroy: OnDestroyPoolObject,
             collectionCheck: true,
-            defaultCapacity: initialCapacity,
-            maxSize: maxCapacity
+            defaultCapacity: _initialCapacity,
+            maxSize: _maxCapacity
         );
     }
 
     private Projectile CreateProjectile()
     {
-        Projectile projectile = Instantiate(projectilePrefab, transform);
+        Projectile projectile = Instantiate(_projectilePrefab, transform);
         projectile.SetPool(this);
         projectile.gameObject.SetActive(false);
 
@@ -51,7 +51,7 @@ public class ProjectilePool : MonoBehaviour
 
     public Projectile GetProjectile(Vector3 position, Quaternion rotation, float speed, float range, float damage, Vector3 shooterVelocity)
     {
-        Projectile projectile = pool.Get();
+        Projectile projectile = _pool.Get();
         projectile.transform.SetPositionAndRotation(position, rotation);
         projectile.Initialize(speed, range, damage, shooterVelocity);
 
@@ -60,7 +60,7 @@ public class ProjectilePool : MonoBehaviour
 
     public Projectile GetProjectile(Vector3 position, Quaternion rotation, float speed, float range, float damage, float shooterSpeed = 0f)
     {
-        Projectile projectile = pool.Get();
+        Projectile projectile = _pool.Get();
         projectile.transform.SetPositionAndRotation(position, rotation);
         projectile.Initialize(speed, range, damage, shooterSpeed);
 
@@ -69,6 +69,6 @@ public class ProjectilePool : MonoBehaviour
 
     public void ReturnProjectile(Projectile projectile)
     {
-        pool.Release(projectile);
+        _pool.Release(projectile);
     }
 }

@@ -25,7 +25,7 @@ public class ResourceCollector : MonoBehaviour
     public int MaxCarried => _maxCarried;
     public bool IsFull => _carried.Count >= _maxCarried;
 
-    public event System.Action<int> CountChanged;
+    public event System.Action<int> OnCountChanged;
 
     private Transform AttachSource => _attachPoint != null ? _attachPoint : transform;
 
@@ -66,7 +66,7 @@ public class ResourceCollector : MonoBehaviour
         }
 
         if (released > 0)
-            CountChanged?.Invoke(_carried.Count);
+            OnCountChanged?.Invoke(_carried.Count);
 
         return released;
     }
@@ -89,7 +89,7 @@ public class ResourceCollector : MonoBehaviour
         }
 
         if (detached > 0)
-            CountChanged?.Invoke(_carried.Count);
+            OnCountChanged?.Invoke(_carried.Count);
 
         return detached;
     }
@@ -125,7 +125,7 @@ public class ResourceCollector : MonoBehaviour
         }
 
         if (changed)
-            CountChanged?.Invoke(_carried.Count);
+            OnCountChanged?.Invoke(_carried.Count);
     }
 
     private void SimulateChain(float dt)
@@ -188,7 +188,7 @@ public class ResourceCollector : MonoBehaviour
         }
 
         if (removed)
-            CountChanged?.Invoke(_carried.Count);
+            OnCountChanged?.Invoke(_carried.Count);
     }
 
     private void OnDrawGizmosSelected()

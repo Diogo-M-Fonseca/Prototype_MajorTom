@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Ships/AI/State")]
+[CreateAssetMenu(menuName = "Game/AI/State")]
 public class AIState : ScriptableObject
 {
     [SerializeField] private BehaviourProfile _profile;
@@ -26,3 +26,4 @@ public class AIState : ScriptableObject
     }
 
 }
+

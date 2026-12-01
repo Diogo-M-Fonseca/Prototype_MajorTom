@@ -155,9 +155,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f365931c7de5a4a41a05a33ce4689308, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NormalProjectile
-  hitMask:
+  _hitMask:
     serializedVersion: 2
-    m_Bits: 375
-  hitRadius: 0.2
-  hitClip: {fileID: 8300000, guid: 759238d9aba8c84478f186b270b0642a, type: 3}
-  debugLogs: 1
+    m_Bits: 320
+  _hitRadius: 0.2
+  _hitClip: {fileID: 8300000, guid: 759238d9aba8c84478f186b270b0642a, type: 3}
+  _logHits: 0

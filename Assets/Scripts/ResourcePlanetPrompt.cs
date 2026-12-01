@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ResourcePlanetPrompt : MonoBehaviour
 {
@@ -16,12 +15,29 @@ public class ResourcePlanetPrompt : MonoBehaviour
 
     [SerializeField] private Color _infoColor = new Color(0.7f, 0.9f, 1f, 1f);
 
-    private static Text s_label;
-    private static ResourcePlanetPrompt s_owner;
-
-    private static Text s_info;
-    private static ResourcePlanetPrompt s_infoOwner;
     private static TargetLockSystem s_lockSystem;
+    private static ResourceDelivery s_delivery;
+    private static float s_nextDeliverySearch;
+    private static float s_nextLockSearch;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        s_lockSystem = null;
+        s_delivery = null;
+        s_nextDeliverySearch = 0f;
+        s_nextLockSearch = 0f;
+    }
+
+    private static ResourceDelivery FindDelivery()
+    {
+        if (s_delivery == null && Time.unscaledTime >= s_nextDeliverySearch)
+        {
+            s_nextDeliverySearch = Time.unscaledTime + 0.5f;
+            s_delivery = FindFirstObjectByType<ResourceDelivery>();
+        }
+        return s_delivery;
+    }
 
     private ResourcePlanet _planet;
     private ResourceDelivery _delivery;
@@ -32,23 +48,27 @@ public class ResourcePlanetPrompt : MonoBehaviour
 
     private void OnDisable()
     {
-        Release();
-        ReleaseInfo();
-    }
+        PlanetPromptView view = PlanetPromptView.Instance;
 
-    private void OnDestroy()
-    {
-        Release();
-        ReleaseInfo();
+        if (view == null)
+            return;
+
+        view.HidePrompt(this);
+        view.HideInfo(this);
     }
 
     private void LateUpdate()
     {
-        UpdateInfo();
+        PlanetPromptView view = PlanetPromptView.Instance;
+
+        if (view == null)
+            return;
+
+        UpdateInfo(view);
 
         if (_delivery == null)
         {
-            _delivery = FindFirstObjectByType<ResourceDelivery>();
+            _delivery = FindDelivery();
             _collector = _delivery != null ? _delivery.GetComponent<ResourceCollector>() : null;
         }
 
@@ -62,7 +82,7 @@ public class ResourcePlanetPrompt : MonoBehaviour
 
         if (!show)
         {
-            Release();
+            view.HidePrompt(this);
             return;
         }
 
@@ -76,22 +96,21 @@ public class ResourcePlanetPrompt : MonoBehaviour
 
         if (screen.z <= 0f)
         {
-            Release();
+            view.HidePrompt(this);
             return;
         }
 
-        EnsureLabel();
-        s_owner = this;
-        s_label.gameObject.SetActive(true);
-        s_label.color = _color;
-        s_label.text = string.Format(_format, _delivery.KeyLabel, _collector.Count, _planet.Remaining);
-        s_label.rectTransform.position = new Vector3(screen.x + _screenOffset.x, screen.y + _screenOffset.y, 0f);
+        string text = string.Format(_format, _delivery.KeyLabel, _collector.Count, _planet.Remaining);
+        view.ShowPrompt(this, text, _color, new Vector2(screen.x + _screenOffset.x, screen.y + _screenOffset.y));
     }
 
-    private void UpdateInfo()
+    private void UpdateInfo(PlanetPromptView view)
     {
-        if (s_lockSystem == null)
+        if (s_lockSystem == null && Time.unscaledTime >= s_nextLockSearch)
+        {
+            s_nextLockSearch = Time.unscaledTime + 0.5f;
             s_lockSystem = FindFirstObjectByType<TargetLockSystem>();
+        }
 
         IAimLockable locked = _showInfoWhenLocked && s_lockSystem != null ? s_lockSystem.CurrentTarget : null;
 
@@ -108,88 +127,14 @@ public class ResourcePlanetPrompt : MonoBehaviour
 
         if (!focused || screen.z <= 0f)
         {
-            if (s_infoOwner == this)
-                ReleaseInfo();
-
+            view.HideInfo(this);
             return;
         }
 
-        s_infoOwner = this;
-        EnsureInfoLabel();
-
-        s_info.gameObject.SetActive(true);
-        s_info.color = _infoColor;
-        s_info.text = _planet.IsFull
+        string text = _planet.IsFull
             ? "Planeta completo"
             : $"Faltam {_planet.Remaining} recursos\n({_planet.Delivered}/{_planet.Capacity} entregues)";
-        s_info.rectTransform.position = new Vector3(screen.x + _infoOffset.x, screen.y + _infoOffset.y, 0f);
-    }
 
-    private void ReleaseInfo()
-    {
-        if (s_infoOwner != this)
-            return;
-
-        s_infoOwner = null;
-
-        if (s_info != null)
-            s_info.gameObject.SetActive(false);
-    }
-
-    private static void EnsureInfoLabel()
-    {
-        if (s_info != null)
-            return;
-
-        GameObject canvasGo = new GameObject("PlanetInfoCanvas", typeof(Canvas));
-        Canvas canvas = canvasGo.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 150;
-
-        GameObject textGo = new GameObject("PlanetInfo", typeof(RectTransform), typeof(Text), typeof(Outline));
-        textGo.transform.SetParent(canvasGo.transform, false);
-
-        s_info = textGo.GetComponent<Text>();
-        s_info.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        s_info.fontSize = 18;
-        s_info.fontStyle = FontStyle.Bold;
-        s_info.alignment = TextAnchor.UpperCenter;
-        s_info.horizontalOverflow = HorizontalWrapMode.Overflow;
-        s_info.raycastTarget = false;
-        s_info.rectTransform.sizeDelta = new Vector2(320f, 50f);
-    }
-
-    private void Release()
-    {
-        if (s_owner != this)
-            return;
-
-        s_owner = null;
-
-        if (s_label != null)
-            s_label.gameObject.SetActive(false);
-    }
-
-    private static void EnsureLabel()
-    {
-        if (s_label != null)
-            return;
-
-        GameObject canvasGo = new GameObject("PlanetPromptCanvas", typeof(Canvas));
-        Canvas canvas = canvasGo.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 150;
-
-        GameObject textGo = new GameObject("Prompt", typeof(RectTransform), typeof(Text), typeof(Outline));
-        textGo.transform.SetParent(canvasGo.transform, false);
-
-        s_label = textGo.GetComponent<Text>();
-        s_label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        s_label.fontSize = 22;
-        s_label.fontStyle = FontStyle.Bold;
-        s_label.alignment = TextAnchor.MiddleCenter;
-        s_label.horizontalOverflow = HorizontalWrapMode.Overflow;
-        s_label.raycastTarget = false;
-        s_label.rectTransform.sizeDelta = new Vector2(420f, 36f);
+        view.ShowInfo(this, text, _infoColor, new Vector2(screen.x + _infoOffset.x, screen.y + _infoOffset.y));
     }
 }

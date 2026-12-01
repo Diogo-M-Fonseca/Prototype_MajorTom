@@ -4,61 +4,126 @@ using System.Collections;
 
 public class LevelManager : MonoBehaviour
 {
-    [SerializeField] private LevelConfig levelConfig;
-    [SerializeField] private ScoreManager scoreManager;
+    [SerializeField] private LevelConfig _levelConfig;
+    [SerializeField] private ScoreManager _scoreManager;
+    [SerializeField] private PlayerHealth _playerHealth;
+
+    [Header("Objectives")]
+    [Tooltip("Se definido, o nível usa objectivos em vez de score. " +"O LevelConfig/ScoreManager ficam ignorados na condição de vitória.")]
+    [SerializeField] private LevelObjectiveManager _objectiveManager;
 
     [Header("Victory")]
-    [SerializeField] private GameObject victoryPanel;
-    [SerializeField] private Behaviour[] gameplayBehaviourToDisableOnVictory;
-    [SerializeField] private float slowDownDuration = 1.5f;
-    [SerializeField] private string mainMenuSceneName = "MainMenu";
+    [SerializeField] private GameObject _victoryPanel;
+    [SerializeField] private Behaviour[] _gameplayBehaviourToDisableOnVictory;
 
-    private bool _levelCompleted;
+    [Header("Defeat")]
+    [SerializeField] private GameObject _defeatPanel;
+    [SerializeField] private Behaviour[] _gameplayBehaviourToDisableOnDefeat;
+    [SerializeField] private GameObject _playerShipToDisableOnDefeat;
+
+    [Header("Transition")]
+    [SerializeField] private float _slowDownDuration = 1.5f;
+    [SerializeField] private string _mainMenuSceneName = "MainMenu";
+
+    private bool _gameEnded;
 
     private void OnEnable()
     {
-        if (scoreManager != null)
-            scoreManager.OnScoreChanged += CheckLevelCompletion;
+        if (_objectiveManager != null)
+            _objectiveManager.OnAllObjectivesCompleted += CompleteLevel;
+        else if (_scoreManager != null)
+            _scoreManager.OnScoreChanged += CheckLevelCompletion;
+
+        BindPlayer();
+    }
+
+    private void OnDisable()
+    {
+        if (_objectiveManager != null)
+            _objectiveManager.OnAllObjectivesCompleted -= CompleteLevel;
+        else if (_scoreManager != null)
+            _scoreManager.OnScoreChanged -= CheckLevelCompletion;
+
+        if (_playerHealth != null)
+            _playerHealth.OnDied -= HandlePlayerDied;
     }
 
     private void Start()
     {
         Time.timeScale = 1f;
 
-        if (levelConfig == null || scoreManager == null)
+        if (_playerHealth == null)
+        {
+            _playerHealth = FindFirstObjectByType<PlayerHealth>();
+            BindPlayer();
+        }
+
+        if (_objectiveManager != null)
+        {
+            if (_objectiveManager.IsComplete)
+                CompleteLevel();
+
+            return;
+        }
+
+        if (_levelConfig == null || _scoreManager == null)
         {
             Debug.LogError("LevelManager: falta atribuir LevelConfig ou ScoreManager.", this);
             return;
         }
 
-        CheckLevelCompletion(scoreManager.CurrentScore);
+        CheckLevelCompletion(_scoreManager.CurrentScore);
     }
 
-    private void OnDisable()
+    private void BindPlayer()
     {
-        if (scoreManager != null)
-            scoreManager.OnScoreChanged -= CheckLevelCompletion;
+        if (_playerHealth == null)
+            return;
+
+        // Remove antes de adicionar para nunca ficar subscrito duas vezes.
+        _playerHealth.OnDied -= HandlePlayerDied;
+        _playerHealth.OnDied += HandlePlayerDied;
     }
 
     private void CheckLevelCompletion(int currentScore)
     {
-        if (_levelCompleted || levelConfig == null)
+        if (_gameEnded || _levelConfig == null)
             return;
 
-        if (currentScore >= levelConfig.LevelScore)
+        // Se há objectivos, o score não decide a vitória.
+        if (_objectiveManager != null)
+            return;
+
+        if (currentScore >= _levelConfig.LevelScore)
             CompleteLevel();
     }
 
     private void CompleteLevel()
     {
-        if (victoryPanel != null)
-            victoryPanel.SetActive(true);
+        if (_gameEnded)
+            return;
 
-        _levelCompleted = true;
+        _gameEnded = true;
+        EndGame(_victoryPanel, _gameplayBehaviourToDisableOnVictory, null);
+    }
 
-        if (gameplayBehaviourToDisableOnVictory != null)
+    private void HandlePlayerDied()
+    {
+        if (_gameEnded)
+            return;
+
+        _gameEnded = true;
+        EndGame(_defeatPanel, _gameplayBehaviourToDisableOnDefeat, _playerShipToDisableOnDefeat);
+    }
+
+    private void EndGame(GameObject panel, Behaviour[] behavioursToDisable, GameObject shipToDisable)
+    {
+        if (panel != null)
+            panel.SetActive(true);
+
+        if (behavioursToDisable != null)
         {
-            foreach (Behaviour behaviour in gameplayBehaviourToDisableOnVictory)
+            foreach (Behaviour behaviour in behavioursToDisable)
             {
                 if (behaviour != null)
                     behaviour.enabled = false;
@@ -68,19 +133,19 @@ public class LevelManager : MonoBehaviour
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
 
-        StartCoroutine(VictorySequence());
+        StartCoroutine(EndSequence(panel, shipToDisable));
     }
 
-    private IEnumerator VictorySequence()
+    private IEnumerator EndSequence(GameObject panel, GameObject shipToDisable)
     {
         float elapsedTime = 0f;
         float initialTimeScale = Time.timeScale;
 
-        while (elapsedTime < slowDownDuration)
+        while (elapsedTime < _slowDownDuration)
         {
             elapsedTime += Time.unscaledDeltaTime;
 
-            float progress = elapsedTime / slowDownDuration;
+            float progress = elapsedTime / _slowDownDuration;
             Time.timeScale = Mathf.Lerp(initialTimeScale, 0f, progress);
 
             yield return null;
@@ -88,8 +153,11 @@ public class LevelManager : MonoBehaviour
 
         Time.timeScale = 0f;
 
-        if (victoryPanel != null)
-            victoryPanel.SetActive(true);
+        if (panel != null)
+            panel.SetActive(true);
+
+        if (shipToDisable != null)
+            shipToDisable.SetActive(false);
     }
 
     public void RestartLevel()
@@ -103,6 +171,6 @@ public class LevelManager : MonoBehaviour
     {
         StopAllCoroutines();
         Time.timeScale = 1f;
-        SceneManager.LoadScene(mainMenuSceneName);
+        SceneManager.LoadScene(_mainMenuSceneName);
     }
 }
