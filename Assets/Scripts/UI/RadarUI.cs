@@ -10,6 +10,11 @@ public class RadarUI : MonoBehaviour
     [SerializeField] private RectTransform _container;
     [SerializeField] private Image _blipPrefab;
 
+    [Header("Planets & Satellites")]
+    [SerializeField] private Color _planetColor = Color.blue;
+    [SerializeField] private Color _objectiveColor = Color.yellow;
+    [SerializeField, Min(1f)] private float _planetBlipSize = 24f;
+
     [Header("Projection")]
     [SerializeField, Range(90f, 180f)] private float _maxAngle = 180f;
 
@@ -55,6 +60,8 @@ public class RadarUI : MonoBehaviour
         float radius = _container.rect.width * 0.5f;
         int used = 0;
 
+        LevelObjectiveManager objectives = LevelObjectiveManager.Instance;
+
         for (int i = 0; i < RadarTarget.All.Count; i++)
         {
             RadarTarget target = RadarTarget.All[i];
@@ -68,15 +75,38 @@ public class RadarUI : MonoBehaviour
             if (outOfRange && !_showOutOfRange)
                 continue;
 
-            Color color = _color;
+            bool isPlanet = target.GetComponentInParent<ResourcePlanet>() != null;
+            bool isSatellite = target.GetComponentInParent<SatelliteRing>() != null;
+            bool isPlanetOrSatellite = isPlanet || isSatellite;
+
+            bool isObjective = false;
+            if (isPlanetOrSatellite && objectives != null && objectives.IsObjectiveSatelliteActive)
+            {
+                Transform obj = objectives.ObjectiveSatellite;
+                if (obj != null && (target.transform == obj || target.transform.IsChildOf(obj)))
+                    isObjective = true;
+            }
+
+            Color color;
+            if (isPlanetOrSatellite)
+                color = isObjective ? _objectiveColor : _planetColor;
+            else
+                color = _color;
+
             if (outOfRange)
                 color.a *= _outOfRangeAlpha;
 
             RadarBlip blip = GetBlip(used++);
             blip.Root.anchoredPosition = Project(local, distance, radius);
 
-            float size = SizeForDistance(distance);
-            blip.Dot.rectTransform.sizeDelta = new Vector2(size, size);
+            if (isPlanetOrSatellite)
+                blip.Dot.rectTransform.sizeDelta = new Vector2(_planetBlipSize, _planetBlipSize);
+            else
+            {
+                float size = SizeForDistance(distance);
+                blip.Dot.rectTransform.sizeDelta = new Vector2(size, size);
+            }
+
             blip.Dot.color = color;
         }
 
@@ -89,20 +119,17 @@ public class RadarUI : MonoBehaviour
         float span = Mathf.Max(_range - _nearDistance, 0.01f);
         float t = Mathf.Clamp01((distance - _nearDistance) / span);
         float curved = Mathf.Clamp01(_sizeCurve.Evaluate(t));
-
         return Mathf.Lerp(_nearSize, _farSize, curved);
     }
 
     private Vector2 Project(Vector3 local, float distance, float radius)
     {
-        if (distance < 0.0001f)
-            return Vector2.zero;
+        if (distance < 0.0001f) return Vector2.zero;
 
         Vector3 dir = local / distance;
-
         float angle = Mathf.Acos(Mathf.Clamp(dir.z, -1f, 1f)) * Mathf.Rad2Deg;
-
         Vector2 side = new Vector2(dir.x, dir.y);
+
         if (side.sqrMagnitude < 0.000001f)
             side = Vector2.up;
 

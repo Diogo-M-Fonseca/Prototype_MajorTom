@@ -4,15 +4,21 @@ using UnityEngine;
 public class LevelObjectiveManager : MonoBehaviour
 {
     [Header("Sequence")]
-    [Tooltip("Objectivos pela ordem em que são activados. Só um está activo de cada vez.")]
     [SerializeField] private ObjectiveData[] _objectives;
 
     [Header("References")]
     [SerializeField] private ResourceDelivery _delivery;
 
+    [Header("Satélite Objetivo (KillEnemies)")]
+    [Tooltip("Transform do satélite que fica marcado no radar como objetivo até os inimigos ativarem.")]
+    [SerializeField] private Transform _objectiveSatellite;
+
     private int _currentIndex = -1;
     private int _currentProgress;
     private bool _isComplete;
+    private bool _enemiesActivated;
+
+    public static LevelObjectiveManager Instance { get; private set; }
 
     public event Action<ObjectiveData> OnObjectiveChanged;
     public event Action<ObjectiveData, int, int> OnObjectiveProgressChanged;
@@ -29,6 +35,25 @@ public class LevelObjectiveManager : MonoBehaviour
         !_isComplete && _objectives != null && _currentIndex >= 0 && _currentIndex < _objectives.Length;
 
     public bool IsComplete => _isComplete;
+
+    public Transform ObjectiveSatellite => _objectiveSatellite;
+
+    public bool IsObjectiveSatelliteActive =>
+        HasActiveObjective &&
+        Current.Type == LevelObjectiveType.KillEnemies &&
+        !_enemiesActivated &&
+        _objectiveSatellite != null;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
 
     private void OnEnable()
     {
@@ -63,6 +88,11 @@ public class LevelObjectiveManager : MonoBehaviour
         AddProgress(1);
     }
 
+    public void NotifyEnemiesActivated()
+    {
+        _enemiesActivated = true;
+    }
+
     private void HandleResourcesDelivered(ResourcePlanet planet, int count)
     {
         if (!HasActiveObjective) return;
@@ -86,6 +116,7 @@ public class LevelObjectiveManager : MonoBehaviour
     {
         _currentIndex++;
         _currentProgress = 0;
+        _enemiesActivated = false;
 
         if (_currentIndex >= _objectives.Length)
         {

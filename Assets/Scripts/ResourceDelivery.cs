@@ -4,9 +4,7 @@ using UnityEngine.InputSystem;
 public class ResourceDelivery : MonoBehaviour
 {
     [SerializeField] private ResourceCollector _collector;
-
     [SerializeField] private InputActionReference _deliverAction;
-
     [SerializeField] private AudioClip _deliverClip;
 
     [Header("Voo ate ao planeta")]
@@ -17,11 +15,26 @@ public class ResourceDelivery : MonoBehaviour
     private readonly System.Collections.Generic.List<ResourcePickup> _launching = new();
 
     public ResourcePlanet NearbyPlanet { get; private set; }
+    public string KeyLabel
+    {
+        get
+        {
+            if (_deliverAction == null) return "?";
 
-    public string KeyLabel => _deliverAction != null ? _deliverAction.action.GetBindingDisplayString() : "?";
+            var bindings = _deliverAction.action.bindings;
+            for (int i = 0; i < bindings.Count; i++)
+            {
+                if (bindings[i].path.Contains("<Keyboard>"))
+                {
+                    return bindings[i].ToDisplayString();
+                }
+            }
+
+            return _deliverAction.action.GetBindingDisplayString();
+        }
+    }
 
     public event System.Action<ResourcePlanet, int> Delivered;
-
     public event System.Action<ResourcePlanet> Rejected;
 
     private void Awake()
@@ -34,16 +47,19 @@ public class ResourceDelivery : MonoBehaviour
     {
         if (_deliverAction != null)
             _deliverAction.action.Enable();
-        else
-            Debug.LogWarning($"{name}: falta a ação de entrega (Player/Deliver) no ResourceDelivery.", this);
     }
 
     private void Update()
     {
         NearbyPlanet = FindNearestPlanet();
 
-        if (NearbyPlanet != null && WasPressed())
-            Deliver(NearbyPlanet);
+        if (NearbyPlanet != null && _collector != null && _collector.Count > 0)
+        {
+            if (WasPressed())
+            {
+                Deliver(NearbyPlanet);
+            }
+        }
     }
 
     private bool WasPressed()
@@ -54,19 +70,21 @@ public class ResourceDelivery : MonoBehaviour
     private ResourcePlanet FindNearestPlanet()
     {
         ResourcePlanet best = null;
-        float bestSqr = float.MaxValue;
+        float bestDist = float.MaxValue;
         Vector3 position = transform.position;
 
         foreach (ResourcePlanet planet in ResourcePlanet.All)
         {
-            float sqr = (planet.transform.position - position).sqrMagnitude;
-            float radius = planet.DeliveryRadius;
+            if (planet == null) continue;
 
-            if (sqr > radius * radius || sqr >= bestSqr)
+            float distanceToCenter = Vector3.Distance(planet.transform.position, position);
+            float distanceToSurface = distanceToCenter - planet.SurfaceRadius;
+
+            if (distanceToSurface > planet.DeliveryRadius || distanceToCenter >= bestDist)
                 continue;
 
             best = planet;
-            bestSqr = sqr;
+            bestDist = distanceToCenter;
         }
 
         return best;
@@ -74,25 +92,17 @@ public class ResourceDelivery : MonoBehaviour
 
     private void Deliver(ResourcePlanet planet)
     {
-        if (_collector.Count == 0)
-            return;
-
-        if (planet.Remaining <= 0)
-        {
-            Rejected?.Invoke(planet);
-            return;
-        }
+        if (_collector.Count == 0) return;
+        if (planet.Remaining <= 0) { Rejected?.Invoke(planet); return; }
 
         int accepted = planet.Reserve(_collector.Count);
-
         _launching.Clear();
         int released = _collector.DetachCarried(accepted, _launching);
 
         for (int i = _launching.Count; i < accepted; i++)
             planet.CancelReservation();
 
-        if (released <= 0)
-            return;
+        if (released <= 0) return;
 
         for (int i = 0; i < _launching.Count; i++)
             _launching[i].DeliverTo(planet, _flySpeed, _flyAcceleration, i * _launchInterval);

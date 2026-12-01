@@ -11,10 +11,6 @@ public class EnemySpawner : MonoBehaviour
              "Deve estar desactivado na cena e é activado quando o objectivo for KillEnemies.")]
     [SerializeField] private GameObject _flockGroup;
 
-    [Header("Trigger")]
-    [Tooltip("Só activa o flock se o jogador estiver dentro da área e o objectivo actual for KillEnemies.")]
-    [SerializeField] private string _playerTag = "Player";
-
     private EnemyHealth[] _enemies;
     private bool _playerInside;
     private bool _spawned;
@@ -83,14 +79,11 @@ public class EnemySpawner : MonoBehaviour
 
     private bool IsPlayer(Collider other)
     {
-        if (other.CompareTag(_playerTag))
-            return true;
-
         Transform root = other.attachedRigidbody != null
             ? other.attachedRigidbody.transform
             : other.transform;
 
-        return root.GetComponentInParent<SpaceshipController>() != null;
+        return root.GetComponentInParent<PlayerHealth>() != null;
     }
 
     private void TrySpawn()
@@ -118,8 +111,6 @@ public class EnemySpawner : MonoBehaviour
 
         _spawned = true;
 
-        // Activa o grupo ANTES de subscrever, para que os inimigos fiquem
-        // activeInHierarchy=true e possamos filtrar os que contam.
         _flockGroup.SetActive(true);
 
         if (_enemies == null)
@@ -151,6 +142,9 @@ public class EnemySpawner : MonoBehaviour
         }
 
         OnProgressChanged?.Invoke(0, AliveCount);
+
+        if (_objectives != null)
+            _objectives.NotifyEnemiesActivated();
     }
 
     private void HandleEnemyDied()
