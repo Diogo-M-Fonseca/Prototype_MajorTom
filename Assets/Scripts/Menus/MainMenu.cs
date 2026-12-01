@@ -5,6 +5,8 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField]
     private string _sceneToLoad;
+    [SerializeField]
+    private string artScene;
 
     private void Start()
     {
@@ -14,6 +16,12 @@ public class MainMenu : MonoBehaviour
     public void PlayGame()
     {
         SceneManager.LoadScene(_sceneToLoad);
+    }
+
+    public void ArtScene()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(artScene);
     }
 
     public void Exit()
