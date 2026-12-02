@@ -654,7 +654,7 @@ public class ShipCreatorWindow : EditorWindow
 
             EditorAssetUtility.SetObject(movement, "_profile", _enemyMovement);
             EditorAssetUtility.SetObject(agent, "_behaviour", BaseProfile());
-            EditorAssetUtility.SetObject(health, "_stats", _enemyStats);
+            EditorAssetUtility.SetObject(health, "stats", _enemyStats);
 
             if (_settings.HitFlash)
             {
@@ -690,8 +690,8 @@ public class ShipCreatorWindow : EditorWindow
                 GunController gun = GetOrAdd<GunController>(root);
                 AIGunTrigger trigger = GetOrAdd<AIGunTrigger>(root);
 
-                EditorAssetUtility.SetObject(gun, "_gunData", _enemyGun);
-                EditorAssetUtility.SetObject(gun, "_firingPoint", muzzle);
+                EditorAssetUtility.SetObject(gun, "gunData", _enemyGun);
+                EditorAssetUtility.SetObject(gun, "firingPoint", muzzle);
                 EditorAssetUtility.SetObject(trigger, "_gun", gun);
                 EditorAssetUtility.SetObject(trigger, "_agent", agent);
             }
@@ -937,7 +937,7 @@ public class ShipCreatorWindow : EditorWindow
                     if (guns.Count == 0)
                     {
                         GunController rootGun = GetOrAdd<GunController>(root);
-                        EditorAssetUtility.SetObject(rootGun, "_firingPoint", ShipPrefabUtility.GetOrCreateFiringPoint(root));
+                        EditorAssetUtility.SetObject(rootGun, "firingPoint", ShipPrefabUtility.GetOrCreateFiringPoint(root));
                         guns.Add((rootGun, _playerGun));
                     }
                 }
@@ -952,19 +952,19 @@ public class ShipCreatorWindow : EditorWindow
 
                 foreach ((GunController gun, GunData gunData) in guns)
                 {
-                    EditorAssetUtility.SetObject(gun, "_gunData", gunData);
+                    EditorAssetUtility.SetObject(gun, "gunData", gunData);
 
                     // Sem estas acoes o GunController do jogador nunca dispara nem recarrega.
                     if (_fireAction != null)
-                        EditorAssetUtility.SetObject(gun, "_fireAction", _fireAction);
+                        EditorAssetUtility.SetObject(gun, "fireAction", _fireAction);
 
                     if (_reloadAction != null)
-                        EditorAssetUtility.SetObject(gun, "_reloadAction", _reloadAction);
+                        EditorAssetUtility.SetObject(gun, "reloadAction", _reloadAction);
 
                     if (source != null)
                     {
-                        EditorAssetUtility.SetObject(gun, "_audioSource", source);
-                        EditorAssetUtility.SetObject(gun, "_shootClip", _playerShootClip);
+                        EditorAssetUtility.SetObject(gun, "audioSource", source);
+                        EditorAssetUtility.SetObject(gun, "shootClip", _playerShootClip);
                     }
                 }
             }
@@ -1020,7 +1020,7 @@ public class ShipCreatorWindow : EditorWindow
         }
 
         GunController controller = GetOrAdd<GunController>(mount.gameObject);
-        EditorAssetUtility.SetObject(controller, "_firingPoint", muzzle);
+        EditorAssetUtility.SetObject(controller, "firingPoint", muzzle);
         return controller;
     }
 
@@ -1040,30 +1040,30 @@ public class ShipCreatorWindow : EditorWindow
         // O SpaceshipController exige o Rigidbody, que ja foi adicionado acima.
         SpaceshipController ship = GetOrAdd<SpaceshipController>(root);
 
-        EditorAssetUtility.SetFloat(ship, "_maxSpeed", _movement.MaxSpeed);
-        EditorAssetUtility.SetFloat(ship, "_enginePower", _movement.EnginePower);
-        EditorAssetUtility.SetFloat(ship, "_reverseRatio", _movement.ReverseRatio);
-        EditorAssetUtility.SetFloat(ship, "_throttleResponse", _movement.ThrottleResponse);
-        EditorAssetUtility.SetFloat(ship, "_lateralGrip", _movement.LateralGrip);
-        EditorAssetUtility.SetBool(ship, "_invertForward", _movement.InvertForward);
-        EditorAssetUtility.SetFloat(ship, "_mouseSensitivity", _movement.MouseSensitivity);
-        EditorAssetUtility.SetBool(ship, "_invertMouseY", _movement.InvertMouseY);
-        EditorAssetUtility.SetBool(ship, "_invertMouseX", _movement.InvertMouseX);
-        EditorAssetUtility.SetFloat(ship, "_aimSmoothing", _movement.AimSmoothing);
-        EditorAssetUtility.SetFloat(ship, "_maxRollRate", _movement.MaxRollRate);
-        EditorAssetUtility.SetFloat(ship, "_rollAcceleration", _movement.RollAcceleration);
+        EditorAssetUtility.SetFloat(ship, "maxSpeed", _movement.MaxSpeed);
+        EditorAssetUtility.SetFloat(ship, "enginePower", _movement.EnginePower);
+        EditorAssetUtility.SetFloat(ship, "reverseRatio", _movement.ReverseRatio);
+        EditorAssetUtility.SetFloat(ship, "throttleResponse", _movement.ThrottleResponse);
+        EditorAssetUtility.SetFloat(ship, "lateralGrip", _movement.LateralGrip);
+        EditorAssetUtility.SetBool(ship, "invertForward", _movement.InvertForward);
+        EditorAssetUtility.SetFloat(ship, "mouseSensitivity", _movement.MouseSensitivity);
+        EditorAssetUtility.SetBool(ship, "invertMouseY", _movement.InvertMouseY);
+        EditorAssetUtility.SetBool(ship, "invertMouseX", _movement.InvertMouseX);
+        EditorAssetUtility.SetFloat(ship, "aimSmoothing", _movement.AimSmoothing);
+        EditorAssetUtility.SetFloat(ship, "maxRollRate", _movement.MaxRollRate);
+        EditorAssetUtility.SetFloat(ship, "rollAcceleration", _movement.RollAcceleration);
 
         // Modo de voo: 0 = DirectNose, 1 = FreeReticle (ordem do enum SpaceshipController.FlightMode).
-        EditorAssetUtility.SetEnum(ship, "_flightMode", _movement.FreeReticle ? 1 : 0);
-        EditorAssetUtility.SetFloat(ship, "_reticleConeAngle", _movement.ReticleConeAngle);
-        EditorAssetUtility.SetFloat(ship, "_maxPitchRate", _movement.MaxPitchRate);
-        EditorAssetUtility.SetFloat(ship, "_maxYawRate", _movement.MaxYawRate);
-        EditorAssetUtility.SetFloat(ship, "_turnAcceleration", _movement.TurnAcceleration);
-        EditorAssetUtility.SetFloat(ship, "_bankAngle", _movement.BankAngle);
-        EditorAssetUtility.SetFloat(ship, "_pitchTiltAngle", _movement.PitchTiltAngle);
+        EditorAssetUtility.SetEnum(ship, "flightMode", _movement.FreeReticle ? 1 : 0);
+        EditorAssetUtility.SetFloat(ship, "reticleConeAngle", _movement.ReticleConeAngle);
+        EditorAssetUtility.SetFloat(ship, "maxPitchRate", _movement.MaxPitchRate);
+        EditorAssetUtility.SetFloat(ship, "maxYawRate", _movement.MaxYawRate);
+        EditorAssetUtility.SetFloat(ship, "turnAcceleration", _movement.TurnAcceleration);
+        EditorAssetUtility.SetFloat(ship, "bankAngle", _movement.BankAngle);
+        EditorAssetUtility.SetFloat(ship, "pitchTiltAngle", _movement.PitchTiltAngle);
         Transform bankModel = root.transform.Find("Model");
         if (bankModel != null)
-            EditorAssetUtility.SetObject(ship, "_bankVisual", bankModel);
+            EditorAssetUtility.SetObject(ship, "bankVisual", bankModel);
 
         // O cano segue a mira livre, para os tiros sairem onde esta o crosshair.
         // Um GunAimer em cada ponto de disparo de cada GunController da nave.
@@ -1071,7 +1071,7 @@ public class ShipCreatorWindow : EditorWindow
 
         foreach (GunController gunController in root.GetComponentsInChildren<GunController>(true))
         {
-            Transform point = new SerializedObject(gunController).FindProperty("_firingPoint").objectReferenceValue as Transform;
+            Transform point = new SerializedObject(gunController).FindProperty("firingPoint").objectReferenceValue as Transform;
 
             if (point != null && !gimbalMuzzles.Contains(point))
                 gimbalMuzzles.Add(point);
@@ -1082,14 +1082,14 @@ public class ShipCreatorWindow : EditorWindow
             GunAimer gimbal = muzzleTransform.GetComponent<GunAimer>();
             if (gimbal == null)
                 gimbal = muzzleTransform.gameObject.AddComponent<GunAimer>();
-            EditorAssetUtility.SetObject(gimbal, "_ship", ship);
+            EditorAssetUtility.SetObject(gimbal, "ship", ship);
         }
 
         ShipInputAdapter input = GetOrAdd<ShipInputAdapter>(root);
-        EditorAssetUtility.SetObject(input, "_ship", ship);
-        EditorAssetUtility.SetObject(input, "_move", _moveAction);
-        EditorAssetUtility.SetObject(input, "_look", _lookAction);
-        EditorAssetUtility.SetBool(input, "_lockCursor", _movement.LockCursor);
+        EditorAssetUtility.SetObject(input, "ship", ship);
+        EditorAssetUtility.SetObject(input, "move", _moveAction);
+        EditorAssetUtility.SetObject(input, "look", _lookAction);
+        EditorAssetUtility.SetBool(input, "lockCursor", _movement.LockCursor);
     }
 
     // Boost (precisa do SpaceshipController) e escudo. Com a opcao desligada, remove-os do prefab.
@@ -1206,8 +1206,27 @@ public class ShipCreatorWindow : EditorWindow
         }
     }
 
-    private static InputActionReference FindActionReference(string mapName, string actionName) =>
-        EditorAssetUtility.FindActionReference(mapName, actionName);
+    // Procura nos InputActionAssets do projeto a referencia da acao <mapa>/<acao>.
+    private static InputActionReference FindActionReference(string mapName, string actionName)
+    {
+        foreach (string guid in AssetDatabase.FindAssets("t:InputActionAsset"))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+
+            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
+            {
+                if (asset is not InputActionReference reference)
+                    continue;
+
+                InputAction action = reference.action;
+                if (action != null && action.actionMap != null &&
+                    action.actionMap.name == mapName && action.name == actionName)
+                    return reference;
+            }
+        }
+
+        return null;
+    }
 
     private void AddExtraScripts(GameObject root)
     {
@@ -1324,8 +1343,6 @@ public class ShipCreatorWindow : EditorWindow
             if (_satellite.PassClip != null)
                 EditorAssetUtility.SetObject(ring, "_passClip", _satellite.PassClip);
 
-            BuildRingZone(root, ring, Mathf.Max(0.1f, radius));
-
             ShipPrefabUtility.SetLayerRecursively(root, _satelliteLayer);
 
             RemoveMissingScripts(root);
@@ -1345,45 +1362,12 @@ public class ShipCreatorWindow : EditorWindow
         _so.Update();
     }
 
-    // Zona de passagem: collider trigger fino no centro do aro (plano XY, espessura em Z) com o SatelliteRingTrigger,
-    // que avisa o SatelliteRing quando o jogador passa. Se o prefab ja tiver um SatelliteRingTrigger proprio, nao mexe.
-    private static void BuildRingZone(GameObject root, SatelliteRing ring, float radius)
-    {
-        Transform zone = root.transform.Find("RingZone");
-
-        if (zone == null)
-        {
-            if (root.GetComponentInChildren<SatelliteRingTrigger>(true) != null)
-                return;
-
-            GameObject zoneObject = new GameObject("RingZone");
-            zoneObject.transform.SetParent(root.transform, false);
-            zone = zoneObject.transform;
-        }
-
-        zone.localPosition = Vector3.zero;
-        zone.localRotation = Quaternion.identity;
-        zone.localScale = Vector3.one;
-
-        BoxCollider box = GetOrAdd<BoxCollider>(zone.gameObject);
-        box.isTrigger = true;
-        box.center = Vector3.zero;
-        box.size = new Vector3(radius * 2f, radius * 2f, Mathf.Max(2f, radius * 0.25f));
-
-        SatelliteRingTrigger trigger = GetOrAdd<SatelliteRingTrigger>(zone.gameObject);
-        EditorAssetUtility.SetObject(trigger, "_ring", ring);
-    }
-
     // MeshCollider (nao convexo) em cada malha do aro, para o jogador bater na estrutura mas poder passar no buraco.
     // Nao faz nada se o prefab ja tiver algum collider.
     private static void AddMeshColliders(GameObject root)
     {
-        // A zona de passagem (trigger) nao conta como collider da estrutura.
-        foreach (Collider existing in root.GetComponentsInChildren<Collider>())
+        if (root.GetComponentInChildren<Collider>() != null)
         {
-            if (existing.GetComponent<SatelliteRingTrigger>() != null)
-                continue;
-
             Debug.Log($"Ship Creator: '{root.name}' ja tem collider, nao adicionei outro.");
             return;
         }
@@ -1412,7 +1396,7 @@ public class ShipCreatorWindow : EditorWindow
         EditorGUILayout.LabelField("Pools de projeteis", EditorStyles.boldLabel);
         Prop("_poolInitialCapacity", "Capacidade inicial");
         Prop("_poolMaxCapacity", "Capacidade maxima");
-        Prop("_applyHitMask", "Acrescentar as layers ao hitMask do prefab do projetil");
+        Prop("_applyHitMask", "Escrever o hitMask no prefab do projetil");
 
         EditorGUILayout.Space(2);
         EditorGUILayout.LabelField("Jogador", EditorStyles.miniBoldLabel);
@@ -1555,12 +1539,8 @@ public class ShipCreatorWindow : EditorWindow
 
             try
             {
-                // Acrescenta (|=) em vez de substituir, para nao apagar layers que o Asteroid Setup ja tinha posto.
                 Projectile projectile = contents.GetComponent<Projectile>();
-                SerializedObject projectileSerialized = new SerializedObject(projectile);
-                SerializedProperty maskProperty = projectileSerialized.FindProperty("_hitMask");
-                maskProperty.intValue |= hitMask.value;
-                projectileSerialized.ApplyModifiedProperties();
+                EditorAssetUtility.SetInt(projectile, "hitMask", hitMask.value);
                 PrefabUtility.SaveAsPrefabAsset(contents, prefabPath);
             }
             finally
@@ -1575,9 +1555,9 @@ public class ShipCreatorWindow : EditorWindow
         Undo.RegisterCreatedObjectUndo(poolObject, "Create projectile pool");
 
         ProjectilePool pool = poolObject.AddComponent<ProjectilePool>();
-        EditorAssetUtility.SetObject(pool, "_projectilePrefab", prefabProjectile);
-        EditorAssetUtility.SetInt(pool, "_initialCapacity", _poolInitialCapacity);
-        EditorAssetUtility.SetInt(pool, "_maxCapacity", Mathf.Max(_poolInitialCapacity, _poolMaxCapacity));
+        EditorAssetUtility.SetObject(pool, "projectilePrefab", prefabProjectile);
+        EditorAssetUtility.SetInt(pool, "initialCapacity", _poolInitialCapacity);
+        EditorAssetUtility.SetInt(pool, "maxCapacity", Mathf.Max(_poolInitialCapacity, _poolMaxCapacity));
 
         Selection.activeGameObject = poolObject;
         Debug.Log($"Ship Creator: pool '{objectName}' criada.", poolObject);
@@ -1602,7 +1582,7 @@ public class ShipCreatorWindow : EditorWindow
         foreach (GunController playerGun in playerGuns)
         {
             if (_playerPool != null)
-                EditorAssetUtility.SetObject(playerGun, "_projectilePool", _playerPool);
+                EditorAssetUtility.SetObject(playerGun, "projectilePool", _playerPool);
         }
 
         if (playerGuns.Length > 0 && _playerPool == null)
@@ -1636,7 +1616,7 @@ public class ShipCreatorWindow : EditorWindow
         if (ship == null)
             return _movement.InvertForward;
 
-        SerializedProperty property = new SerializedObject(ship).FindProperty("_invertForward");
+        SerializedProperty property = new SerializedObject(ship).FindProperty("invertForward");
         return property != null ? property.boolValue : _movement.InvertForward;
     }
 
@@ -1664,13 +1644,13 @@ public class ShipCreatorWindow : EditorWindow
         if (follow == null)
             follow = Undo.AddComponent<CameraFollow>(cameraObject);
 
-        EditorAssetUtility.SetObject(follow, "_target", target);
-        EditorAssetUtility.SetBool(follow, "_invertForward", invertForward);
-        EditorAssetUtility.SetFloat(follow, "_distance", _cameraSettings.Distance);
-        EditorAssetUtility.SetFloat(follow, "_height", _cameraSettings.Height);
-        EditorAssetUtility.SetFloat(follow, "_lookAheadDistance", _cameraSettings.LookAheadDistance);
-        EditorAssetUtility.SetFloat(follow, "_positionSmoothTime", _cameraSettings.PositionSmoothTime);
-        EditorAssetUtility.SetFloat(follow, "_rotationSharpness", _cameraSettings.RotationSharpness);
+        EditorAssetUtility.SetObject(follow, "target", target);
+        EditorAssetUtility.SetBool(follow, "invertForward", invertForward);
+        EditorAssetUtility.SetFloat(follow, "distance", _cameraSettings.Distance);
+        EditorAssetUtility.SetFloat(follow, "height", _cameraSettings.Height);
+        EditorAssetUtility.SetFloat(follow, "lookAheadDistance", _cameraSettings.LookAheadDistance);
+        EditorAssetUtility.SetFloat(follow, "positionSmoothTime", _cameraSettings.PositionSmoothTime);
+        EditorAssetUtility.SetFloat(follow, "rotationSharpness", _cameraSettings.RotationSharpness);
 
         SetupBoostEffect(cameraObject, follow);
 
@@ -1934,13 +1914,13 @@ public class ShipCreatorWindow : EditorWindow
 
         GunController gun = instance.GetComponent<GunController>();
         if (gun != null)
-            EditorAssetUtility.SetObject(gun, "_projectilePool", _enemyPool);
+            EditorAssetUtility.SetObject(gun, "projectilePool", _enemyPool);
 
         // Se ja houver pontuacao na cena, o inimigo passa a dar pontos ao morrer.
         EnemyHealth health = instance.GetComponent<EnemyHealth>();
         ScoreManager score = FindFirstObjectByType<ScoreManager>();
         if (health != null && score != null)
-            EditorAssetUtility.SetObject(health, "_scoreManager", score);
+            EditorAssetUtility.SetObject(health, "scoreManager", score);
     }
 
     private static Quaternion GetFacing(Vector3 position, Transform target)
@@ -2089,14 +2069,14 @@ public class ShipCreatorWindow : EditorWindow
         if (positioner == null)
             positioner = Undo.AddComponent<AimPositioner>(canvas.gameObject);
 
-        EditorAssetUtility.SetObject(positioner, "_shipTransform", player.transform);
-        EditorAssetUtility.SetObject(positioner, "_aimOrigin", firingPoint);
-        EditorAssetUtility.SetObject(positioner, "_aimRect", crosshair);
-        EditorAssetUtility.SetObject(positioner, "_aimCamera", camera);
-        EditorAssetUtility.SetFloat(positioner, "_aimDistance", distance);
+        EditorAssetUtility.SetObject(positioner, "shipTransform", player.transform);
+        EditorAssetUtility.SetObject(positioner, "aimOrigin", firingPoint);
+        EditorAssetUtility.SetObject(positioner, "aimRect", crosshair);
+        EditorAssetUtility.SetObject(positioner, "aimCamera", camera);
+        EditorAssetUtility.SetFloat(positioner, "aimDistance", distance);
 
-        // O TargetLockSystem cria o AimAssist se faltar, mas em edicao o Awake nao corre,
-        // por isso o AimAssist e adicionado aqui. A UI e a acao de lock sao ligadas abaixo.
+        // O TargetLockSystem constroi a propria UI e cria o AimAssist se faltar, mas em edicao
+        // o Awake nao corre, por isso o AimAssist e adicionado aqui.
         TargetLockSystem lockSystem = FindFirstObjectByType<TargetLockSystem>();
         if (lockSystem == null)
         {
@@ -2105,17 +2085,15 @@ public class ShipCreatorWindow : EditorWindow
             lockSystem = Undo.AddComponent<TargetLockSystem>(lockObject);
         }
 
-        EditorAssetUtility.SetObject(lockSystem, "_ui", HudUiBuilder.EnsureTargetLockUI(_hudFolder));
-        EditorAssetUtility.AssignAction(lockSystem, "_lockAction", "Player", "LockTarget");
-        EditorAssetUtility.SetFloat(lockSystem, "_selectionRadius", _lockSelectionRadius);
-        EditorAssetUtility.SetFloat(lockSystem, "_cameraFocusBlend", _lockCameraFocusBlend);
-        EditorAssetUtility.SetFloat(lockSystem, "_aimDistance", Mathf.Abs(_aimDistance));
+        EditorAssetUtility.SetFloat(lockSystem, "selectionRadius", _lockSelectionRadius);
+        EditorAssetUtility.SetFloat(lockSystem, "cameraFocusBlend", _lockCameraFocusBlend);
+        EditorAssetUtility.SetFloat(lockSystem, "aimDistance", Mathf.Abs(_aimDistance));
 
         AimAssist assist = lockSystem.GetComponent<AimAssist>();
         if (assist == null)
             assist = Undo.AddComponent<AimAssist>(lockSystem.gameObject);
 
-        EditorAssetUtility.SetFloat(assist, "_assistLevel", _aimAssistLevel);
+        EditorAssetUtility.SetFloat(assist, "assistLevel", _aimAssistLevel);
 
         LinkSceneEnemies();
 
@@ -2198,8 +2176,8 @@ public class ShipCreatorWindow : EditorWindow
         if (ui == null)
             ui = Undo.AddComponent<ScoreUI>(text.gameObject);
 
-        EditorAssetUtility.SetObject(ui, "_scoreText", text);
-        EditorAssetUtility.SetObject(ui, "_scoreManager", manager);
+        EditorAssetUtility.SetObject(ui, "scoreText", text);
+        EditorAssetUtility.SetObject(ui, "scoreManager", manager);
 
         LinkSceneEnemies();
 
@@ -2224,7 +2202,7 @@ public class ShipCreatorWindow : EditorWindow
             EnemyHealth health = agent.GetComponent<EnemyHealth>();
             if (score != null && health != null)
             {
-                EditorAssetUtility.SetObject(health, "_scoreManager", score);
+                EditorAssetUtility.SetObject(health, "scoreManager", score);
                 scoreLinked++;
             }
         }
@@ -2711,9 +2689,9 @@ public class AsteroidSetupWindow : EditorWindow
 
         if (string.IsNullOrEmpty(filter))
         {
-            // Sem pai nem filtro: procura objetos com "Asteroid" no nome.
+            // Sem pai nem filtro: procura objetos com "Planet" no nome.
             if (parent == null)
-                filter = "Asteroid";
+                filter = "Planet";
         }
 
         if (string.IsNullOrEmpty(filter))
@@ -3033,7 +3011,7 @@ public class AsteroidSetupWindow : EditorWindow
         }
 
         SerializedObject serialized = new SerializedObject(projectile);
-        SerializedProperty hitMask = serialized.FindProperty("_hitMask");
+        SerializedProperty hitMask = serialized.FindProperty("hitMask");
 
         if (hitMask == null)
         {
@@ -3087,7 +3065,6 @@ public class AsteroidSetupWindow : EditorWindow
 
             EditorAssetUtility.SetObject(delivery, "_collector", collector);
             EditorAssetUtility.SetObject(delivery, "_deliverClip", s.DeliverClip);
-            EditorAssetUtility.AssignAction(delivery, "_deliverAction", "Player", "Deliver");
 
             EditorUtility.SetDirty(delivery);
 
@@ -3123,7 +3100,6 @@ public class AsteroidSetupWindow : EditorWindow
                 delivery = contents.AddComponent<ResourceDelivery>();
 
             EditorAssetUtility.SetObject(delivery, "_deliverClip", s.DeliverClip);
-            EditorAssetUtility.AssignAction(delivery, "_deliverAction", "Player", "Deliver");
             PrefabUtility.SaveAsPrefabAsset(contents, path);
         }
         finally
@@ -3554,7 +3530,6 @@ public class PlanetSetupWindow : EditorWindow
             delivery = Undo.AddComponent<ResourceDelivery>(ship);
 
         EditorAssetUtility.SetObject(delivery, "_collector", collector);
-        EditorAssetUtility.AssignAction(delivery, "_deliverAction", "Player", "Deliver");
 
         if (s.DeliverClip != null)
             EditorAssetUtility.SetObject(delivery, "_deliverClip", s.DeliverClip);

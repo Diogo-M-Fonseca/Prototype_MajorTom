@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 47abc95db1ac122428b488e5fdcd0127, type: 3}
   m_Name: MachineGunData
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
-  weaponName: Machine Gun
-  weaponIcon: {fileID: 0}
-  weaponBehaviour: {fileID: 11400000, guid: fd29898f187829349b922b8b6aa3948a, type: 2}
-  heatPerSecond: 0.25
-  coolingPerSecond: 0.15
-  resumeHeatThreshold: 0.3
+  _weaponName: 
+  _weaponIcon: {fileID: 0}
+  _weaponBehaviour: {fileID: 11400000, guid: fd29898f187829349b922b8b6aa3948a, type: 2}
+  _heatPerSecond: 0.25
+  _coolingPerSecond: 0.15
+  _resumeHeatThreshold: 0.3

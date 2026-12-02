@@ -8,6 +8,8 @@ public class ShipInputAdapter : MonoBehaviour
     [SerializeField] InputActionReference _look;
     [SerializeField] bool _lockCursor = true;
 
+    private bool _lockedNow;
+
     void OnEnable()
     {
         _move.action.Enable();
@@ -24,11 +26,23 @@ public class ShipInputAdapter : MonoBehaviour
 
     void Update()
     {
-        Keyboard kb = Keyboard.current;
+        _lockedNow = Cursor.lockState == CursorLockMode.Locked;
+
+        SettingsUI menu = SettingsUI.Instance;
+        if (menu != null && menu.IsOpen)
+        {
+            if (_ship != null) _ship.SetInput(0f, 0f);
+            return;
+        }
+
+        if (LevelManager.Instance != null && LevelManager.Instance.HasEnded)
+        {
+            if (_ship != null) _ship.SetInput(0f, 0f);
+            return;
+        }
+
         Mouse mouse = Mouse.current;
-        if (kb != null && kb.escapeKey.wasPressedThisFrame)
-            SetCursorLocked(false);
-        else if (mouse != null && mouse.leftButton.wasPressedThisFrame && !_lockedNow)
+        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !_lockedNow)
             SetCursorLocked(true);
 
         Vector2 m = _move.action.ReadValue<Vector2>();
@@ -40,8 +54,6 @@ public class ShipInputAdapter : MonoBehaviour
             _ship.AddLook(l.x, l.y);
         }
     }
-
-    bool _lockedNow;
 
     void SetCursorLocked(bool locked)
     {

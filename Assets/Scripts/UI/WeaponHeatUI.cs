@@ -11,64 +11,21 @@ public class WeaponHeatUI : MonoBehaviour
     [SerializeField] private Color _normalColor = Color.green;
     [SerializeField] private Color _overheatedColor = Color.red;
 
-    private Weapon _currentWeapon;
-
-    private void Start()
+    private void Update()
     {
         if (_weaponManager == null || _heatFill == null)
-        {
-            Debug.LogError("WeaponHeatUI: References não configuradas.", this);
             return;
-        }
 
-        _weaponManager.OnSelectedWeaponChanged += SetWeapon;
+        Weapon weapon = _weaponManager.CurrentWeapon;
 
-        SetWeapon(_weaponManager.CurrentWeapon);
-    }
-
-    private void OnDestroy()
-    {
-        if (_weaponManager != null)
-            _weaponManager.OnSelectedWeaponChanged -= SetWeapon;
-
-        UnsubscribeFromWeapon();
-    }
-
-    private void SetWeapon(Weapon weapon)
-    {
-        UnsubscribeFromWeapon();
-
-        _currentWeapon = weapon;
-
-        if (_currentWeapon == null)
+        if (weapon == null)
         {
             _heatFill.fillAmount = 0f;
+            _heatFill.color = _normalColor;
             return;
         }
 
-        _currentWeapon.OnHeatChanged += UpdateHeatBar;
-        _currentWeapon.OnOverheatChanged += UpdateOverheatState;
-
-        UpdateHeatBar(_currentWeapon.CurrentHeat);
-        UpdateOverheatState(_currentWeapon.IsOverheated);
-    }
-
-    private void UnsubscribeFromWeapon()
-    {
-        if (_currentWeapon == null)
-            return;
-
-        _currentWeapon.OnHeatChanged -= UpdateHeatBar;
-        _currentWeapon.OnOverheatChanged -= UpdateOverheatState;
-    }
-
-    private void UpdateHeatBar(float heat)
-    {
-        _heatFill.fillAmount = heat;
-    }
-
-    private void UpdateOverheatState(bool overheated)
-    {
-        _heatFill.color = overheated ? _overheatedColor : _normalColor;
+        _heatFill.fillAmount = weapon.CurrentHeat;
+        _heatFill.color = weapon.IsOverheated ? _overheatedColor : _normalColor;
     }
 }

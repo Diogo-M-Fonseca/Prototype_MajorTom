@@ -11,7 +11,15 @@ public class EnemySpawner : MonoBehaviour
              "Deve estar desactivado na cena e é activado quando o objectivo for KillEnemies.")]
     [SerializeField] private GameObject _flockGroup;
 
+    [Header("Spawn")]
+    [Tooltip("Raio à volta do jogador onde os inimigos aparecem.")]
+    [SerializeField, Min(1f)] private float _spawnRadius = 60f;
+
+    [Tooltip("Se ligado, cada inimigo fica virado para o jogador quando spawna.")]
+    [SerializeField] private bool _facePlayer = true;
+
     private EnemyHealth[] _enemies;
+    private Transform _playerTransform;
     private bool _playerInside;
     private bool _spawned;
 
@@ -66,6 +74,10 @@ public class EnemySpawner : MonoBehaviour
             return;
 
         _playerInside = true;
+        _playerTransform = other.attachedRigidbody != null
+            ? other.attachedRigidbody.transform
+            : other.transform;
+
         TrySpawn();
     }
 
@@ -84,6 +96,16 @@ public class EnemySpawner : MonoBehaviour
             : other.transform;
 
         return root.GetComponentInParent<PlayerHealth>() != null;
+    }
+
+    private Transform GetPlayer()
+    {
+        if (_playerTransform != null)
+            return _playerTransform;
+
+        PlayerHealth player = FindFirstObjectByType<PlayerHealth>();
+        _playerTransform = player != null ? player.transform : null;
+        return _playerTransform;
     }
 
     private void TrySpawn()
@@ -110,6 +132,10 @@ public class EnemySpawner : MonoBehaviour
         }
 
         _spawned = true;
+
+        Transform player = GetPlayer();
+        if (player != null)
+            PositionFlockAroundPlayer(player);
 
         _flockGroup.SetActive(true);
 
@@ -147,6 +173,63 @@ public class EnemySpawner : MonoBehaviour
             _objectives.NotifyEnemiesActivated();
     }
 
+    private void PositionFlockAroundPlayer(Transform player)
+    {
+        if (player == null || _enemies == null)
+            return;
+
+        Flock flock = _flockGroup.GetComponent<Flock>();
+        if (flock == null)
+            flock = _flockGroup.GetComponentInChildren<Flock>();
+
+        if (flock != null)
+        {
+            flock.SetTarget(player);
+            Debug.Log("[EnemySpawner] Flock.Target = player", this);
+        }
+        else
+        {
+            Debug.LogWarning("[EnemySpawner] _flockGroup não tem componente Flock. O alvo não vai ser definido globalmente.", this);
+        }
+
+        int placed = 0;
+
+        for (int i = 0; i < _enemies.Length; i++)
+        {
+            EnemyHealth enemy = _enemies[i];
+
+            if (enemy == null)
+                continue;
+
+            Vector3 direction = UnityEngine.Random.onUnitSphere;
+            if (direction.sqrMagnitude < 0.01f)
+                direction = Vector3.forward;
+
+            Vector3 spawnPosition = player.position + direction.normalized * _spawnRadius;
+            enemy.transform.position = spawnPosition;
+
+            if (_facePlayer)
+            {
+                Vector3 toPlayer = player.position - spawnPosition;
+                if (toPlayer.sqrMagnitude > 0.01f)
+                    enemy.transform.rotation = Quaternion.LookRotation(toPlayer);
+            }
+
+            SteeringAgent agent = enemy.GetComponentInChildren<SteeringAgent>();
+            if (agent != null)
+            {
+                agent.SetTarget(player);
+
+                if (flock != null)
+                    agent.JoinFlock(flock);
+            }
+
+            placed++;
+        }
+
+        Debug.Log($"[EnemySpawner] {placed} inimigos posicionados à volta do jogador (raio {_spawnRadius}) com alvo definido.", this);
+    }
+
     private void HandleEnemyDied()
     {
         AliveCount = Mathf.Max(0, AliveCount - 1);
@@ -178,6 +261,22 @@ public class EnemySpawner : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = new Color(1f, 0.3f, 0.3f, 0.35f);
-        Gizmos.DrawWireSphere(transform.position, 40f);
+
+        Collider col = GetComponent<Collider>();
+        if (col != null)
+        {
+            Gizmos.matrix = transform.localToWorldMatrix;
+
+            if (col is BoxCollider box)
+                Gizmos.DrawWireCube(box.center, box.size);
+            else if (col is SphereCollider sphere)
+                Gizmos.DrawWireSphere(sphere.center, sphere.radius);
+        }
+
+        if (Application.isPlaying && _spawned && _playerTransform != null)
+        {
+            Gizmos.color = new Color(0.3f, 1f, 0.3f, 0.6f);
+            Gizmos.DrawWireSphere(_playerTransform.position, _spawnRadius);
+        }
     }
 }

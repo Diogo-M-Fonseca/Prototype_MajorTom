@@ -191,6 +191,33 @@ public class ResourceCollector : MonoBehaviour
             OnCountChanged?.Invoke(_carried.Count);
     }
 
+    public void DebugAddResources(int amount)
+    {
+        AsteroidPool pool = FindFirstObjectByType<AsteroidPool>();
+
+        if (pool == null)
+        {
+            Debug.LogWarning("[Cheat] Sem AsteroidPool na cena para criar recursos.");
+            return;
+        }
+
+        int added = 0;
+
+        for (int i = 0; i < amount; i++)
+        {
+            if (IsFull) break;
+
+            Vector3 position = transform.position + Random.insideUnitSphere * 3f;
+            ResourcePickup pickup = pool.GetResource(position, Random.rotation, Vector3.zero);
+            pickup.MarkCollected();
+            _carried.Add(pickup);
+            added++;
+        }
+
+        if (added > 0)
+            OnCountChanged?.Invoke(_carried.Count);
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4902140739455310701}
   - component: {fileID: 3269409324199080214}
+  - component: {fileID: 2176988090667994462}
   m_Layer: 8
   m_Name: Satellite
   m_TagString: Untagged
@@ -46,12 +47,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ee570c32aca6b84e9aa7c6a642f70c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SatelliteRing
-  _player: {fileID: 0}
-  _center: {fileID: 0}
   _innerRadius: 5.004037
   _oneShot: 0
   _cooldown: 5
-  _speedMultiplier: 3
+  _speedMultiplier: 10
   _boostDuration: 4
   _shieldAmount: 50
   _shieldDuration: 10
@@ -60,6 +59,18 @@ MonoBehaviour:
   _passed:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2176988090667994462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 743661976166339825}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 110d5b10da7facb458b4baab529cea78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RadarTarget
 --- !u!1 &3006415197866783410
 GameObject:
   m_ObjectHideFlags: 0
@@ -72,6 +83,8 @@ GameObject:
   - component: {fileID: 1006834462327416692}
   - component: {fileID: 7820140743756728004}
   - component: {fileID: 2300203463091579986}
+  - component: {fileID: 2320036684178691034}
+  - component: {fileID: 3720541895374274732}
   m_Layer: 8
   m_Name: SateliteTrigger
   m_TagString: Untagged
@@ -172,6 +185,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &2320036684178691034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3006415197866783410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c63b3be9f824dd4ca2d9b32f05ad585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SatelliteRingTrigger
+  _ring: {fileID: 3269409324199080214}
+--- !u!114 &3720541895374274732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3006415197866783410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c63b3be9f824dd4ca2d9b32f05ad585, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SatelliteRingTrigger
+  _ring: {fileID: 3269409324199080214}
 --- !u!1001 &569851758120947596
 PrefabInstance:
   m_ObjectHideFlags: 0

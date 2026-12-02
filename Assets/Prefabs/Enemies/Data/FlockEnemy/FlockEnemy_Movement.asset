@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7436b5da861f38b4f82584f297f01fd2, type: 3}
   m_Name: FlockEnemy_Movement
   m_EditorClassIdentifier: Assembly-CSharp::MovementProfile
-  _minSpeed: 15
-  _maxSpeed: 35
-  _acceleration: 20
-  _lateralGrip: 100
-  _maxTurnRate: 150
+  _minSpeed: 30
+  _maxSpeed: 80
+  _acceleration: 80
+  _lateralGrip: 150
+  _maxTurnRate: 250

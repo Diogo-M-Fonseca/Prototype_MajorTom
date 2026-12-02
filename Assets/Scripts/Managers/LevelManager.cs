@@ -26,6 +26,18 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private string _mainMenuSceneName = "MainMenu";
 
     private bool _gameEnded;
+    public static LevelManager Instance { get; private set; }
+    public bool HasEnded => _gameEnded;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
 
     private void OnEnable()
     {
@@ -143,15 +155,19 @@ public class LevelManager : MonoBehaviour
 
         while (elapsedTime < _slowDownDuration)
         {
-            elapsedTime += Time.unscaledDeltaTime;
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
 
+            elapsedTime += Time.unscaledDeltaTime;
             float progress = elapsedTime / _slowDownDuration;
             Time.timeScale = Mathf.Lerp(initialTimeScale, 0f, progress);
-
             yield return null;
         }
 
         Time.timeScale = 0f;
+
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
 
         if (panel != null)
             panel.SetActive(true);
@@ -172,5 +188,10 @@ public class LevelManager : MonoBehaviour
         StopAllCoroutines();
         Time.timeScale = 1f;
         SceneManager.LoadScene(_mainMenuSceneName);
+    }
+
+    public void DebugCompleteLevel()
+    {
+        CompleteLevel();
     }
 }

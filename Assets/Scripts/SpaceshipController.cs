@@ -232,6 +232,7 @@ public class SpaceshipController : MonoBehaviour
         _rb.angularDamping = 0f;
         _rb.interpolation = RigidbodyInterpolation.Interpolate;
         _rb.constraints = RigidbodyConstraints.None;
+        _mouseSensitivity = GameSettings.MouseSensitivity;
 
         _aimDir = Nose;
         if (_bankVisual == null)
@@ -379,5 +380,10 @@ public class SpaceshipController : MonoBehaviour
                 _rb.linearVelocity = Vector3.MoveTowards(current, goal, _limitBrakeDecel * dt);
             }
         }
+    }
+
+    public void SetMouseSensitivity(float value)
+    {
+        _mouseSensitivity = Mathf.Max(0.01f, value);
     }
 }

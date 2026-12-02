@@ -128,43 +128,6 @@ public static class EditorAssetUtility
     public static void SetEnum(Object target, string field, int index) =>
         Apply(target, field, property => property.enumValueIndex = index);
 
-    // Procura nos InputActionAssets do projeto a referencia da acao <mapa>/<acao>.
-    public static InputActionReference FindActionReference(string mapName, string actionName)
-    {
-        foreach (string guid in AssetDatabase.FindAssets("t:InputActionAsset"))
-        {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-
-            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
-            {
-                if (asset is not InputActionReference reference)
-                    continue;
-
-                InputAction action = reference.action;
-                if (action != null && action.actionMap != null &&
-                    action.actionMap.name == mapName && action.name == actionName)
-                    return reference;
-            }
-        }
-
-        return null;
-    }
-
-    // Liga a acao <mapa>/<acao> ao campo, sem apagar o que ja estiver la se a acao nao existir.
-    public static void AssignAction(Object target, string field, string mapName, string actionName)
-    {
-        InputActionReference reference = FindActionReference(mapName, actionName);
-
-        if (reference == null)
-        {
-            Debug.LogWarning($"Game Tools: nao encontrei a acao '{mapName}/{actionName}'. " +
-                             $"Cria-a no asset de Input Actions e atribui '{field}' em {target.name}.");
-            return;
-        }
-
-        SetObject(target, field, reference);
-    }
-
     private static void Apply(Object target, string field, System.Action<SerializedProperty> setter)
     {
         SerializedObject serialized = new SerializedObject(target);
@@ -451,13 +414,11 @@ public static class EnemyDataFactory
         if (settings.CreateGun)
         {
             gun = EditorAssetUtility.LoadOrCreateAsset<GunData>(typeFolder, $"{name}_Gun");
-            EditorAssetUtility.SetString(gun, "_gunName", name);
-            EditorAssetUtility.SetFloat(gun, "_damage", settings.Damage);
-            EditorAssetUtility.SetFloat(gun, "_fireRate", settings.FireRate);
-            EditorAssetUtility.SetFloat(gun, "_projectileSpeed", settings.ProjectileSpeed);
-            EditorAssetUtility.SetFloat(gun, "_range", settings.Range);
-            EditorAssetUtility.SetInt(gun, "_maxAmmo", settings.MaxAmmo);
-            EditorAssetUtility.SetFloat(gun, "_reloadDuration", settings.ReloadDuration);
+            EditorAssetUtility.SetString(gun, "gunName", name);
+            EditorAssetUtility.SetFloat(gun, "damage", settings.Damage);
+            EditorAssetUtility.SetFloat(gun, "fireRate", settings.FireRate);
+            EditorAssetUtility.SetFloat(gun, "projectileSpeed", settings.ProjectileSpeed);
+            EditorAssetUtility.SetFloat(gun, "range", settings.Range);
         }
 
         AssetDatabase.SaveAssets();
@@ -786,9 +747,6 @@ public class EnemyDataSettings
     [SerializeField] private float _fireRate = 4f;
     [SerializeField] private float _projectileSpeed = 80f;
     [SerializeField] private float _range = 150f;
-    [Tooltip("Com 0 o GunController nunca dispara (CurrentAmmo == MaxAmmo logo de inicio).")]
-    [SerializeField, Min(1)] private int _maxAmmo = 30;
-    [SerializeField, Min(0.1f)] private float _reloadDuration = 1.5f;
 
     public string Name => _name;
     public string Folder => _folder;
@@ -854,8 +812,6 @@ public class EnemyDataSettings
     public float FireRate => _fireRate;
     public float ProjectileSpeed => _projectileSpeed;
     public float Range => _range;
-    public int MaxAmmo => _maxAmmo;
-    public float ReloadDuration => _reloadDuration;
 
     public void SetObstacleMask(LayerMask mask) => _obstacleMask = mask;
 }
@@ -1221,9 +1177,6 @@ public static class PlanetExtras
     {
         if (planet == null)
             return;
-
-        // A UI do aviso e da info do planeta vive na cena (PlanetPromptView).
-        HudUiBuilder.EnsurePlanetPromptView();
 
         if (planet.GetComponent<ResourcePlanetPrompt>() == null)
             Undo.AddComponent<ResourcePlanetPrompt>(planet);

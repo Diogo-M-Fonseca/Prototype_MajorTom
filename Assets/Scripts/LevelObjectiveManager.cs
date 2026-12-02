@@ -128,4 +128,12 @@ public class LevelObjectiveManager : MonoBehaviour
         OnObjectiveChanged?.Invoke(Current);
         OnObjectiveProgressChanged?.Invoke(Current, 0, Current.TargetCount);
     }
+
+    public void DebugCompleteAll()
+    {
+        if (_isComplete) return;
+
+        _isComplete = true;
+        OnAllObjectivesCompleted?.Invoke();
+    }
 }

@@ -7,6 +7,9 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     [SerializeField] private AudioClip _deathClip;
     [SerializeField] private PlayerShield _shield;
 
+    private bool _invincible;
+
+
     private float _currentHealth;
 
     public event Action<float, float> OnHealthChanged;
@@ -15,6 +18,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public float CurrentHealth => _currentHealth;
     public float MaxHealth => _stats != null ? _stats.MaxHealth : 0f;
+    public bool IsInvincible => _invincible;
 
     private void Awake()
     {
@@ -32,6 +36,8 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public void TakeDamage(float damage)
     {
+        if (_invincible) return;
+
         if (_currentHealth <= 0f)
             return;
 
@@ -47,6 +53,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
         if (_currentHealth <= 0f)
             Die();
+    }
+
+    public void SetInvincible(bool invincible)
+    {
+        _invincible = invincible;
     }
 
     private void Die()

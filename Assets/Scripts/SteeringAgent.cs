@@ -8,8 +8,12 @@ public class SteeringAgent : MonoBehaviour
     [SerializeField] private Flock _flock;
 
     [Header("Distância ao alvo")]
-    [Tooltip("Abaixo desta distância o inimigo abranda; a metade dela fica à velocidade mínima.")]
-    [SerializeField, Min(1f)] private float _slowRadius = 80f;
+    [Tooltip("Liga para abrandar perto do alvo (comportamento antigo).")]
+    [SerializeField] private bool _slowNearTarget = true;
+    [Tooltip("Abaixo desta distância o inimigo abranda.")]
+    [SerializeField, Min(1f)] private float _slowRadius = 40f;
+    [Tooltip("Mínimo de throttle perto do alvo (0 = pode parar, 1 = nunca abranda).")]
+    [SerializeField, Range(0f, 1f)] private float _minThrottleNearTarget = 0.5f;
 
     private readonly TargetTracker _tracker = new();
     private ShipMovementVelocity _movement;
@@ -27,7 +31,10 @@ public class SteeringAgent : MonoBehaviour
     private void Awake()
     {
         _movement = GetComponent<ShipMovementVelocity>();
-        TryGetComponent(out _gun);
+
+        if (!TryGetComponent(out _gun))
+            _gun = GetComponentInChildren<GunController>();
+
         _seed = Random.value * 100f;
     }
 
@@ -84,10 +91,14 @@ public class SteeringAgent : MonoBehaviour
         _desiredDirection = sum;
         _throttle = Vector3.Dot(transform.forward, sum.normalized);
 
-        if (target.HasTarget)
+        if (target.HasTarget && Mathf.Abs(_throttle) < 0.1f)
+            _throttle = 0.1f;
+
+        if (_slowNearTarget && target.HasTarget)
         {
             float dist = Vector3.Distance(Position, target.Position);
             float slow = Mathf.InverseLerp(_slowRadius * 0.5f, _slowRadius, dist);
+            slow = Mathf.Max(slow, _minThrottleNearTarget);
             _throttle *= slow;
         }
     }

@@ -1,0 +1,150 @@
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
+
+public class SettingsUI : MonoBehaviour
+{
+    [Header("UI Elements")]
+    [SerializeField] private GameObject _settingsPanel;
+    [SerializeField] private Slider _volumeSlider;
+    [SerializeField] private Slider _sensitivitySlider;
+
+    [Header("Buttons")]
+    [SerializeField] private Button _closeButton;
+    [SerializeField] private Button _mainMenuButton;
+
+    [Header("Configurações do Menu")]
+    [Tooltip("Se for verdade, o jogo pausa quando as settings abrem (usar no jogo). Desligar no Main Menu.")]
+    [SerializeField] private bool _isPauseMenu = true;
+
+    [SerializeField] private string _mainMenuSceneName = "MainMenu";
+
+    private bool _isOpen;
+    private bool _wasCursorLocked;
+
+    public static SettingsUI Instance { get; private set; }
+    public bool IsOpen => _isOpen;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        Instance = null;
+    }
+
+    private void OnEnable()
+    {
+        Instance = this;
+    }
+
+    private void OnDisable()
+    {
+        if (Instance == this)
+            Instance = null;
+    }
+
+    private void Start()
+    {
+        if (_volumeSlider != null)
+        {
+            _volumeSlider.value = GameSettings.Volume;
+            _volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
+        }
+
+        if (_sensitivitySlider != null)
+        {
+            _sensitivitySlider.value = GameSettings.MouseSensitivity;
+            _sensitivitySlider.onValueChanged.AddListener(OnSensitivityChanged);
+        }
+
+        if (_closeButton != null)
+            _closeButton.onClick.AddListener(Close);
+
+        if (_mainMenuButton != null)
+            _mainMenuButton.onClick.AddListener(GoToMainMenu);
+
+        if (_settingsPanel != null)
+            _settingsPanel.SetActive(false);
+    }
+
+    private void Update()
+    {
+        Keyboard kb = Keyboard.current;
+        if (kb == null || !kb.escapeKey.wasPressedThisFrame)
+            return;
+
+        if (!_isOpen && IsGameEnded())
+            return;
+
+        if (_isOpen)
+            Close();
+        else
+            Open();
+    }
+
+    public void Open()
+    {
+        if (_isOpen) return;
+
+        if (IsGameEnded()) return;
+
+        _isOpen = true;
+
+        if (_settingsPanel != null)
+            _settingsPanel.SetActive(true);
+
+        if (_isPauseMenu)
+        {
+            Time.timeScale = 0f;
+            _wasCursorLocked = Cursor.lockState == CursorLockMode.Locked;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+    }
+
+    public void Close()
+    {
+        if (!_isOpen) return;
+        _isOpen = false;
+
+        if (_settingsPanel != null)
+            _settingsPanel.SetActive(false);
+
+        if (_isPauseMenu)
+        {
+            Time.timeScale = 1f;
+
+            if (_wasCursorLocked)
+            {
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
+            }
+        }
+    }
+
+    private bool IsGameEnded()
+    {
+
+        return LevelManager.Instance != null && LevelManager.Instance.HasEnded;
+    }
+
+    private void GoToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(_mainMenuSceneName);
+    }
+
+    private void OnVolumeChanged(float value)
+    {
+        GameSettings.Volume = value;
+    }
+
+    private void OnSensitivityChanged(float value)
+    {
+        GameSettings.MouseSensitivity = value;
+
+        SpaceshipController ship = FindFirstObjectByType<SpaceshipController>();
+        if (ship != null)
+            ship.SetMouseSensitivity(value);
+    }
+}
