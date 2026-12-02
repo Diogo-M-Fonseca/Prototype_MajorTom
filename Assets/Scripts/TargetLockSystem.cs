@@ -44,13 +44,6 @@ public class TargetLockSystem : MonoBehaviour
     [SerializeField]
     private float _aimedTolerance = 1f;
 
-    [Header("Seta fora do ecrã")]
-    [SerializeField]
-    private float _arrowSize = 36f;
-
-    [SerializeField, Min(0f)]
-    private float _arrowEdgeMargin = 70f;
-
     [SerializeField]
     private Color _idleColor = new Color(1f, 0.85f, 0.2f, 1f);
 
@@ -123,8 +116,6 @@ public class TargetLockSystem : MonoBehaviour
         _lineImg,
         _predictImg;
     private TMP_Text _distanceLabel;
-    private RectTransform _arrow;
-    private Image _arrowImg;
 
     private void Awake()
     {
@@ -137,7 +128,7 @@ public class TargetLockSystem : MonoBehaviour
     private void OnEnable()
     {
         if (_lockAction == null)
-            Debug.LogWarning($"{name}: falta a ação de bloqueio de alvo (Player/LockTarget).", this);
+            Debug.LogWarning($"{name}: falta a a��o de bloqueio de alvo (Player/LockTarget).", this);
         else
             _lockAction.action.Enable();
     }
@@ -385,7 +376,8 @@ public class TargetLockSystem : MonoBehaviour
         _directDirection = _directValid ? toTarget.normalized : Vector3.zero;
 
         SetUIVisible(true);
-        PlaceTargetMarker(_cam.WorldToScreenPoint(targetPos), out bool targetOnScreen);
+        PlaceOnScreen(_targetBox, _cam.WorldToScreenPoint(targetPos), out bool targetOnScreen);
+        _targetBox.sizeDelta = Vector2.one * _targetBoxSize;
         _distanceLabel.text = Mathf.RoundToInt(distance) + " m";
 
         if (!isProjectile || !_target.ShowLead)
@@ -394,7 +386,6 @@ public class TargetLockSystem : MonoBehaviour
             _predictBox.gameObject.SetActive(false);
             _line.gameObject.SetActive(false);
             _targetImg.color = _idleColor;
-            _arrowImg.color = _idleColor;
             return;
         }
 
@@ -458,7 +449,6 @@ public class TargetLockSystem : MonoBehaviour
         _leadImg.color = c;
         _predictImg.color = c;
         _targetImg.color = c;
-        _arrowImg.color = c;
         _lineImg.color = new Color(c.r, c.g, c.b, 0.45f);
         _distanceLabel.color = c;
 
@@ -473,75 +463,6 @@ public class TargetLockSystem : MonoBehaviour
             _line.sizeDelta = new Vector2(diff.magnitude, 2f);
             _line.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg);
         }
-    }
-
-    // Dentro do ecrã: quadrado normal. Fora: seta no limite do ecrã a apontar para o alvo.
-    private void PlaceTargetMarker(Vector3 screen, out bool onScreen)
-    {
-        onScreen =
-            screen.z > 0f
-            && screen.x >= 0f
-            && screen.x <= Screen.width
-            && screen.y >= 0f
-            && screen.y <= Screen.height;
-
-        _targetImg.enabled = onScreen;
-        _arrow.gameObject.SetActive(!onScreen);
-
-        if (onScreen)
-        {
-            _targetBox.sizeDelta = Vector2.one * _targetBoxSize;
-            _targetBox.position = new Vector3(screen.x, screen.y, 0f);
-            return;
-        }
-
-        Vector2 center = new Vector2(Screen.width, Screen.height) * 0.5f;
-        Vector2 dir = (Vector2)screen - center;
-        if (screen.z <= 0f)
-            dir = -dir; // atrás da câmara, a projeção vem invertida
-        if (dir.sqrMagnitude < 1f)
-            dir = Vector2.down;
-
-        float halfW = Mathf.Max(1f, center.x - _arrowEdgeMargin);
-        float halfH = Mathf.Max(1f, center.y - _arrowEdgeMargin);
-        float k = Mathf.Min(
-            halfW / Mathf.Max(Mathf.Abs(dir.x), 1e-4f),
-            halfH / Mathf.Max(Mathf.Abs(dir.y), 1e-4f)
-        );
-        Vector2 pos = center + dir * k;
-
-        _targetBox.sizeDelta = Vector2.one * _arrowSize; // o rótulo de distância acompanha a seta
-        _targetBox.position = new Vector3(pos.x, pos.y, 0f);
-        _arrow.sizeDelta = Vector2.one * _arrowSize;
-        _arrow.position = _targetBox.position;
-        _arrow.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
-    }
-
-    private void CreateArrow()
-    {
-        const int size = 64;
-        var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
-        {
-            filterMode = FilterMode.Bilinear,
-            wrapMode = TextureWrapMode.Clamp,
-        };
-        for (int py = 0; py < size; py++)
-        for (int px = 0; px < size; px++)
-        {
-            float u = (px + 0.5f) / size;
-            float v = Mathf.Abs((py + 0.5f) / size * 2f - 1f);
-            bool inside = v <= 0.85f * (1f - u) && u >= 0.4f * (1f - v / 0.85f);
-            tex.SetPixel(px, py, inside ? Color.white : Color.clear);
-        }
-        tex.Apply();
-
-        var go = new GameObject("OffscreenArrow", typeof(RectTransform), typeof(Image));
-        _arrow = (RectTransform)go.transform;
-        _arrow.SetParent(_root, false);
-        _arrowImg = go.GetComponent<Image>();
-        _arrowImg.sprite = Sprite.Create(tex, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size);
-        _arrowImg.raycastTarget = false;
-        go.SetActive(false);
     }
 
     private void PlaceOnScreen(RectTransform rect, Vector3 screen, out bool onScreen)
@@ -591,7 +512,7 @@ public class TargetLockSystem : MonoBehaviour
         _predictImg = _ui.PredictImage;
         _distanceLabel = _ui.DistanceLabel;
 
-        CreateArrow();
         SetUIVisible(false);
     }
 }
+
