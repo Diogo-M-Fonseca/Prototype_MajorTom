@@ -128,9 +128,7 @@ public class TargetLockSystem : MonoBehaviour
     private void OnEnable()
     {
         if (_lockAction == null)
-            Debug.LogWarning($"{name}: falta a ação de bloqueio de alvo (Player/LockTarget).", this);
-        else
-            _lockAction.action.Enable();
+            Debug.LogWarning($"{name}: falta a ação de bloqueio de alvo (Player/Lock).", this);
     }
 
     private void OnDisable()
