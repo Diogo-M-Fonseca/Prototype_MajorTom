@@ -10,8 +10,9 @@ public static class GameSettings
         get => PlayerPrefs.GetFloat(VolumeKey, 0.8f);
         set
         {
-            PlayerPrefs.SetFloat(VolumeKey, Mathf.Clamp01(value));
-            AudioListener.volume = value;
+            float clamped = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(VolumeKey, clamped);
+            AudioListener.volume = clamped;
             PlayerPrefs.Save();
         }
     }

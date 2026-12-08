@@ -58,13 +58,13 @@ public class LevelObjectiveManager : MonoBehaviour
     private void OnEnable()
     {
         if (_delivery != null)
-            _delivery.Delivered += HandleResourcesDelivered;
+            _delivery.OnDelivered += HandleResourcesDelivered;
     }
 
     private void OnDisable()
     {
         if (_delivery != null)
-            _delivery.Delivered -= HandleResourcesDelivered;
+            _delivery.OnDelivered -= HandleResourcesDelivered;
     }
 
     private void Start()

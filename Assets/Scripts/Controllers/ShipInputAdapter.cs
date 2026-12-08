@@ -12,15 +12,11 @@ public class ShipInputAdapter : MonoBehaviour
 
     void OnEnable()
     {
-        _move.action.Enable();
-        _look.action.Enable();
         SetCursorLocked(_lockCursor);
     }
 
     void OnDisable()
     {
-        _move.action.Disable();
-        _look.action.Disable();
         SetCursorLocked(false);
     }
 

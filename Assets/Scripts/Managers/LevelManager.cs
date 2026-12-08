@@ -9,7 +9,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private PlayerHealth _playerHealth;
 
     [Header("Objectives")]
-    [Tooltip("Se definido, o nível usa objectivos em vez de score. " +"O LevelConfig/ScoreManager ficam ignorados na condição de vitória.")]
+    [Tooltip("Se definido, o nível usa objectivos em vez de score. " + "O LevelConfig/ScoreManager ficam ignorados na condição de vitória.")]
     [SerializeField] private LevelObjectiveManager _objectiveManager;
 
     [Header("Victory")]
@@ -28,6 +28,11 @@ public class LevelManager : MonoBehaviour
     private bool _gameEnded;
     public static LevelManager Instance { get; private set; }
     public bool HasEnded => _gameEnded;
+
+    /// <summary>
+    /// Verdadeiro enquanto o jogo está em pausa (menu de definições aberto).
+    /// </summary>
+    public bool IsPaused { get; private set; }
 
     private void Awake()
     {
@@ -92,7 +97,6 @@ public class LevelManager : MonoBehaviour
         if (_playerHealth == null)
             return;
 
-        // Remove antes de adicionar para nunca ficar subscrito duas vezes.
         _playerHealth.OnDied -= HandlePlayerDied;
         _playerHealth.OnDied += HandlePlayerDied;
     }
@@ -102,7 +106,6 @@ public class LevelManager : MonoBehaviour
         if (_gameEnded || _levelConfig == null)
             return;
 
-        // Se há objectivos, o score não decide a vitória.
         if (_objectiveManager != null)
             return;
 
@@ -130,6 +133,8 @@ public class LevelManager : MonoBehaviour
 
     private void EndGame(GameObject panel, Behaviour[] behavioursToDisable, GameObject shipToDisable)
     {
+        IsPaused = false;
+
         if (panel != null)
             panel.SetActive(true);
 
@@ -176,16 +181,50 @@ public class LevelManager : MonoBehaviour
             shipToDisable.SetActive(false);
     }
 
+    /// <summary>
+    /// Pausa o jogo (timeScale = 0). Ignorado se o nível já terminou ou já está em pausa.
+    /// </summary>
+    public void Pause()
+    {
+        if (_gameEnded || IsPaused)
+            return;
+
+        IsPaused = true;
+        Time.timeScale = 0f;
+    }
+
+    /// <summary>
+    /// Retoma o jogo (timeScale = 1). Nunca interfere com a sequência de fim de nível.
+    /// </summary>
+    public void Resume()
+    {
+        if (!IsPaused)
+            return;
+
+        IsPaused = false;
+
+        if (!_gameEnded)
+            Time.timeScale = 1f;
+    }
+
+    /// <summary>
+    /// Recarrega a cena atual.
+    /// </summary>
     public void RestartLevel()
     {
         StopAllCoroutines();
+        IsPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
+    /// <summary>
+    /// Volta ao menu principal.
+    /// </summary>
     public void ReturnToMainMenu()
     {
         StopAllCoroutines();
+        IsPaused = false;
         Time.timeScale = 1f;
         SceneManager.LoadScene(_mainMenuSceneName);
     }

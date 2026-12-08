@@ -77,6 +77,13 @@ public class SteeringAgent : MonoBehaviour
 
     public void Think(Neighbourhood neighbourhood, TargetInfo flockTarget, float dt)
     {
+        if (_behaviour == null || _movement.Profile == null)
+        {
+            _desiredDirection = Vector3.zero;
+            _throttle = 0f;
+            return;
+        }
+
         TargetInfo own = _tracker.Sample(_target, dt);
         TargetInfo target = own.HasTarget ? own : flockTarget;
 
@@ -86,10 +93,15 @@ public class SteeringAgent : MonoBehaviour
 
         Vector3 sum = transform.forward;
         foreach (BehaviourProfile.Entry entry in _behaviour.Entries)
+        {
+            if (entry.Behaviour == null)
+                continue;
+
             sum += entry.Behaviour.Calculate(context) * entry.Weight;
+        }
 
         _desiredDirection = sum;
-        _throttle = Vector3.Dot(transform.forward, sum.normalized);
+        _throttle = sum.sqrMagnitude > 0.0001f ? Vector3.Dot(transform.forward, sum.normalized) : 0f;
 
         if (target.HasTarget && Mathf.Abs(_throttle) < 0.1f)
             _throttle = 0.1f;

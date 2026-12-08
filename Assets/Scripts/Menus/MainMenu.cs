@@ -20,7 +20,6 @@ public class MainMenu : MonoBehaviour
 
     public void ArtScene()
     {
-        Time.timeScale = 1f;
         SceneManager.LoadScene(_artScene);
     }
 

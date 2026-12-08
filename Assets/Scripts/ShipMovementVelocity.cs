@@ -14,11 +14,21 @@ public class ShipMovementVelocity : MonoBehaviour
     {
         _rigidbody = GetComponent<Rigidbody>();
         _rigidbody.useGravity = false;
+
+        if (_profile == null)
+        {
+            Debug.LogError($"{name}: falta o MovementProfile.", this);
+            return;
+        }
+
         _rigidbody.maxAngularVelocity = Mathf.Max(_rigidbody.maxAngularVelocity, _profile.MaxTurnRate * Mathf.Deg2Rad);
     }
 
     public void Steer(Vector3 desiredDirection, float throttle, float dt)
     {
+        if (_profile == null)
+            return;
+
         Quaternion rotation = _rigidbody.rotation;
 
         if (desiredDirection.sqrMagnitude > 0.0001f)

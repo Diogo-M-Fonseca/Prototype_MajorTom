@@ -2,9 +2,11 @@ using UnityEngine;
 
 public class AimLockTarget : MonoBehaviour, IAimLockable
 {
-    private Transform _lockPoint;
+    [Tooltip("Ponto onde o lock mira. Se estiver vazio, usa o próprio transform.")]
+    [SerializeField] private Transform _lockPoint;
 
-    private bool _showLead;
+    [Tooltip("Se ligado, mostra a caixa de lead (útil para alvos em movimento).")]
+    [SerializeField] private bool _showLead;
 
     public Transform LockPoint => _lockPoint != null ? _lockPoint : transform;
 

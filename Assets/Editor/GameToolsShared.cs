@@ -128,16 +128,125 @@ public static class EditorAssetUtility
     public static void SetEnum(Object target, string field, int index) =>
         Apply(target, field, property => property.enumValueIndex = index);
 
-    private static void Apply(Object target, string field, System.Action<SerializedProperty> setter)
+    /// <summary>Número de campos que não foram encontrados desde o último <see cref="ResetMissingFields"/>.</summary>
+    public static int MissingFieldCount { get; private set; }
+
+    /// <summary>Põe a contagem de campos em falta a zero. Chamar antes de cada operação das Game Tools.</summary>
+    public static void ResetMissingFields() => MissingFieldCount = 0;
+
+    /// <summary>
+    /// Mostra um aviso se algum campo não foi encontrado, para que um campo renomeado nunca
+    /// passe despercebido. Devolve true se tudo foi escrito com sucesso.
+    /// </summary>
+    public static bool ReportMissingFields(string operation)
     {
-        SerializedObject serialized = new SerializedObject(target);
+        if (MissingFieldCount == 0)
+            return true;
+
+        EditorUtility.DisplayDialog(
+            "Game Tools",
+            $"{operation}: {MissingFieldCount} campo(s) não foram encontrados e ficaram por configurar.\n\n" +
+            "Provavelmente um campo foi renomeado num script. Vê os erros a vermelho na Console.",
+            "OK");
+
+        return false;
+    }
+
+    /// <summary>Procura um campo serializado por nome; regista um erro (e devolve null) se não existir.</summary>
+    public static SerializedProperty FindField(SerializedObject serialized, string field)
+    {
         SerializedProperty property = serialized.FindProperty(field);
 
         if (property == null)
         {
-            Debug.LogWarning($"Enemy Tools: campo '{field}' nao encontrado em {target.GetType().Name}.");
+            MissingFieldCount++;
+            Object context = serialized.targetObject;
+            string typeName = context != null ? context.GetType().Name : "objeto nulo";
+            Debug.LogError($"Game Tools: campo '{field}' nao encontrado em {typeName}. O script foi alterado e a ferramenta precisa de ser atualizada.", context);
+        }
+
+        return property;
+    }
+
+    /// <summary>Procura nos InputActionAssets do projeto a referência da ação mapa/ação.</summary>
+    public static InputActionReference FindActionReference(string mapName, string actionName)
+    {
+        // Usa as Project-Wide Actions (Project Settings > Input System Package) e so depois procura noutros assets.
+        InputActionAsset projectWide = InputSystem.actions;
+        if (projectWide != null)
+        {
+            string projectWidePath = AssetDatabase.GetAssetPath(projectWide);
+
+            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(projectWidePath))
+            {
+                if (asset is InputActionReference reference && reference.action != null &&
+                    reference.action.actionMap != null && reference.action.actionMap.name == mapName &&
+                    reference.action.name == actionName)
+                    return reference;
+            }
+        }
+
+        foreach (string guid in AssetDatabase.FindAssets("t:InputActionAsset"))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+
+            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
+            {
+                if (asset is not InputActionReference reference)
+                    continue;
+
+                InputAction action = reference.action;
+                if (action != null && action.actionMap != null &&
+                    action.actionMap.name == mapName && action.name == actionName)
+                    return reference;
+            }
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// Liga um campo InputActionReference a uma ação do mapa indicado (tenta cada nome por ordem).
+    /// Não sobrepõe uma ação já escolhida à mão. Avisa na Console se nenhuma existir.
+    /// </summary>
+    public static void LinkInputAction(Object target, string field, string mapName, params string[] actionNames)
+    {
+        if (target == null)
+            return;
+
+        SerializedProperty current = FindField(new SerializedObject(target), field);
+        if (current == null || current.objectReferenceValue != null)
+            return;
+
+        foreach (string actionName in actionNames)
+        {
+            InputActionReference reference = FindActionReference(mapName, actionName);
+
+            if (reference != null)
+            {
+                SetObject(target, field, reference);
+                return;
+            }
+        }
+
+        Debug.LogWarning($"Game Tools: nao encontrei a acao {mapName}/{string.Join(" ou ", actionNames)} para '{field}' em " +
+            $"{target.GetType().Name}. Cria-a nas Project-Wide Actions e liga-a a mao.", target);
+    }
+
+    private static void Apply(Object target, string field, System.Action<SerializedProperty> setter)
+    {
+        if (target == null)
+        {
+            MissingFieldCount++;
+            Debug.LogError($"Game Tools: nao consegui escrever o campo '{field}' porque o componente de destino e nulo.");
             return;
         }
+
+        SerializedObject serialized = new SerializedObject(target);
+        SerializedProperty property = FindField(serialized, field);
+
+        if (property == null)
+            return;
 
         setter(property);
         serialized.ApplyModifiedProperties();
@@ -414,11 +523,13 @@ public static class EnemyDataFactory
         if (settings.CreateGun)
         {
             gun = EditorAssetUtility.LoadOrCreateAsset<GunData>(typeFolder, $"{name}_Gun");
-            EditorAssetUtility.SetString(gun, "gunName", name);
-            EditorAssetUtility.SetFloat(gun, "damage", settings.Damage);
-            EditorAssetUtility.SetFloat(gun, "fireRate", settings.FireRate);
-            EditorAssetUtility.SetFloat(gun, "projectileSpeed", settings.ProjectileSpeed);
-            EditorAssetUtility.SetFloat(gun, "range", settings.Range);
+            EditorAssetUtility.SetString(gun, "_gunName", name);
+            EditorAssetUtility.SetFloat(gun, "_damage", settings.Damage);
+            EditorAssetUtility.SetFloat(gun, "_fireRate", settings.FireRate);
+            EditorAssetUtility.SetFloat(gun, "_projectileSpeed", settings.ProjectileSpeed);
+            EditorAssetUtility.SetFloat(gun, "_range", settings.Range);
+            EditorAssetUtility.SetInt(gun, "_maxAmmo", settings.MaxAmmo);
+            EditorAssetUtility.SetFloat(gun, "_reloadDuration", settings.ReloadDuration);
         }
 
         AssetDatabase.SaveAssets();
@@ -747,6 +858,8 @@ public class EnemyDataSettings
     [SerializeField] private float _fireRate = 4f;
     [SerializeField] private float _projectileSpeed = 80f;
     [SerializeField] private float _range = 150f;
+    [SerializeField, Min(1)] private int _maxAmmo = 30;
+    [SerializeField, Min(0f)] private float _reloadDuration = 2f;
 
     public string Name => _name;
     public string Folder => _folder;
@@ -812,6 +925,8 @@ public class EnemyDataSettings
     public float FireRate => _fireRate;
     public float ProjectileSpeed => _projectileSpeed;
     public float Range => _range;
+    public int MaxAmmo => _maxAmmo;
+    public float ReloadDuration => _reloadDuration;
 
     public void SetObstacleMask(LayerMask mask) => _obstacleMask = mask;
 }
@@ -1183,5 +1298,65 @@ public static class PlanetExtras
 
         if (planet.GetComponent<IAimLockable>() == null)
             Undo.AddComponent<AimLockTarget>(planet);
+
+        // O ResourcePlanetPrompt so mostra texto atraves do PlanetPromptView, que tem de existir na cena.
+        if (planet.scene.IsValid())
+            EnsurePromptView();
+    }
+
+    /// <summary>Garante um PlanetPromptView no HUD Canvas, com os dois textos ligados.</summary>
+    public static PlanetPromptView EnsurePromptView()
+    {
+        PlanetPromptView view = Object.FindFirstObjectByType<PlanetPromptView>(FindObjectsInactive.Include);
+
+        if (view == null)
+        {
+            Canvas canvas = ShipCreatorWindow.GetOrCreateHudCanvas();
+
+            GameObject viewObject = new GameObject("PlanetPromptView", typeof(RectTransform));
+            Undo.RegisterCreatedObjectUndo(viewObject, "Create planet prompt view");
+            viewObject.transform.SetParent(canvas.transform, false);
+            view = Undo.AddComponent<PlanetPromptView>(viewObject);
+        }
+
+        TextMeshProUGUI prompt = GetOrCreateLabel(view.transform, "PromptLabel", 28f);
+        TextMeshProUGUI info = GetOrCreateLabel(view.transform, "InfoLabel", 22f);
+
+        EditorAssetUtility.SetObject(view, "_promptLabel", prompt);
+        EditorAssetUtility.SetObject(view, "_infoLabel", info);
+
+        return view;
+    }
+
+    private static TextMeshProUGUI GetOrCreateLabel(Transform parent, string objectName, float fontSize)
+    {
+        Transform existing = parent.Find(objectName);
+        TextMeshProUGUI label = existing != null ? existing.GetComponent<TextMeshProUGUI>() : null;
+
+        if (label == null)
+        {
+            GameObject labelObject = existing != null ? existing.gameObject : new GameObject(objectName, typeof(RectTransform));
+
+            if (existing == null)
+            {
+                Undo.RegisterCreatedObjectUndo(labelObject, $"Create {objectName}");
+                labelObject.transform.SetParent(parent, false);
+            }
+
+            label = Undo.AddComponent<TextMeshProUGUI>(labelObject);
+        }
+
+        // O PlanetPromptView posiciona o texto em coordenadas de ecra: ancora ao centro.
+        RectTransform rect = label.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.sizeDelta = new Vector2(520f, 40f);
+
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = fontSize;
+        label.raycastTarget = false;
+        label.text = string.Empty;
+        label.gameObject.SetActive(false);
+
+        return label;
     }
 }

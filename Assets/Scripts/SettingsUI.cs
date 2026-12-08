@@ -95,7 +95,9 @@ public class SettingsUI : MonoBehaviour
 
         if (_isPauseMenu)
         {
-            Time.timeScale = 0f;
+            if (LevelManager.Instance != null)
+                LevelManager.Instance.Pause();
+
             _wasCursorLocked = Cursor.lockState == CursorLockMode.Locked;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
@@ -112,7 +114,8 @@ public class SettingsUI : MonoBehaviour
 
         if (_isPauseMenu)
         {
-            Time.timeScale = 1f;
+            if (LevelManager.Instance != null)
+                LevelManager.Instance.Resume();
 
             if (_wasCursorLocked)
             {
@@ -130,8 +133,10 @@ public class SettingsUI : MonoBehaviour
 
     private void GoToMainMenu()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(_mainMenuSceneName);
+        if (LevelManager.Instance != null)
+            LevelManager.Instance.ReturnToMainMenu();
+        else
+            SceneManager.LoadScene(_mainMenuSceneName);
     }
 
     private void OnVolumeChanged(float value)

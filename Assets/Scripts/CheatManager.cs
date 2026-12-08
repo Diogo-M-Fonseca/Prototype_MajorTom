@@ -32,6 +32,7 @@ public class CheatManager : MonoBehaviour
         if (!_enabled) return;
         if (Time.timeScale <= 0f) return;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
         Keyboard kb = Keyboard.current;
         if (kb == null) return;
 
@@ -40,6 +41,7 @@ public class CheatManager : MonoBehaviour
         if (kb.lKey.wasPressedThisFrame) KillAllEnemies();
         if (kb.semicolonKey.wasPressedThisFrame) RestartLevel();
         if (kb.periodKey.wasPressedThisFrame) WinLevel();
+#endif
     }
 
     private void ToggleInvincible()
@@ -83,7 +85,12 @@ public class CheatManager : MonoBehaviour
 
     private void RestartLevel()
     {
-        Time.timeScale = 1f;
+        if (_levelManager != null)
+        {
+            _levelManager.RestartLevel();
+            return;
+        }
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 

@@ -1,5 +1,6 @@
 using UnityEngine;
 
+[RequireComponent(typeof(ResourcePlanet))]
 public class ResourcePlanetPrompt : MonoBehaviour
 {
     [SerializeField] private string _format = "[{0}] Entregar recursos  ({1}/{2})";
@@ -44,7 +45,16 @@ public class ResourcePlanetPrompt : MonoBehaviour
     private ResourceCollector _collector;
     private Camera _camera;
 
-    private void Awake() => _planet = GetComponent<ResourcePlanet>();
+    private void Awake()
+    {
+        _planet = GetComponent<ResourcePlanet>();
+
+        if (_planet == null)
+        {
+            Debug.LogError($"{name}: o ResourcePlanetPrompt precisa de um ResourcePlanet no mesmo objeto.", this);
+            enabled = false;
+        }
+    }
 
     private void OnDisable()
     {

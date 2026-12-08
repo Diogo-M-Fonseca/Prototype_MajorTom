@@ -155,7 +155,7 @@ public class WeaponManager : MonoBehaviour
 
     private void SelectRelativeWeapon(int direction)
     {
-        if (_weapons.Length <= 1)
+        if (_weapons.Length <= 1 || _selectedSlotIndex < 0)
             return;
 
         for (int i = 1; i <= _weapons.Length; i++)

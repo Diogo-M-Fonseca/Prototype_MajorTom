@@ -23,7 +23,15 @@ public class EnemySpawner : MonoBehaviour
     private bool _playerInside;
     private bool _spawned;
 
+    /// <summary>
+    /// Inimigos ainda vivos desde que o flock foi ativado.
+    /// </summary>
     public int AliveCount { get; private set; }
+
+    /// <summary>
+    /// Total de inimigos ativados no spawn. Fixo: não diminui quando os inimigos morrem.
+    /// </summary>
+    public int TotalCount { get; private set; }
 
     public event Action<int, int> OnProgressChanged;
     public event Action OnAllDefeated;
@@ -159,6 +167,7 @@ public class EnemySpawner : MonoBehaviour
         }
 
         AliveCount = count;
+        TotalCount = count;
 
         if (count == 0)
         {
@@ -233,29 +242,13 @@ public class EnemySpawner : MonoBehaviour
     private void HandleEnemyDied()
     {
         AliveCount = Mathf.Max(0, AliveCount - 1);
-        OnProgressChanged?.Invoke(AliveCount > 0 ? CountTotal() - AliveCount : 0, CountTotal());
+        OnProgressChanged?.Invoke(TotalCount - AliveCount, TotalCount);
 
         if (_objectives != null)
             _objectives.ReportEnemyKilled();
 
         if (AliveCount <= 0)
             OnAllDefeated?.Invoke();
-    }
-
-    private int CountTotal()
-    {
-        if (_enemies == null)
-            return 0;
-
-        int total = 0;
-
-        for (int i = 0; i < _enemies.Length; i++)
-        {
-            if (_enemies[i] != null)
-                total++;
-        }
-
-        return total;
     }
 
     private void OnDrawGizmosSelected()

@@ -34,19 +34,13 @@ public class ResourceDelivery : MonoBehaviour
         }
     }
 
-    public event System.Action<ResourcePlanet, int> Delivered;
-    public event System.Action<ResourcePlanet> Rejected;
+    public event System.Action<ResourcePlanet, int> OnDelivered;
+    public event System.Action<ResourcePlanet> OnRejected;
 
     private void Awake()
     {
         if (_collector == null)
             _collector = GetComponent<ResourceCollector>();
-    }
-
-    private void OnEnable()
-    {
-        if (_deliverAction != null)
-            _deliverAction.action.Enable();
     }
 
     private void Update()
@@ -93,7 +87,7 @@ public class ResourceDelivery : MonoBehaviour
     private void Deliver(ResourcePlanet planet)
     {
         if (_collector.Count == 0) return;
-        if (planet.Remaining <= 0) { Rejected?.Invoke(planet); return; }
+        if (planet.Remaining <= 0) { OnRejected?.Invoke(planet); return; }
 
         int accepted = planet.Reserve(_collector.Count);
         _launching.Clear();
@@ -112,6 +106,6 @@ public class ResourceDelivery : MonoBehaviour
         if (_deliverClip != null)
             AudioSource.PlayClipAtPoint(_deliverClip, planet.transform.position);
 
-        Delivered?.Invoke(planet, released);
+        OnDelivered?.Invoke(planet, released);
     }
 }

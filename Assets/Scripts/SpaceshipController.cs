@@ -72,6 +72,7 @@ public class SpaceshipController : MonoBehaviour
     [SerializeField]
     bool _invertForward = true;
 
+    [Tooltip("Sem efeito em jogo: no Awake é substituído pela sensibilidade guardada em GameSettings (por omissão 0.15).")]
     [SerializeField, Min(0f)]
     float _mouseSensitivity = 0.15f;
 
@@ -153,8 +154,6 @@ public class SpaceshipController : MonoBehaviour
     float _assistMaxDegPerSec;
     bool _hasAssist;
 
-    // DirectNose: pede à nave para alinhar 'fromWorld' (ex.: direção do cano) com 'targetWorld'.
-    // O pedido é guardado (o último ganha) e aplicado no FixedUpdate com o estado real da nave.
     public void SetAimAssist(
         Vector3 targetWorld,
         Vector3 fromWorld,
