@@ -4,14 +4,18 @@ using UnityEngine.InputSystem;
 public class ShipInputAdapter : MonoBehaviour
 {
     [SerializeField] SpaceshipController _ship;
-    [SerializeField] InputActionReference _move;
-    [SerializeField] InputActionReference _look;
     [SerializeField] bool _lockCursor = true;
 
+    private InputAction _move;
+    private InputAction _look;
+    private InputAction _click;
     private bool _lockedNow;
 
     void OnEnable()
     {
+        _move = ProjectInput.Get("Player/Move", this);
+        _look = ProjectInput.Get("Player/Look", this);
+        _click = ProjectInput.Get("UI/Click", this);
         SetCursorLocked(_lockCursor);
     }
 
@@ -37,16 +41,15 @@ public class ShipInputAdapter : MonoBehaviour
             return;
         }
 
-        Mouse mouse = Mouse.current;
-        if (mouse != null && mouse.leftButton.wasPressedThisFrame && !_lockedNow)
+        if (_click != null && _click.WasPressedThisFrame() && !_lockedNow)
             SetCursorLocked(true);
 
-        Vector2 m = _move.action.ReadValue<Vector2>();
+        Vector2 m = _move != null ? _move.ReadValue<Vector2>() : Vector2.zero;
         _ship.SetInput(m.x, m.y);
 
         if (_lockedNow)
         {
-            Vector2 l = _look.action.ReadValue<Vector2>();
+            Vector2 l = _look != null ? _look.ReadValue<Vector2>() : Vector2.zero;
             _ship.AddLook(l.x, l.y);
         }
     }

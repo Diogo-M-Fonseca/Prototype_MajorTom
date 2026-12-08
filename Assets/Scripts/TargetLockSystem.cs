@@ -10,8 +10,8 @@ public class TargetLockSystem : MonoBehaviour
     [SerializeField]
     private TargetLockUI _ui;
 
-    [SerializeField]
-    private InputActionReference _lockAction;
+    private InputAction _lock;
+    private InputAction _point;
 
     [Header("Selection")]
     [SerializeField, Range(0.02f, 1f)]
@@ -127,8 +127,12 @@ public class TargetLockSystem : MonoBehaviour
 
     private void OnEnable()
     {
-        if (_lockAction == null)
-            Debug.LogWarning($"{name}: falta a ação de bloqueio de alvo (Player/Lock).", this);
+        InputActionAsset projectWide = InputSystem.actions;
+        _lock = projectWide?.FindAction("Player/Lock");
+        _point = projectWide?.FindAction("UI/Point");
+
+        if (_lock == null)
+            Debug.LogWarning($"{name}: falta a aÃ§Ã£o de bloqueio de alvo (Player/Lock nas Project-Wide Actions).", this);
     }
 
     private void OnDisable()
@@ -179,7 +183,7 @@ public class TargetLockSystem : MonoBehaviour
             return;
         }
 
-        if (_lockAction != null && _lockAction.action.WasPressedThisFrame())
+        if (_lock != null && _lock.WasPressedThisFrame())
             HandleSelectionClick();
 
         if (_target != null && (!IsAlive(_target) || !_target.IsLockable))
@@ -218,10 +222,9 @@ public class TargetLockSystem : MonoBehaviour
         }
         else
         {
-            Mouse mouse = Mouse.current;
             refPoint =
-                mouse != null
-                    ? mouse.position.ReadValue()
+                _point != null
+                    ? _point.ReadValue<Vector2>()
                     : new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
         }
 
@@ -513,4 +516,3 @@ public class TargetLockSystem : MonoBehaviour
         SetUIVisible(false);
     }
 }
-

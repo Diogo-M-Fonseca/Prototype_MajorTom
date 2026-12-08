@@ -3,7 +3,6 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -166,71 +165,6 @@ public static class EditorAssetUtility
         }
 
         return property;
-    }
-
-    /// <summary>Procura nos InputActionAssets do projeto a referência da ação mapa/ação.</summary>
-    public static InputActionReference FindActionReference(string mapName, string actionName)
-    {
-        // Usa as Project-Wide Actions (Project Settings > Input System Package) e so depois procura noutros assets.
-        InputActionAsset projectWide = InputSystem.actions;
-        if (projectWide != null)
-        {
-            string projectWidePath = AssetDatabase.GetAssetPath(projectWide);
-
-            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(projectWidePath))
-            {
-                if (asset is InputActionReference reference && reference.action != null &&
-                    reference.action.actionMap != null && reference.action.actionMap.name == mapName &&
-                    reference.action.name == actionName)
-                    return reference;
-            }
-        }
-
-        foreach (string guid in AssetDatabase.FindAssets("t:InputActionAsset"))
-        {
-            string path = AssetDatabase.GUIDToAssetPath(guid);
-
-            foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(path))
-            {
-                if (asset is not InputActionReference reference)
-                    continue;
-
-                InputAction action = reference.action;
-                if (action != null && action.actionMap != null &&
-                    action.actionMap.name == mapName && action.name == actionName)
-                    return reference;
-            }
-        }
-
-        return null;
-    }
-
-    /// <summary>
-    /// Liga um campo InputActionReference a uma ação do mapa indicado (tenta cada nome por ordem).
-    /// Não sobrepõe uma ação já escolhida à mão. Avisa na Console se nenhuma existir.
-    /// </summary>
-    public static void LinkInputAction(Object target, string field, string mapName, params string[] actionNames)
-    {
-        if (target == null)
-            return;
-
-        SerializedProperty current = FindField(new SerializedObject(target), field);
-        if (current == null || current.objectReferenceValue != null)
-            return;
-
-        foreach (string actionName in actionNames)
-        {
-            InputActionReference reference = FindActionReference(mapName, actionName);
-
-            if (reference != null)
-            {
-                SetObject(target, field, reference);
-                return;
-            }
-        }
-
-        Debug.LogWarning($"Game Tools: nao encontrei a acao {mapName}/{string.Join(" ou ", actionNames)} para '{field}' em " +
-            $"{target.GetType().Name}. Cria-a nas Project-Wide Actions e liga-a a mao.", target);
     }
 
     private static void Apply(Object target, string field, System.Action<SerializedProperty> setter)

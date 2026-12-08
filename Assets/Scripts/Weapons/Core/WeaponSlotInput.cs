@@ -7,17 +7,11 @@ public class WeaponSlotInput : MonoBehaviour
     [SerializeField, Min(0)] private int _leftSlot = 0;
     [SerializeField, Min(0)] private int _rightSlot = 1;
 
-    [Header("Input")]
-    [SerializeField] private InputActionReference _leftAction;
-    [SerializeField] private InputActionReference _rightAction;
+    private InputAction _attack;
 
     private void OnEnable()
     {
-        if (_leftAction == null || _rightAction == null)
-            Debug.LogWarning($"{name}: faltam as ações do WeaponSlotInput (esquerda e direita).", this);
-
-        _leftAction?.action.Enable();
-        _rightAction?.action.Enable();
+        _attack = ProjectInput.Get("Player/Attack", this);
     }
 
     private void Update()
@@ -25,8 +19,8 @@ public class WeaponSlotInput : MonoBehaviour
         if (_manager == null)
             return;
 
-        UpdateSlot(_leftSlot, _leftAction);
-        UpdateSlot(_rightSlot, _rightAction);
+        UpdateSlot(_leftSlot);
+        UpdateSlot(_rightSlot);
     }
 
     private void OnDisable()
@@ -35,14 +29,14 @@ public class WeaponSlotInput : MonoBehaviour
         StopSlot(_rightSlot);
     }
 
-    private void UpdateSlot(int slot, InputActionReference action)
+    private void UpdateSlot(int slot)
     {
         Weapon weapon = _manager.GetWeapon(slot);
 
         if (weapon == null)
             return;
 
-        if (action != null && action.action.IsPressed())
+        if (_attack != null && _attack.IsPressed())
             weapon.StartFiring();
         else
             weapon.StopFiring();
@@ -56,4 +50,3 @@ public class WeaponSlotInput : MonoBehaviour
         _manager.GetWeapon(slot)?.StopFiring();
     }
 }
-

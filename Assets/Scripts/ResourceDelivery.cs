@@ -4,13 +4,14 @@ using UnityEngine.InputSystem;
 public class ResourceDelivery : MonoBehaviour
 {
     [SerializeField] private ResourceCollector _collector;
-    [SerializeField] private InputActionReference _deliverAction;
     [SerializeField] private AudioClip _deliverClip;
 
     [Header("Voo ate ao planeta")]
     [SerializeField, Min(1f)] private float _flySpeed = 60f;
     [SerializeField, Min(1f)] private float _flyAcceleration = 120f;
     [SerializeField, Min(0f)] private float _launchInterval = 0.12f;
+
+    private InputAction _deliver;
 
     private readonly System.Collections.Generic.List<ResourcePickup> _launching = new();
 
@@ -19,9 +20,9 @@ public class ResourceDelivery : MonoBehaviour
     {
         get
         {
-            if (_deliverAction == null) return "?";
+            if (_deliver == null) return "?";
 
-            var bindings = _deliverAction.action.bindings;
+            var bindings = _deliver.bindings;
             for (int i = 0; i < bindings.Count; i++)
             {
                 if (bindings[i].path.Contains("<Keyboard>"))
@@ -30,7 +31,7 @@ public class ResourceDelivery : MonoBehaviour
                 }
             }
 
-            return _deliverAction.action.GetBindingDisplayString();
+            return _deliver.GetBindingDisplayString();
         }
     }
 
@@ -41,6 +42,11 @@ public class ResourceDelivery : MonoBehaviour
     {
         if (_collector == null)
             _collector = GetComponent<ResourceCollector>();
+    }
+
+    private void OnEnable()
+    {
+        _deliver = ProjectInput.Get("Player/Interact", this);
     }
 
     private void Update()
@@ -58,7 +64,7 @@ public class ResourceDelivery : MonoBehaviour
 
     private bool WasPressed()
     {
-        return _deliverAction != null && _deliverAction.action.WasPressedThisFrame();
+        return _deliver != null && _deliver.WasPressedThisFrame();
     }
 
     private ResourcePlanet FindNearestPlanet()

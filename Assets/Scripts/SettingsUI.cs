@@ -32,9 +32,12 @@ public class SettingsUI : MonoBehaviour
         Instance = null;
     }
 
+    private InputAction _cancel;
+
     private void OnEnable()
     {
         Instance = this;
+        _cancel = ProjectInput.Get("UI/Cancel", this);
     }
 
     private void OnDisable()
@@ -69,8 +72,7 @@ public class SettingsUI : MonoBehaviour
 
     private void Update()
     {
-        Keyboard kb = Keyboard.current;
-        if (kb == null || !kb.escapeKey.wasPressedThisFrame)
+        if (_cancel == null || !_cancel.WasPressedThisFrame())
             return;
 
         if (!_isOpen && IsGameEnded())

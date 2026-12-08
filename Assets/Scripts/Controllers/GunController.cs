@@ -37,12 +37,8 @@ public class GunController : MonoBehaviour
     [SerializeField]
     private AudioClip _reloadClip;
 
-    [Header("Input")]
-    [SerializeField]
-    private InputActionReference _fireAction;
-
-    [SerializeField]
-    private InputActionReference _reloadAction;
+    private InputAction _fireAction;
+    private InputAction _reloadAction;
 
     [Header("Aim Animation")]
     [SerializeField]
@@ -135,29 +131,15 @@ public class GunController : MonoBehaviour
 
     private void OnEnable()
     {
-        if (_fireAction != null && _fireAction.action != null)
-        {
-            _fireAction.action.Enable();
-        }
+        if (GetComponentInParent<AIGunTrigger>(true) != null)
+            return;
 
-        if (_reloadAction != null && _reloadAction.action != null)
-        {
-            _reloadAction.action.Enable();
-        }
+        _fireAction = ProjectInput.Get("Player/Attack", this);
+        _reloadAction = ProjectInput.Get("Player/Reload", this);
     }
 
     private void OnDisable()
     {
-        if (_fireAction != null && _fireAction.action != null)
-        {
-            _fireAction.action.Disable();
-        }
-
-        if (_reloadAction != null && _reloadAction.action != null)
-        {
-            _reloadAction.action.Disable();
-        }
-
         if (_reloadCoroutine != null)
         {
             StopCoroutine(_reloadCoroutine);
@@ -185,8 +167,7 @@ public class GunController : MonoBehaviour
         if (
             _playerInputAllowed
             && _reloadAction != null
-            && _reloadAction.action != null
-            && _reloadAction.action.WasPressedThisFrame()
+            && _reloadAction.WasPressedThisFrame()
         )
         {
             StartReload();
@@ -200,8 +181,7 @@ public class GunController : MonoBehaviour
         bool inputPressed =
             _playerInputAllowed
             && _fireAction != null
-            && _fireAction.action != null
-            && _fireAction.action.IsPressed();
+            && _fireAction.IsPressed();
 
         if (_isFiring || inputPressed)
         {

@@ -3,7 +3,6 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -204,8 +203,6 @@ public class ShipCreatorWindow : EditorWindow
     // ---- Jogador: movimento, input e camara
     [SerializeField] private bool _playerMovement = true;
     [SerializeField] private PlayerMovementSettings _movement = new PlayerMovementSettings();
-    [SerializeField] private InputActionReference _moveAction;
-    [SerializeField] private InputActionReference _lookAction;
     [SerializeField] private bool _setupCameraOnPlace = true;
     [SerializeField] private CameraFollowSettings _cameraSettings = new CameraFollowSettings();
 
@@ -230,10 +227,6 @@ public class ShipCreatorWindow : EditorWindow
 
     // ---- Inimigo: radar / lock de alvo
     [SerializeField] private bool _enemyRadarTarget = true;
-
-    // ---- Jogador: input da arma
-    [SerializeField] private InputActionReference _fireAction;
-    [SerializeField] private InputActionReference _reloadAction;
 
     // ---- Sistemas: mira, lock de alvo, radar
     [FolderPopup]
@@ -288,7 +281,6 @@ public class ShipCreatorWindow : EditorWindow
     private void OnEnable()
     {
         minSize = new Vector2(440f, 520f);
-        FindInputActions(false);
         _so = new SerializedObject(this);
         _so.FindProperty("_settings").isExpanded = true;
         _so.FindProperty("_satellite").isExpanded = true;
@@ -757,15 +749,7 @@ public class ShipCreatorWindow : EditorWindow
                     "Se o nariz do modelo apontar para +Z, a camara fica a olhar para o lado contrario. " +
                     "O ponto de disparo que a tool cria tambem fica em +Z.",
                     MessageType.Info);
-            Prop("_moveAction", "Acao Move (Vector2)");
-            Prop("_lookAction", "Acao Look (Vector2)");
-
-            if (GUILayout.Button("Procurar acoes Move / Look"))
-            {
-                FindInputActions(true);
-                _so.Update();
-                GUIUtility.ExitGUI();
-            }
+            EditorGUILayout.HelpBox("O input vem das Project-Wide Actions (Player/Move, Player/Look).", MessageType.None);
         }
 
         Prop("_setupCameraOnPlace", "Configurar a camara ao colocar o jogador na cena");
@@ -833,8 +817,6 @@ public class ShipCreatorWindow : EditorWindow
                 MessageType.None);
         }
 
-        Prop("_fireAction", "Acao de disparo (Player/Attack)");
-        Prop("_reloadAction", "Acao de recarga (Player/Reload)");
         Prop("_playerShootClip", "Som de disparo");
         Prop("_playerDeathClip", "Som de morte");
 
@@ -869,8 +851,6 @@ public class ShipCreatorWindow : EditorWindow
     {
         if (string.IsNullOrWhiteSpace(_playerName)) return "Da um nome ao jogador.";
         if (_playerStats == null) return "Falta o ShipStats do jogador (podes criar com 'Criar Stats').";
-        if (_playerMovement && (_moveAction == null || _lookAction == null))
-            return "Faltam as acoes Move e Look do ShipInputAdapter (usa 'Procurar acoes Move / Look' ou arrasta-as).";
         if (string.IsNullOrWhiteSpace(_playerFolder) || !_playerFolder.StartsWith("Assets"))
             return "A pasta tem de comecar em 'Assets'.";
         return null;
@@ -966,13 +946,6 @@ public class ShipCreatorWindow : EditorWindow
                 foreach ((GunController gun, GunData gunData) in guns)
                 {
                     EditorAssetUtility.SetObject(gun, "_gunData", gunData);
-
-                    // Sem estas acoes o GunController do jogador nunca dispara nem recarrega.
-                    if (_fireAction != null)
-                        EditorAssetUtility.SetObject(gun, "_fireAction", _fireAction);
-
-                    if (_reloadAction != null)
-                        EditorAssetUtility.SetObject(gun, "_reloadAction", _reloadAction);
 
                     if (source != null)
                     {
@@ -1100,8 +1073,6 @@ public class ShipCreatorWindow : EditorWindow
 
         ShipInputAdapter input = GetOrAdd<ShipInputAdapter>(root);
         EditorAssetUtility.SetObject(input, "_ship", ship);
-        EditorAssetUtility.SetObject(input, "_move", _moveAction);
-        EditorAssetUtility.SetObject(input, "_look", _lookAction);
         EditorAssetUtility.SetBool(input, "_lockCursor", _movement.LockCursor);
     }
 
@@ -1191,36 +1162,6 @@ public class ShipCreatorWindow : EditorWindow
 
         return visual;
     }
-
-    private void FindInputActions(bool overwrite)
-    {
-        if (overwrite || _moveAction == null)
-        {
-            InputActionReference move = FindActionReference("Player", "Move");
-            if (move != null) _moveAction = move;
-        }
-
-        if (overwrite || _lookAction == null)
-        {
-            InputActionReference look = FindActionReference("Player", "Look");
-            if (look != null) _lookAction = look;
-        }
-
-        if (overwrite || _fireAction == null)
-        {
-            InputActionReference fire = FindActionReference("Player", "Attack");
-            if (fire != null) _fireAction = fire;
-        }
-
-        if (overwrite || _reloadAction == null)
-        {
-            InputActionReference reload = FindActionReference("Player", "Reload");
-            if (reload != null) _reloadAction = reload;
-        }
-    }
-
-    private static InputActionReference FindActionReference(string mapName, string actionName) =>
-        EditorAssetUtility.FindActionReference(mapName, actionName);
 
     private void AddExtraScripts(GameObject root)
     {
@@ -2160,7 +2101,6 @@ public class ShipCreatorWindow : EditorWindow
         // So em jogo a UI aparece: o sistema volta a ativar a raiz quando ha um alvo.
         root.gameObject.SetActive(false);
 
-        EditorAssetUtility.LinkInputAction(lockSystem, "_lockAction", "Player", "Lock", "LockTarget");
     }
 
     private static RectTransform GetOrCreateUiRect(Transform parent, string objectName)
@@ -3205,7 +3145,6 @@ public class AsteroidSetupWindow : EditorWindow
 
             EditorAssetUtility.SetObject(delivery, "_collector", collector);
             EditorAssetUtility.SetObject(delivery, "_deliverClip", s.DeliverClip);
-            EditorAssetUtility.LinkInputAction(delivery, "_deliverAction", "Player", "Deliver", "Interact");
 
             EditorUtility.SetDirty(delivery);
 
@@ -3241,7 +3180,6 @@ public class AsteroidSetupWindow : EditorWindow
                 delivery = contents.AddComponent<ResourceDelivery>();
 
             EditorAssetUtility.SetObject(delivery, "_deliverClip", s.DeliverClip);
-            EditorAssetUtility.LinkInputAction(delivery, "_deliverAction", "Player", "Deliver", "Interact");
             PrefabUtility.SaveAsPrefabAsset(contents, path);
         }
         finally
@@ -3680,7 +3618,6 @@ public class PlanetSetupWindow : EditorWindow
         if (s.DeliverClip != null)
             EditorAssetUtility.SetObject(delivery, "_deliverClip", s.DeliverClip);
 
-        EditorAssetUtility.LinkInputAction(delivery, "_deliverAction", "Player", "Deliver", "Interact");
 
         EditorUtility.SetDirty(delivery);
         EditorSceneManager.MarkSceneDirty(ship.scene);
