@@ -4,12 +4,10 @@ using System.Collections;
 
 public class LevelManager : MonoBehaviour
 {
-    [SerializeField] private LevelConfig _levelConfig;
-    [SerializeField] private ScoreManager _scoreManager;
     [SerializeField] private PlayerHealth _playerHealth;
 
     [Header("Objectives")]
-    [Tooltip("Se definido, o nível usa objectivos em vez de score. " + "O LevelConfig/ScoreManager ficam ignorados na condição de vitória.")]
+    [Tooltip("O nível é ganho quando todas as fases de objetivos estiverem concluídas.")]
     [SerializeField] private LevelObjectiveManager _objectiveManager;
 
     [Header("Victory")]
@@ -48,8 +46,6 @@ public class LevelManager : MonoBehaviour
     {
         if (_objectiveManager != null)
             _objectiveManager.OnAllObjectivesCompleted += CompleteLevel;
-        else if (_scoreManager != null)
-            _scoreManager.OnScoreChanged += CheckLevelCompletion;
 
         BindPlayer();
     }
@@ -58,8 +54,6 @@ public class LevelManager : MonoBehaviour
     {
         if (_objectiveManager != null)
             _objectiveManager.OnAllObjectivesCompleted -= CompleteLevel;
-        else if (_scoreManager != null)
-            _scoreManager.OnScoreChanged -= CheckLevelCompletion;
 
         if (_playerHealth != null)
             _playerHealth.OnDied -= HandlePlayerDied;
@@ -75,21 +69,14 @@ public class LevelManager : MonoBehaviour
             BindPlayer();
         }
 
-        if (_objectiveManager != null)
+        if (_objectiveManager == null)
         {
-            if (_objectiveManager.IsComplete)
-                CompleteLevel();
-
+            Debug.LogError("LevelManager: falta atribuir o LevelObjectiveManager.", this);
             return;
         }
 
-        if (_levelConfig == null || _scoreManager == null)
-        {
-            Debug.LogError("LevelManager: falta atribuir LevelConfig ou ScoreManager.", this);
-            return;
-        }
-
-        CheckLevelCompletion(_scoreManager.CurrentScore);
+        if (_objectiveManager.IsComplete)
+            CompleteLevel();
     }
 
     private void BindPlayer()
@@ -99,18 +86,6 @@ public class LevelManager : MonoBehaviour
 
         _playerHealth.OnDied -= HandlePlayerDied;
         _playerHealth.OnDied += HandlePlayerDied;
-    }
-
-    private void CheckLevelCompletion(int currentScore)
-    {
-        if (_gameEnded || _levelConfig == null)
-            return;
-
-        if (_objectiveManager != null)
-            return;
-
-        if (currentScore >= _levelConfig.LevelScore)
-            CompleteLevel();
     }
 
     private void CompleteLevel()

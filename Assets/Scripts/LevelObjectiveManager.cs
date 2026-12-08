@@ -3,46 +3,51 @@ using UnityEngine;
 
 public class LevelObjectiveManager : MonoBehaviour
 {
-    [Header("Sequence")]
-    [SerializeField] private ObjectiveData[] _objectives;
+    [Header("Fases")]
+    [Tooltip("Por ordem. Cada fase é composta por objetivos (componentes Objective) que têm de ser todos concluídos.")]
+    [SerializeField] private ObjectiveStage[] _stages;
 
-    [Header("References")]
-    [SerializeField] private ResourceDelivery _delivery;
-
-    [Header("Satélite Objetivo (KillEnemies)")]
-    [Tooltip("Transform do satélite que fica marcado no radar como objetivo até os inimigos ativarem.")]
-    [SerializeField] private Transform _objectiveSatellite;
-
-    private int _currentIndex = -1;
-    private int _currentProgress;
+    private int _stageIndex = -1;
     private bool _isComplete;
-    private bool _enemiesActivated;
+    private bool _activating;
 
     public static LevelObjectiveManager Instance { get; private set; }
 
-    public event Action<ObjectiveData> OnObjectiveChanged;
-    public event Action<ObjectiveData, int, int> OnObjectiveProgressChanged;
+    /// <summary>
+    /// Mudou a fase ou o progresso de algum objetivo da fase atual.
+    /// </summary>
+    public event Action OnChanged;
+
     public event Action OnAllObjectivesCompleted;
-
-    public ObjectiveData Current =>
-        _currentIndex >= 0 && _objectives != null && _currentIndex < _objectives.Length
-            ? _objectives[_currentIndex]
-            : default;
-
-    public int CurrentProgress => _currentProgress;
-
-    public bool HasActiveObjective =>
-        !_isComplete && _objectives != null && _currentIndex >= 0 && _currentIndex < _objectives.Length;
 
     public bool IsComplete => _isComplete;
 
-    public Transform ObjectiveSatellite => _objectiveSatellite;
+    public ObjectiveStage CurrentStage =>
+        _stages != null && _stageIndex >= 0 && _stageIndex < _stages.Length ? _stages[_stageIndex] : null;
 
-    public bool IsObjectiveSatelliteActive =>
-        HasActiveObjective &&
-        Current.Type == LevelObjectiveType.KillEnemies &&
-        !_enemiesActivated &&
-        _objectiveSatellite != null;
+    public bool HasActiveObjective => !_isComplete && CurrentStage != null;
+
+    /// <summary>
+    /// Alvo do primeiro objetivo ativo que queira aparecer no radar, ou null.
+    /// </summary>
+    public Transform RadarTarget
+    {
+        get
+        {
+            ObjectiveStage stage = CurrentStage;
+
+            if (_isComplete || stage == null)
+                return null;
+
+            foreach (Objective objective in stage.Objectives)
+            {
+                if (objective != null && !objective.IsComplete && objective.RadarTarget != null)
+                    return objective.RadarTarget;
+            }
+
+            return null;
+        }
+    }
 
     private void Awake()
     {
@@ -51,89 +56,96 @@ public class LevelObjectiveManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        UnbindStage(CurrentStage);
+
         if (Instance == this)
             Instance = null;
     }
 
-    private void OnEnable()
-    {
-        if (_delivery != null)
-            _delivery.OnDelivered += HandleResourcesDelivered;
-    }
-
-    private void OnDisable()
-    {
-        if (_delivery != null)
-            _delivery.OnDelivered -= HandleResourcesDelivered;
-    }
-
     private void Start()
     {
-        if (_objectives == null || _objectives.Length == 0)
+        if (_stages == null || _stages.Length == 0)
         {
-            Debug.LogError($"{name}: LevelObjectiveManager sem objectivos definidos.", this);
-            _isComplete = true;
-            OnAllObjectivesCompleted?.Invoke();
+            Debug.LogError($"{name}: LevelObjectiveManager sem fases definidas.", this);
+            Finish();
             return;
         }
 
-        StartNextObjective();
+        StartStage(0);
     }
 
-    public void ReportEnemyKilled()
+    private void StartStage(int index)
     {
-        if (!HasActiveObjective) return;
-        if (_objectives[_currentIndex].Type != LevelObjectiveType.KillEnemies) return;
+        UnbindStage(CurrentStage);
 
-        AddProgress(1);
-    }
+        _stageIndex = index;
 
-    public void NotifyEnemiesActivated()
-    {
-        _enemiesActivated = true;
-    }
-
-    private void HandleResourcesDelivered(ResourcePlanet planet, int count)
-    {
-        if (!HasActiveObjective) return;
-        if (_objectives[_currentIndex].Type != LevelObjectiveType.CollectResources) return;
-
-        AddProgress(count);
-    }
-
-    private void AddProgress(int amount)
-    {
-        if (amount <= 0) return;
-
-        _currentProgress = Mathf.Min(_currentProgress + amount, Current.TargetCount);
-        OnObjectiveProgressChanged?.Invoke(Current, _currentProgress, Current.TargetCount);
-
-        if (_currentProgress >= Current.TargetCount)
-            StartNextObjective();
-    }
-
-    private void StartNextObjective()
-    {
-        _currentIndex++;
-        _currentProgress = 0;
-        _enemiesActivated = false;
-
-        if (_currentIndex >= _objectives.Length)
+        if (_stageIndex >= _stages.Length)
         {
-            _isComplete = true;
-            OnAllObjectivesCompleted?.Invoke();
+            Finish();
             return;
         }
 
-        OnObjectiveChanged?.Invoke(Current);
-        OnObjectiveProgressChanged?.Invoke(Current, 0, Current.TargetCount);
+        _activating = true;
+
+        foreach (Objective objective in _stages[_stageIndex].Objectives)
+        {
+            if (objective == null)
+                continue;
+
+            objective.OnChanged += HandleObjectiveChanged;
+            objective.Activate();
+        }
+
+        _activating = false;
+
+        OnChanged?.Invoke();
+        CheckStageComplete();
+    }
+
+    private void UnbindStage(ObjectiveStage stage)
+    {
+        if (stage == null)
+            return;
+
+        foreach (Objective objective in stage.Objectives)
+        {
+            if (objective != null)
+                objective.OnChanged -= HandleObjectiveChanged;
+        }
+    }
+
+    private void HandleObjectiveChanged()
+    {
+        if (_activating || _isComplete)
+            return;
+
+        OnChanged?.Invoke();
+        CheckStageComplete();
+    }
+
+    private void CheckStageComplete()
+    {
+        ObjectiveStage stage = CurrentStage;
+
+        if (_isComplete || stage == null || !stage.IsComplete)
+            return;
+
+        StartStage(_stageIndex + 1);
+    }
+
+    private void Finish()
+    {
+        if (_isComplete)
+            return;
+
+        _isComplete = true;
+        OnChanged?.Invoke();
+        OnAllObjectivesCompleted?.Invoke();
     }
 
     public void DebugCompleteAll()
     {
-        if (_isComplete) return;
-
-        _isComplete = true;
-        OnAllObjectivesCompleted?.Invoke();
+        Finish();
     }
 }

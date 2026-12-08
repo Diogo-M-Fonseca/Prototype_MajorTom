@@ -5,10 +5,8 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private LevelObjectiveManager _objectives;
-
     [Tooltip("GameObject que contém o Flock e os inimigos filhos. " +
-             "Deve estar desactivado na cena e é activado quando o objectivo for KillEnemies.")]
+                 "Deve estar desactivado na cena e é activado quando o KillEnemiesObjective começar e o jogador entrar no trigger.")]
     [SerializeField] private GameObject _flockGroup;
 
     [Header("Spawn")]
@@ -22,6 +20,7 @@ public class EnemySpawner : MonoBehaviour
     private Transform _playerTransform;
     private bool _playerInside;
     private bool _spawned;
+    private bool _armed;
 
     /// <summary>
     /// Inimigos ainda vivos desde que o flock foi ativado.
@@ -35,6 +34,16 @@ public class EnemySpawner : MonoBehaviour
 
     public event Action<int, int> OnProgressChanged;
     public event Action OnAllDefeated;
+
+    /// <summary>
+    /// Os inimigos foram ativados; o argumento é o total.
+    /// </summary>
+    public event Action<int> OnSpawned;
+
+    /// <summary>
+    /// Um inimigo morreu.
+    /// </summary>
+    public event Action OnEnemyDied;
 
     private void Awake()
     {
@@ -50,17 +59,8 @@ public class EnemySpawner : MonoBehaviour
             _enemies = _flockGroup.GetComponentsInChildren<EnemyHealth>(true);
     }
 
-    private void OnEnable()
-    {
-        if (_objectives != null)
-            _objectives.OnObjectiveChanged += HandleObjectiveChanged;
-    }
-
     private void OnDisable()
     {
-        if (_objectives != null)
-            _objectives.OnObjectiveChanged -= HandleObjectiveChanged;
-
         if (_enemies != null)
         {
             for (int i = 0; i < _enemies.Length; i++)
@@ -71,8 +71,12 @@ public class EnemySpawner : MonoBehaviour
         }
     }
 
-    private void HandleObjectiveChanged(ObjectiveData objective)
+    /// <summary>
+    /// Chamado por um KillEnemiesObjective quando começa. O spawn só acontece depois disto.
+    /// </summary>
+    public void Arm()
     {
+        _armed = true;
         TrySpawn();
     }
 
@@ -118,19 +122,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void TrySpawn()
     {
-        if (_spawned || !_playerInside)
-            return;
-
-        if (_objectives == null)
-        {
-            Debug.LogWarning($"{name}: EnemySpawner sem LevelObjectiveManager — não vai activar o flock.", this);
-            return;
-        }
-
-        if (!_objectives.HasActiveObjective)
-            return;
-
-        if (_objectives.Current.Type != LevelObjectiveType.KillEnemies)
+        if (_spawned || !_armed || !_playerInside)
             return;
 
         if (_flockGroup == null)
@@ -172,14 +164,13 @@ public class EnemySpawner : MonoBehaviour
         if (count == 0)
         {
             Debug.LogWarning($"{name}: o Flock Group não tem inimigos activos.", this);
+            OnSpawned?.Invoke(0);
             OnAllDefeated?.Invoke();
             return;
         }
 
         OnProgressChanged?.Invoke(0, AliveCount);
-
-        if (_objectives != null)
-            _objectives.NotifyEnemiesActivated();
+        OnSpawned?.Invoke(TotalCount);
     }
 
     private void PositionFlockAroundPlayer(Transform player)
@@ -244,8 +235,7 @@ public class EnemySpawner : MonoBehaviour
         AliveCount = Mathf.Max(0, AliveCount - 1);
         OnProgressChanged?.Invoke(TotalCount - AliveCount, TotalCount);
 
-        if (_objectives != null)
-            _objectives.ReportEnemyKilled();
+        OnEnemyDied?.Invoke();
 
         if (AliveCount <= 0)
             OnAllDefeated?.Invoke();

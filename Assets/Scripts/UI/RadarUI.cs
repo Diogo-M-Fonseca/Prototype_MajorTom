@@ -61,6 +61,7 @@ public class RadarUI : MonoBehaviour
         int used = 0;
 
         LevelObjectiveManager objectives = LevelObjectiveManager.Instance;
+        Transform objectiveTarget = objectives != null ? objectives.RadarTarget : null;
 
         for (int i = 0; i < RadarTarget.All.Count; i++)
         {
@@ -80,11 +81,10 @@ public class RadarUI : MonoBehaviour
             bool isPlanetOrSatellite = isPlanet || isSatellite;
 
             bool isObjective = false;
-            if (isPlanetOrSatellite && objectives != null && objectives.IsObjectiveSatelliteActive)
+            if (isPlanetOrSatellite && objectiveTarget != null &&
+                (target.transform == objectiveTarget || target.transform.IsChildOf(objectiveTarget)))
             {
-                Transform obj = objectives.ObjectiveSatellite;
-                if (obj != null && (target.transform == obj || target.transform.IsChildOf(obj)))
-                    isObjective = true;
+                isObjective = true;
             }
 
             Color color;
