@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class AIGunTrigger : MonoBehaviour
 {
-    [SerializeField] private GunController _gun;
+    [SerializeField] private WeaponSystem _weapons;
     [SerializeField] private SteeringAgent _agent;
 
     [Tooltip("Ângulo máximo entre o cano e o ponto de mira para começar a disparar.")]
@@ -19,34 +19,34 @@ public class AIGunTrigger : MonoBehaviour
         if (_agent == null)
             _agent = GetComponentInParent<SteeringAgent>();
 
-        if (_gun == null)
-            _gun = GetComponentInParent<GunController>();
+        if (_weapons == null)
+            _weapons = GetComponentInParent<WeaponSystem>();
     }
 
     private void Update()
     {
-        if (_gun == null)
+        if (_weapons == null)
             return;
 
-        _gun.SetFiring(ShouldFire());
+        _weapons.SetFiring(ShouldFire());
     }
 
     private void OnDisable()
     {
-        if (_gun != null)
-            _gun.SetFiring(false);
+        if (_weapons != null)
+            _weapons.SetFiring(false);
     }
 
     private bool ShouldFire()
     {
-        if (_agent == null || _gun == null)
+        if (_agent == null || _weapons == null)
             return false;
 
         Transform target = _agent.TargetTransform;
         if (target == null)
             return false;
 
-        Transform muzzle = _gun.FiringPoint != null ? _gun.FiringPoint : transform;
+        Transform muzzle = _weapons.FiringPoint != null ? _weapons.FiringPoint : transform;
         Vector3 muzzlePos = muzzle.position;
         Vector3 muzzleFwd = muzzle.forward;
 
@@ -56,7 +56,7 @@ public class AIGunTrigger : MonoBehaviour
         Vector3 shooterVel = _agent.Velocity;
 
         Vector3 aimPoint = targetPos;
-        float projectileSpeed = _gun.ProjectileSpeed;
+        float projectileSpeed = _weapons.PrimaryProjectileSpeed;
 
         if (projectileSpeed > 0.01f &&
             LeadSolver.Solve(muzzlePos, targetPos, targetVel, projectileSpeed, shooterVel, true,
@@ -71,7 +71,7 @@ public class AIGunTrigger : MonoBehaviour
         if (distance < 0.01f)
             return false;
 
-        float maxRange = _gun.Range * _rangeFraction;
+        float maxRange = _weapons.PrimaryRange * _rangeFraction;
         if (distance > maxRange)
         {
             if (_debug && Time.frameCount % 60 == 0)

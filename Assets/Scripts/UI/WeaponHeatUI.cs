@@ -4,7 +4,7 @@ using UnityEngine.UI;
 public class WeaponHeatUI : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private WeaponManager _weaponManager;
+    [SerializeField] private WeaponSystem _weapons;
     [SerializeField] private Image _heatFill;
 
     [Header("Colours")]
@@ -13,19 +13,20 @@ public class WeaponHeatUI : MonoBehaviour
 
     private void Update()
     {
-        if (_weaponManager == null || _heatFill == null)
+        if (_weapons == null || _heatFill == null)
             return;
 
-        Weapon weapon = _weaponManager.CurrentWeapon;
+        Weapon weapon = _weapons.PrimaryWeapon;
+        HeatLimiter heat = weapon != null ? weapon.Limiter as HeatLimiter : null;
 
-        if (weapon == null)
+        if (heat == null)
         {
             _heatFill.fillAmount = 0f;
             _heatFill.color = _normalColor;
             return;
         }
 
-        _heatFill.fillAmount = weapon.CurrentHeat;
-        _heatFill.color = weapon.IsOverheated ? _overheatedColor : _normalColor;
+        _heatFill.fillAmount = heat.Heat;
+        _heatFill.color = heat.IsOverheated ? _overheatedColor : _normalColor;
     }
 }

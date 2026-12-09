@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 
 [DefaultExecutionOrder(10000)]
@@ -27,7 +26,7 @@ public class AimPositioner : MonoBehaviour
     private bool _followWeapons = true;
 
     [SerializeField]
-    private GunController[] _guns;
+    private WeaponMount[] _mounts;
 
     [Header("Proximidade (a mira cresce perto de objetos)")]
     [SerializeField]
@@ -85,7 +84,6 @@ public class AimPositioner : MonoBehaviour
     private Vector2 _smoothedLocal;
     private bool _hasSmoothedLocal;
     private readonly RaycastHit[] _hits = new RaycastHit[16];
-    private WeaponManager _weaponManager;
     private readonly System.Collections.Generic.List<Transform> _muzzles = new System.Collections.Generic.List<Transform>();
 
     private void OnEnable() => Instance = this;
@@ -116,10 +114,8 @@ public class AimPositioner : MonoBehaviour
 
         if (_followWeapons && _ship != null)
         {
-            if (_guns == null || _guns.Length == 0)
-                _guns = _ship.GetComponentsInChildren<GunController>();
-
-            _weaponManager = _ship.GetComponentInChildren<WeaponManager>();
+            if (_mounts == null || _mounts.Length == 0)
+                _mounts = _ship.GetComponentsInChildren<WeaponMount>();
         }
 
         if (_shipTransform == null && _aimOrigin == null)
@@ -198,9 +194,9 @@ public class AimPositioner : MonoBehaviour
 
         if (_followWeapons)
         {
-            if (_guns != null)
+            if (_mounts != null)
             {
-                foreach (GunController source in _guns)
+                foreach (WeaponMount source in _mounts)
                 {
                     Transform muzzle = source != null ? source.FiringPoint : null;
 
@@ -209,9 +205,6 @@ public class AimPositioner : MonoBehaviour
                 }
             }
         }
-
-        if (_followWeapons && _muzzles.Count == 0 && _weaponManager != null && _weaponManager.FiringPoint != null)
-            _muzzles.Add(_weaponManager.FiringPoint);
 
         float castRange = Mathf.Max(_proximityRange, _snapToTargetDepth ? _depthRange : 0f);
         float nearest = float.MaxValue;

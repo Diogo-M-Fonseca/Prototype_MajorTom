@@ -17,7 +17,7 @@ public class SteeringAgent : MonoBehaviour
 
     private readonly TargetTracker _tracker = new();
     private ShipMovementVelocity _movement;
-    private GunController _gun;
+    private WeaponSystem _weapons;
     private Vector3 _desiredDirection;
     private float _throttle;
     private float _seed;
@@ -32,8 +32,8 @@ public class SteeringAgent : MonoBehaviour
     {
         _movement = GetComponent<ShipMovementVelocity>();
 
-        if (!TryGetComponent(out _gun))
-            _gun = GetComponentInChildren<GunController>();
+        if (!TryGetComponent(out _weapons))
+            _weapons = GetComponentInChildren<WeaponSystem>();
 
         _seed = Random.value * 100f;
     }
@@ -89,7 +89,7 @@ public class SteeringAgent : MonoBehaviour
 
         SteeringContext context = new SteeringContext(Position, transform.forward, _movement.Profile.MaxSpeed,
             neighbourhood, target.HasTarget, target.Position, target.Velocity, _seed,
-            target.Forward, Velocity, _gun != null ? _gun.ProjectileSpeed : 0f);
+            target.Forward, Velocity, _weapons != null ? _weapons.PrimaryProjectileSpeed : 0f);
 
         Vector3 sum = transform.forward;
         foreach (BehaviourProfile.Entry entry in _behaviour.Entries)

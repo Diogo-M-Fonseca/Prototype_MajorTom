@@ -1,122 +1,131 @@
-using System;
+using System.Collections.Generic;
 using UnityEngine;
+
 
 public class Weapon
 {
+    private readonly WeaponBehaviour _behaviour;
+    private bool _triggerHeld;
+
     public WeaponData Data { get; }
-    public WeaponContext Context { get; }
+    public WeaponMount Mount { get; }
+    public WeaponSystem Owner { get; }
+    public WeaponStats Stats { get; }
 
+    /// <summary>
+    /// Limitador desta arma, ou null se não tiver.
+    /// </summary>
+    public WeaponLimiter Limiter { get; }
+
+    /// <summary>
+    /// Cópia em runtime do comportamento (para leitura de estado, ex.: carga do laser).
+    /// </summary>
+    public WeaponBehaviour Behaviour => _behaviour;
+
+    /// <summary>
+    /// Verdadeiro enquanto a arma está efetivamente a disparar (gatilho premido e limitador a permitir).
+    /// </summary>
     public bool IsFiring { get; private set; }
-    public bool IsOverheated { get; private set; }
-    public float CurrentHeat { get; private set; }
-    public float FireCooldown { get; private set; }
-    public float ChargeProgress { get; private set; }
-    public bool IsCharging { get; private set; }
-    public bool IsLaserActive { get; private set; }
 
-    public bool CanFire => FireCooldown <= 0f && !IsOverheated;
-
-    public event Action<float> OnHeatChanged;
-    public event Action<bool> OnOverheatChanged;
-
-    public Weapon(WeaponData data, WeaponContext context)
+    public Weapon(WeaponData data, WeaponMount mount, WeaponSystem system, IReadOnlyList<WeaponModifier> modifiers)
     {
         Data = data;
-        Context = context;
-        CurrentHeat = 0f;
-        FireCooldown = 0f;
+        Mount = mount;
+        Owner = system;
+        Stats = new WeaponStats();
+
+        _behaviour = data.WeaponBehaviour.CreateRuntime();
+        _behaviour.WriteBaseStats(Stats);
+
+        if (data.Limiter != null)
+        {
+            Limiter = data.Limiter.CreateRuntime();
+            Limiter.WriteBaseStats(Stats);
+        }
+
+        Stats.Apply(modifiers);
+
+        _behaviour.Initialize(this);
+        Limiter?.Initialize(this);
     }
 
-    public void StartFiring()
+    /// <summary>
+    /// Define se o gatilho está premido. O disparo efetivo é decidido no Tick.
+    /// </summary>
+    public void SetTrigger(bool held)
     {
-        if (IsFiring || IsOverheated) return;
-
-        IsFiring = true;
-        Data.WeaponBehaviour.StartFiring(this);
-    }
-
-    public void StopFiring()
-    {
-        if (!IsFiring) return;
-
-        IsFiring = false;
-        Data.WeaponBehaviour.StopFiring(this);
-    }
-
-    public void StartFireCooldown(float duration)
-    {
-        FireCooldown = duration;
+        _triggerHeld = held;
     }
 
     public void Tick(float deltaTime)
     {
-        FireCooldown = Mathf.Max(0f, FireCooldown - deltaTime);
-        
-        UpdateHeat(deltaTime);
-        
-        Data.WeaponBehaviour.Tick(this, deltaTime);
+        Limiter?.Tick(deltaTime, IsFiring);
+
+        bool shouldFire = _triggerHeld && (Limiter == null || Limiter.CanFire);
+
+        if (shouldFire && !IsFiring)
+        {
+            IsFiring = true;
+            _behaviour.StartFiring(this);
+        }
+        else if (!shouldFire && IsFiring)
+        {
+            IsFiring = false;
+            _behaviour.StopFiring(this);
+        }
+
+        _behaviour.Tick(this, deltaTime);
     }
 
-    private void UpdateHeat(float deltaTime)
+    /// <summary>
+    /// Pede um disparo ao limitador. Falso se a arma não pode disparar agora.
+    /// </summary>
+    public bool TryConsumeShot()
     {
-        if (IsFiring)
-        {
-            CurrentHeat += Data.HeatPerSecond * deltaTime;
+        if (Limiter == null)
+            return true;
 
-            if (CurrentHeat >= 1f)
-            {
-                CurrentHeat = 1f;
-                SetOverheated(true);
-                StopFiring();
-            }
-        }
+        if (!Limiter.CanFire)
+            return false;
 
-        else if (CurrentHeat > 0f)
-        {
-            CurrentHeat -= Data.CoolingPerSecond * deltaTime;
-            CurrentHeat = Mathf.Max(0f, CurrentHeat);
-        }
-
-        if (IsOverheated && CurrentHeat <= Data.ResumeHeatThreshold)
-        {
-            SetOverheated(false);
-        }
-
-        OnHeatChanged?.Invoke(CurrentHeat);
-        
+        Limiter.OnShot();
+        return true;
     }
 
-    private void SetOverheated(bool overheated)
+    public void Reload()
     {
-        if (IsOverheated == overheated) return;
-
-        IsOverheated = overheated;
-        OnOverheatChanged?.Invoke(IsOverheated);
+        Limiter?.Reload();
     }
 
     public void Equip()
     {
-        Data.WeaponBehaviour.OnEquipped(this);
+        _behaviour.OnEquipped(this);
     }
 
     public void Unequip()
     {
-        StopFiring();
-        Data.WeaponBehaviour.OnUnequipped(this);
+        _triggerHeld = false;
+
+        if (IsFiring)
+        {
+            IsFiring = false;
+            _behaviour.StopFiring(this);
+        }
+
+        _behaviour.OnUnequipped(this);
     }
 
-    public void SetCharging(bool charging)
+    /// <summary>
+    /// Liberta as cópias em runtime. A arma não pode ser usada depois disto.
+    /// </summary>
+    public void Dispose()
     {
-        IsCharging = charging;
-    }
+        Unequip();
 
-    public void SetLaserActive(bool active)
-    {
-        IsLaserActive = active;
-    }
+        if (_behaviour != null)
+            Object.Destroy(_behaviour);
 
-    public void SetChargeProgress(float progress)
-    {
-        ChargeProgress = Mathf.Clamp01(progress);
+        if (Limiter != null)
+            Object.Destroy(Limiter);
     }
 }

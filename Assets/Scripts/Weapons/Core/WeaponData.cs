@@ -13,23 +13,18 @@ public class WeaponData : ScriptableObject
     [FormerlySerializedAs("weaponIcon")]
     [SerializeField] private Sprite _weaponIcon;
 
-    [Header("Behavior")]
-    [Tooltip("Comportamento de disparo da arma (projétil, laser, etc.).")]
+    [Header("Visual")]
+    [Tooltip("Prefab do modelo da arma (com WeaponVisual na raiz). Aparece na posição do WeaponMount.")]
+    [SerializeField] private WeaponVisual _visual;
+
+    [Header("Behaviour")]
+    [Tooltip("Como a arma dispara (projétil, laser...).")]
     [FormerlySerializedAs("weaponBehaviour")]
     [SerializeField] private WeaponBehaviour _weaponBehaviour;
 
-    [Header("Overheat Settings")]
-    [Tooltip("Quanto de calor (0 a 1) a arma ganha por segundo de disparo.")]
-    [FormerlySerializedAs("heatPerSecond")]
-    [SerializeField, Min(0.1f)] private float _heatPerSecond = 0.25f;
-
-    [Tooltip("Quanto de calor (0 a 1) a arma perde por segundo quando não está disparando.")]
-    [FormerlySerializedAs("coolingPerSecond")]
-    [SerializeField, Min(0.1f)] private float _coolingPerSecond = 0.15f;
-
-    [Tooltip("Nível de calor abaixo do qual a arma volta a poder disparar depois de superaquecer.")]
-    [FormerlySerializedAs("resumeHeatThreshold")]
-    [SerializeField, Range(0f, 1f)] private float _resumeHeatThreshold = 0.3f;
+    [Header("Limiter")]
+    [Tooltip("O que limita o disparo (calor ou munição). Vazio = sem limite.")]
+    [SerializeField] private WeaponLimiter _limiter;
 
     /// <summary>
     /// Nome da arma mostrado na interface.
@@ -42,22 +37,17 @@ public class WeaponData : ScriptableObject
     public Sprite WeaponIcon => _weaponIcon;
 
     /// <summary>
+    /// Prefab do modelo da arma, ou null se a arma não tiver modelo.
+    /// </summary>
+    public WeaponVisual Visual => _visual;
+
+    /// <summary>
     /// Comportamento de disparo usado por esta arma.
     /// </summary>
     public WeaponBehaviour WeaponBehaviour => _weaponBehaviour;
 
     /// <summary>
-    /// Calor ganho por segundo de disparo.
+    /// Limitador de disparo, ou null se a arma não tiver limite.
     /// </summary>
-    public float HeatPerSecond => _heatPerSecond;
-
-    /// <summary>
-    /// Calor perdido por segundo quando a arma não dispara.
-    /// </summary>
-    public float CoolingPerSecond => _coolingPerSecond;
-
-    /// <summary>
-    /// Nível de calor em que a arma pode voltar a disparar após superaquecer.
-    /// </summary>
-    public float ResumeHeatThreshold => _resumeHeatThreshold;
+    public WeaponLimiter Limiter => _limiter;
 }

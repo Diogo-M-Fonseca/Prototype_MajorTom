@@ -1591,7 +1591,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TargetLockSystem
   _ui: {fileID: 2109587175}
-  _lockAction: {fileID: -2664531894441065722, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _selectionRadius: 0.25
   _cameraFocusBlend: 0.5
   _fallbackProjectileSpeed: 100
@@ -2106,6 +2105,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthUI
   _playerHealth: {fileID: 1061515124}
   _healthBar: {fileID: 177173641}
+  _smooth: 1
+  _smoothSpeed: 8
+  _debug: 0
 --- !u!1001 &181068711
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2840,6 +2842,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 298635729203c05468ee61c82543dcdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimLockTarget
+  _lockPoint: {fileID: 0}
+  _showLead: 0
 --- !u!114 &221232940
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6317,6 +6321,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 298635729203c05468ee61c82543dcdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimLockTarget
+  _lockPoint: {fileID: 0}
+  _showLead: 0
 --- !u!114 &547735399
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6827,6 +6833,9 @@ MonoBehaviour:
   _invertForward: 1
   _container: {fileID: 473901224}
   _blipPrefab: {fileID: 6361416145651465047, guid: b77aea13227b9924f8fad61f7d77ba27, type: 3}
+  _planetColor: {r: 0, g: 0, b: 1, a: 1}
+  _objectiveColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  _planetBlipSize: 24
   _maxAngle: 180
   _range: 300
   _showOutOfRange: 1
@@ -13001,7 +13010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20d3d3de798050c46a16bf09c445c118, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHeatUI
-  _weaponManager: {fileID: 1883874863}
+  _weapons: {fileID: 0}
   _heatFill: {fileID: 853453133}
   _normalColor: {r: 0, g: 1, b: 0, a: 1}
   _overheatedColor: {r: 1, g: 0, b: 0, a: 1}
@@ -15298,6 +15307,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 298635729203c05468ee61c82543dcdd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AimLockTarget
+  _lockPoint: {fileID: 0}
+  _showLead: 0
 --- !u!114 &1394200604
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21506,17 +21517,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
---- !u!114 &1883874863 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3565307754162159869, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
-  m_PrefabInstance: {fileID: 4910618835761662057}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6b783bb5441d44ebc851d799254a8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponManager
 --- !u!4 &1886345976 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7265071298528938118, guid: 8d2e7ecf4f019df4c9e8b2d797edcbad, type: 3}
@@ -24792,7 +24792,12 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 5402713137956610297, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+    - {fileID: 616514695446352447, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+    - {fileID: 6207604139570961582, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+    - {fileID: 36588272198572087, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+    - {fileID: 3480194264771785993, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}

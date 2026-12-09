@@ -1,5 +1,37 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &36588272198572087
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4901924197270386964}
+  m_Layer: 6
+  m_Name: Gun_Right
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4901924197270386964
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36588272198572087}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4713210228624361307}
+  m_Father: {fileID: 5244849243988955689}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &616514695446352447
 GameObject:
   m_ObjectHideFlags: 0
@@ -9,7 +41,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4168252687968549778}
-  - component: {fileID: 4250518174741037064}
   m_Layer: 6
   m_Name: WeaponController
   m_TagString: Untagged
@@ -32,21 +63,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5244849243988955689}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4250518174741037064
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 616514695446352447}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d5afcd5e4635bed4282d59a0e8f7edb6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponController
-  _weaponManager: {fileID: 0}
-  _fireAction: {fileID: 0}
-  _weaponScrollAction: {fileID: 0}
 --- !u!1 &1577505838454925386
 GameObject:
   m_ObjectHideFlags: 0
@@ -65,12 +81,12 @@ GameObject:
   - component: {fileID: 486643995353603941}
   - component: {fileID: 3103285540798920149}
   - component: {fileID: 7416462058844762301}
-  - component: {fileID: 7495690803499764122}
   - component: {fileID: 7289594192650225488}
-  - component: {fileID: 1382303700593088073}
   - component: {fileID: 702154829817820651}
   - component: {fileID: 2033417911672522305}
   - component: {fileID: 4133265862874995515}
+  - component: {fileID: 4334875989584292404}
+  - component: {fileID: 4904846253747729651}
   m_Layer: 6
   m_Name: Player
   m_TagString: Untagged
@@ -96,6 +112,8 @@ Transform:
   - {fileID: 4168252687968549778}
   - {fileID: 8939038212959595372}
   - {fileID: 7373762071086854801}
+  - {fileID: 9067466744708157907}
+  - {fileID: 4901924197270386964}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!54 &7947553590668669914
@@ -138,8 +156,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipInputAdapter
   _ship: {fileID: 702154829817820651}
-  _move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _look: {fileID: -5630151704836100654, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _lockCursor: 1
 --- !u!114 &7482595437975787540
 MonoBehaviour:
@@ -209,9 +225,7 @@ MonoBehaviour:
   _aimCamera: {fileID: 0}
   _aimDistance: 100
   _followWeapons: 1
-  _guns:
-  - {fileID: 1989770688179462431}
-  - {fileID: 3622304282542691290}
+  _mounts: []
   _scaleNearObjects: 1
   _proximityMask:
     serializedVersion: 2
@@ -357,23 +371,6 @@ MonoBehaviour:
   _ship: {fileID: 702154829817820651}
   _rampInTime: 0.5
   _rampOutTime: 1.5
---- !u!114 &7495690803499764122
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1577505838454925386}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0e5a02cf164091d48a1882cb329dc9b8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponSlotInput
-  _manager: {fileID: 3565307754162159869}
-  _leftSlot: 0
-  _rightSlot: 1
-  _leftAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _rightAction: {fileID: 0}
 --- !u!114 &7289594192650225488
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -395,65 +392,6 @@ MonoBehaviour:
   _stiffness: 20
   _damping: 5
   _maxStretch: 1.6
---- !u!114 &1382303700593088073
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1577505838454925386}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
-  _gunData: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
-  _projectilePool: {fileID: 0}
-  _firingPoint: {fileID: 0}
-  _shipTransform: {fileID: 61826045349293317}
-  _scaleSpeedWithBoost: 1
-  _shipBoost: {fileID: 7416462058844762301}
-  _audioSource: {fileID: 486643995353603941}
-  _shootClip: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}
-  _reloadClip: {fileID: 8300000, guid: c061dc12e939a7f40876394f6017e6a7, type: 3}
-  _fireAction: {fileID: 1120369429361536294, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _reloadAction: {fileID: -7315019439521077175, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  _aimTransform: {fileID: 0}
-  _aimCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.3
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _aimDuration: 0.1
-  _aimScaleAmount: 0.3
 --- !u!114 &702154829817820651
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -466,7 +404,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 283ff77e46d985046a916e1971ceaf16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpaceshipController
-  _flightMode: 0
+  _flightMode: 1
   _reticleConeAngle: 35
   _reticleConeBySpeed: 1
   _reticleConeAtMaxSpeed: 60
@@ -487,9 +425,9 @@ MonoBehaviour:
   _idleThrottle: 0.3
   _limitBrakeDecel: 40
   _lateralGrip: 4
-  _invertForward: 1
+  _invertForward: 0
   _mouseSensitivity: 0.15
-  _invertMouseY: 1
+  _invertMouseY: 0
   _invertMouseX: 0
   _aimSmoothing: 0.03
   _maxRollRate: 120
@@ -520,11 +458,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDelivery
   _collector: {fileID: 7289594192650225488}
-  _deliverAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   _deliverClip: {fileID: 0}
   _flySpeed: 60
   _flyAcceleration: 120
   _launchInterval: 0.12
+--- !u!114 &4334875989584292404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577505838454925386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 015b0599f303b1b4ea0056824e24637f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSystem
+  _projectilePool: {fileID: 0}
+  _audioSource: {fileID: 4466622583594508526}
+  _modifiers: []
+--- !u!114 &4904846253747729651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1577505838454925386}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e37efb99e5b44b4b8edd97383151194, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWeaponInput
+  _weapons: {fileID: 4334875989584292404}
 --- !u!1 &2159756149189527164
 GameObject:
   m_ObjectHideFlags: 0
@@ -535,7 +500,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2787860108054872888}
   - component: {fileID: 4198215985624479136}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Trail1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -676,6 +641,138 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
+--- !u!1 &3167105173376717738
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4942506927816372053}
+  - component: {fileID: 8190726558672627060}
+  - component: {fileID: 6385400376600969166}
+  m_Layer: 6
+  m_Name: FiringPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4942506927816372053
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3167105173376717738}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.7611794}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9067466744708157907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8190726558672627060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3167105173376717738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc2b9627981dbc14da8259f80a4fd6a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponMount
+  _weapon: {fileID: 11400000, guid: 19a18fb17639b8a4d96fa4e383ebfa0b, type: 2}
+  _firingPoint: {fileID: 0}
+  _laserBeam: {fileID: 0}
+  _aimTransform: {fileID: 0}
+  _aimCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.3
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _aimDuration: 0.1
+  _aimScaleAmount: 0.3
+--- !u!114 &6385400376600969166
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3167105173376717738}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7e5bfd88b2eb2a48aaae2dc12e5d3d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunAimer
+  _ship: {fileID: 702154829817820651}
+  _maxTraverseAngle: 0
+  _turnSpeed: 150
+  _convergeDistance: 0
+--- !u!1 &3480194264771785993
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9067466744708157907}
+  m_Layer: 6
+  m_Name: Gun_Left
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9067466744708157907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3480194264771785993}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -2, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4942506927816372053}
+  m_Father: {fileID: 5244849243988955689}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4259459043890865851
 GameObject:
   m_ObjectHideFlags: 0
@@ -685,7 +782,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7373762071086854801}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Trails
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -718,7 +815,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 60292962047733457}
-  - component: {fileID: 3565307754162159869}
   m_Layer: 6
   m_Name: WeaponManager
   m_TagString: Untagged
@@ -741,24 +837,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5244849243988955689}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &3565307754162159869
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5402713137956610297}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e6b783bb5441d44ebc851d799254a8a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponManager
-  _weaponSlots: []
-  _firingPoint: {fileID: 0}
-  _projectilePool: {fileID: 0}
-  _audioSource: {fileID: 0}
-  _movementController: {fileID: 0}
-  _laserBeam: {fileID: 0}
 --- !u!1 &5491728570665004461
 GameObject:
   m_ObjectHideFlags: 0
@@ -803,7 +881,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2197730901600682767}
   - component: {fileID: 148446372461177558}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Trail1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -988,7 +1066,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -1073,6 +1151,106 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!1 &8167644374008735156
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4713210228624361307}
+  - component: {fileID: 1147502572872832078}
+  - component: {fileID: 2810214142964758276}
+  m_Layer: 6
+  m_Name: FiringPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4713210228624361307
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8167644374008735156}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 3.7611794}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4901924197270386964}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1147502572872832078
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8167644374008735156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc2b9627981dbc14da8259f80a4fd6a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponMount
+  _weapon: {fileID: 11400000, guid: 19a18fb17639b8a4d96fa4e383ebfa0b, type: 2}
+  _firingPoint: {fileID: 0}
+  _laserBeam: {fileID: 0}
+  _aimTransform: {fileID: 0}
+  _aimCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.3
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _aimDuration: 0.1
+  _aimScaleAmount: 0.3
+--- !u!114 &2810214142964758276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8167644374008735156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7e5bfd88b2eb2a48aaae2dc12e5d3d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GunAimer
+  _ship: {fileID: 702154829817820651}
+  _maxTraverseAngle: 0
+  _turnSpeed: 150
+  _convergeDistance: 0
 --- !u!1001 &5964997283128270554
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1166,10 +1344,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 486643995353603941}
     - target: {fileID: 6954384525574180096, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
-      propertyPath: _audioSource
-      value: 
-      objectReference: {fileID: 1413839702251740772}
-    - target: {fileID: 6954384525574180096, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
       propertyPath: _firingPoint
       value: 
       objectReference: {fileID: 4837939935725866169}
@@ -1210,26 +1384,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7e5bfd88b2eb2a48aaae2dc12e5d3d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunAimer
-  _ship: {fileID: 0}
+  _ship: {fileID: 702154829817820651}
   _maxTraverseAngle: 0
   _turnSpeed: 150
   _convergeDistance: 0
---- !u!82 &1413839702251740772 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 4708824414182490302, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
-  m_PrefabInstance: {fileID: 5964997283128270554}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &3622304282542691290 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6954384525574180096, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
-  m_PrefabInstance: {fileID: 5964997283128270554}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
 --- !u!4 &4837939935725866169 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1289223364994011747, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
@@ -1395,10 +1553,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 486643995353603941}
     - target: {fileID: 6954384525574180096, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
-      propertyPath: _audioSource
-      value: 
-      objectReference: {fileID: 4199290940049960097}
-    - target: {fileID: 6954384525574180096, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
       propertyPath: _firingPoint
       value: 
       objectReference: {fileID: 7708974911823511164}
@@ -1422,17 +1576,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 9117562510038346084}
   m_SourcePrefab: {fileID: 100100000, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
---- !u!114 &1989770688179462431 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6954384525574180096, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
-  m_PrefabInstance: {fileID: 8872084700042718239}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
 --- !u!1 &4151516345476517851 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4792634955964507076, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
@@ -1450,15 +1593,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7e5bfd88b2eb2a48aaae2dc12e5d3d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GunAimer
-  _ship: {fileID: 0}
+  _ship: {fileID: 702154829817820651}
   _maxTraverseAngle: 0
   _turnSpeed: 150
   _convergeDistance: 0
---- !u!82 &4199290940049960097 stripped
-AudioSource:
-  m_CorrespondingSourceObject: {fileID: 4708824414182490302, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
-  m_PrefabInstance: {fileID: 8872084700042718239}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6236280472161567542 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3284322643638759209, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}

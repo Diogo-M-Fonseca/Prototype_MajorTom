@@ -24,23 +24,16 @@ public class TargetAim
 
             if (_ship != null)
             {
-                WeaponManager weapons = _ship.GetComponentInChildren<WeaponManager>();
+                WeaponSystem weapons = _ship.GetComponentInChildren<WeaponSystem>();
                 if (weapons != null)
                     _muzzle = weapons.FiringPoint;
-
-                if (_muzzle == null)
-                {
-                    GunController gun = _ship.GetComponentInChildren<GunController>();
-                    if (gun != null)
-                        _muzzle = gun.FiringPoint;
-                }
             }
         }
 
-        // Direção para onde o alvo realmente dispara (cano), não o reticle livre.
         if (_muzzle != null)
             return _muzzle.forward;
 
         return _ship != null ? _ship.Nose : target.forward;
     }
 }
+

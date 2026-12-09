@@ -3,8 +3,7 @@ using UnityEngine;
 public class LaserBeam : MonoBehaviour
 {
     [Header("Laser Settings")]
-    [SerializeField, Min(0.1f)] private float _range = 500f;
-    [SerializeField, Min(0f)] private float _damagePerSecond = 20f;
+    [Tooltip("Layers que o feixe atinge. O dano e o alcance vêm da arma (LaserWeaponBehaviour).")]
     [SerializeField] private LayerMask _hitMask = ~0;
 
     [Header("Visual")]
@@ -12,6 +11,8 @@ public class LaserBeam : MonoBehaviour
 
     private Transform _firingPoint;
     private bool _isActive;
+    private float _range;
+    private float _damagePerSecond;
 
     private void Awake()
     {
@@ -34,12 +35,14 @@ public class LaserBeam : MonoBehaviour
         UpdateBeam();
     }
 
-    public void StartBeam(Transform origin)
+    public void StartBeam(Transform origin, float damagePerSecond, float range)
     {
         if (origin == null || _laserLine == null)
             return;
 
         _firingPoint = origin;
+        _damagePerSecond = damagePerSecond;
+        _range = range;
         _isActive = true;
         _laserLine.enabled = true;
     }
@@ -83,4 +86,3 @@ public class LaserBeam : MonoBehaviour
         _laserLine.SetPosition(1, endPosition);
     }
 }
-

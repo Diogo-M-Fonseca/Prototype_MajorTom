@@ -364,17 +364,17 @@ public readonly struct EnemyDataSet
     public MovementProfile Movement { get; }
     public BehaviourProfile FlockProfile { get; }
     public BehaviourProfile SoloProfile { get; }
-    public GunData Gun { get; }
+    public WeaponData WeaponAsset { get; }
     public AIState InitialState { get; }
 
     public EnemyDataSet(ShipStats stats, MovementProfile movement,
-        BehaviourProfile flockProfile, BehaviourProfile soloProfile, GunData gun, AIState initialState)
+        BehaviourProfile flockProfile, BehaviourProfile soloProfile, WeaponData weapon, AIState initialState)
     {
         Stats = stats;
         Movement = movement;
         FlockProfile = flockProfile;
         SoloProfile = soloProfile;
-        Gun = gun;
+        WeaponAsset = weapon;
         InitialState = initialState;
     }
 }
@@ -452,23 +452,30 @@ public static class EnemyDataFactory
         }
 
         // Arma (opcional)
-        GunData gun = null;
+        WeaponData weapon = null;
 
         if (settings.CreateGun)
         {
-            gun = EditorAssetUtility.LoadOrCreateAsset<GunData>(typeFolder, $"{name}_Gun");
-            EditorAssetUtility.SetString(gun, "_gunName", name);
-            EditorAssetUtility.SetFloat(gun, "_damage", settings.Damage);
-            EditorAssetUtility.SetFloat(gun, "_fireRate", settings.FireRate);
-            EditorAssetUtility.SetFloat(gun, "_projectileSpeed", settings.ProjectileSpeed);
-            EditorAssetUtility.SetFloat(gun, "_range", settings.Range);
-            EditorAssetUtility.SetInt(gun, "_maxAmmo", settings.MaxAmmo);
-            EditorAssetUtility.SetFloat(gun, "_reloadDuration", settings.ReloadDuration);
+            ProjectileWeaponBehaviour behaviour =
+                EditorAssetUtility.LoadOrCreateAsset<ProjectileWeaponBehaviour>(typeFolder, $"{name}_Projectile");
+            EditorAssetUtility.SetFloat(behaviour, "_damage", settings.Damage);
+            EditorAssetUtility.SetFloat(behaviour, "_fireRate", settings.FireRate);
+            EditorAssetUtility.SetFloat(behaviour, "_projectileSpeed", settings.ProjectileSpeed);
+            EditorAssetUtility.SetFloat(behaviour, "_range", settings.Range);
+
+            AmmoLimiter ammo = EditorAssetUtility.LoadOrCreateAsset<AmmoLimiter>(typeFolder, $"{name}_Ammo");
+            EditorAssetUtility.SetInt(ammo, "_maxAmmo", settings.MaxAmmo);
+            EditorAssetUtility.SetFloat(ammo, "_reloadDuration", settings.ReloadDuration);
+
+            weapon = EditorAssetUtility.LoadOrCreateAsset<WeaponData>(typeFolder, $"{name}_Weapon");
+            EditorAssetUtility.SetString(weapon, "_weaponName", name);
+            EditorAssetUtility.SetObject(weapon, "_weaponBehaviour", behaviour);
+            EditorAssetUtility.SetObject(weapon, "_limiter", ammo);
         }
 
         AssetDatabase.SaveAssets();
 
-        return new EnemyDataSet(stats, movement, flockProfile, soloProfile, gun, initialState);
+        return new EnemyDataSet(stats, movement, flockProfile, soloProfile, weapon, initialState);
     }
 
     // So a IA: refaz os behaviours, perfis, estados e condicoes da FSM sem tocar em stats, movimento ou arma.

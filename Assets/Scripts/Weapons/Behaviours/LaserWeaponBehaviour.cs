@@ -4,75 +4,84 @@ using UnityEngine.Serialization;
 [CreateAssetMenu(fileName = "NewLaserWeapon", menuName = "Game/Weapons/Behaviours/Laser Weapon Behaviour")]
 public class LaserWeaponBehaviour : WeaponBehaviour
 {
+    [Header("Laser Settings")]
+    [Tooltip("Dano por segundo causado pelo feixe.")]
+    [SerializeField, Min(0f)] private float _damagePerSecond = 20f;
+
+    [Tooltip("Alcance do feixe.")]
+    [SerializeField, Min(0.1f)] private float _range = 500f;
+
     [Header("Charge Settings")]
-    [Tooltip("Segundos de carga até o feixe ser disparado.")]
+    [Tooltip("Segundos de carga antes de o feixe ligar.")]
     [FormerlySerializedAs("chargeTime")]
     [SerializeField, Min(0.1f)] private float _chargeTime = 1f;
 
     [Header("Movimento da nave")]
-    [Tooltip("Fração da velocidade de rotação mantida ao fim da carga (1 = sem limite).")]
+    [Tooltip("Escala da velocidade de viragem no fim da carga (1 = sem limite).")]
     [SerializeField, Range(0f, 1f)] private float _chargeTurnScale = 0.7f;
 
-    [Tooltip("Fração da velocidade de rotação mantida enquanto o feixe está ativo (1 = sem limite).")]
+    [Tooltip("Escala da velocidade de viragem com o feixe ligado.")]
     [SerializeField, Range(0f, 1f)] private float _firingTurnScale = 0.6f;
 
-    /// <summary>
-    /// Inicia a carga do laser e liberta qualquer limite de movimento anterior.
-    /// </summary>
+    private float _progress;
+
+    public bool IsCharging { get; private set; }
+    public bool IsLaserActive { get; private set; }
+    public float ChargeProgress => _progress;
+
+    public override void WriteBaseStats(WeaponStats stats)
+    {
+        stats.Set(WeaponStatKey.Damage, _damagePerSecond);
+        stats.Set(WeaponStatKey.Range, _range);
+    }
+
     public override void StartFiring(Weapon weapon)
     {
-        weapon.SetCharging(true);
-        weapon.SetChargeProgress(0f);
-        weapon.SetLaserActive(false);
+        IsCharging = true;
+        IsLaserActive = false;
+        _progress = 0f;
 
-        weapon.Context.SetMovementLimit(1f, 1f);
-
-        weapon.Context.LaserBeam?.StopBeam();
+        weapon.Mount.LaserBeam?.StopBeam();
+        weapon.Owner.SetMovementLimit(1f, 1f);
     }
 
-    /// <summary>
-    /// Cancela a carga, desliga o feixe e repõe o movimento da nave.
-    /// </summary>
     public override void StopFiring(Weapon weapon)
     {
-        weapon.SetCharging(false);
-        weapon.SetChargeProgress(0f);
-        weapon.SetLaserActive(false);
+        IsCharging = false;
+        IsLaserActive = false;
+        _progress = 0f;
 
-        weapon.Context.LaserBeam?.StopBeam();
-
-        weapon.Context.SetMovementLimit(1f, 1f);
+        weapon.Mount.LaserBeam?.StopBeam();
+        weapon.Owner.SetMovementLimit(1f, 1f);
     }
 
-    /// <summary>
-    /// Avança a carga e liga o feixe quando esta completa.
-    /// </summary>
     public override void Tick(Weapon weapon, float deltaTime)
     {
-        if (!weapon.IsFiring)
+        if (!weapon.IsFiring || !IsCharging)
             return;
 
-        if (!weapon.IsCharging)
+        _progress += deltaTime / _chargeTime;
+
+        float charge = Mathf.Clamp01(_progress);
+        weapon.Owner.SetMovementLimit(1f - charge, Mathf.Lerp(1f, _chargeTurnScale, charge));
+
+        if (_progress < 1f)
             return;
 
-        float progress =
-            weapon.ChargeProgress + deltaTime / _chargeTime;
+        IsCharging = false;
+        IsLaserActive = true;
 
-        weapon.SetChargeProgress(progress);
+        weapon.Owner.SetMovementLimit(0f, _firingTurnScale);
 
-        float charge = Mathf.Clamp01(progress);
-        weapon.Context.SetMovementLimit(1f - charge, Mathf.Lerp(1f, _chargeTurnScale, charge));
+        weapon.Mount.LaserBeam?.StartBeam(
+            weapon.Mount.FiringPoint,
+            weapon.Stats.Get(WeaponStatKey.Damage),
+            weapon.Stats.Get(WeaponStatKey.Range));
+    }
 
-        if (progress >= 1f)
-        {
-            weapon.SetCharging(false);
-            weapon.SetLaserActive(true);
-
-            weapon.Context.SetMovementLimit(0f, _firingTurnScale);
-
-            weapon.Context.LaserBeam?.StartBeam(
-                weapon.Context.FiringPoint
-            );
-        }
+    public override void OnUnequipped(Weapon weapon)
+    {
+        weapon.Mount.LaserBeam?.StopBeam();
+        weapon.Owner.SetMovementLimit(1f, 1f);
     }
 }

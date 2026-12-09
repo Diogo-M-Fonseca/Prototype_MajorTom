@@ -173,7 +173,7 @@ public class ShipCreatorWindow : EditorWindow
     [SerializeField] private MovementProfile _enemyMovement;
     [SerializeField] private BehaviourProfile _flockProfile;
     [SerializeField] private BehaviourProfile _soloProfile;
-    [SerializeField] private GunData _enemyGun;
+    [SerializeField] private WeaponData _enemyWeapon;
     [SerializeField] private AIState _initialState;
 
     // ---- Inimigo: prefab
@@ -193,10 +193,9 @@ public class ShipCreatorWindow : EditorWindow
     [SerializeField] private bool _playerRigidbody = true;
     [SerializeField] private float _playerMaxHealth = 100f;
     [SerializeField] private ShipStats _playerStats;
-    [SerializeField] private GunData _playerGun;
-    [SerializeField] private GunData _playerSecondGun;
+    [SerializeField] private WeaponData _playerWeapon;
+    [SerializeField] private WeaponData _playerSecondWeapon;
     [SerializeField, Min(0.1f)] private float _playerGunSpacing = 2f;
-    [SerializeField] private AudioClip _playerShootClip;
     [SerializeField] private AudioClip _playerDeathClip;
     [SerializeField] private List<MonoScript> _playerExtraScripts = new List<MonoScript>();
 
@@ -400,7 +399,7 @@ public class ShipCreatorWindow : EditorWindow
         Prop("_flockProfile", "Behaviour (Flock)");
         Prop("_soloProfile", "Behaviour (Solo)");
         Prop("_initialState", "Estado inicial (FSM)");
-        Prop("_enemyGun", "Arma (opcional)");
+        Prop("_enemyWeapon", "Arma (opcional)");
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("2. Prefab do inimigo", EditorStyles.boldLabel);
@@ -526,13 +525,22 @@ public class ShipCreatorWindow : EditorWindow
 
             EditorAssetUtility.SetObject(agent, "_behaviour", initialState.Profile);
 
-            // Liga o gatilho de tiro se o inimigo tiver arma mas ainda nao tiver o AIGunTrigger.
-            GunController gun = root.GetComponent<GunController>();
+            // Migra o inimigo existente: com uma arma escolhida, cria o WeaponSystem e o WeaponMount que faltarem.
+            if (_enemyWeapon != null)
+            {
+                Transform muzzle = ShipPrefabUtility.GetOrCreateFiringPoint(root);
+                GetOrAdd<WeaponSystem>(root);
+                WeaponMount enemyMount = GetOrAdd<WeaponMount>(muzzle.gameObject);
+                EditorAssetUtility.SetObject(enemyMount, "_weapon", _enemyWeapon);
+            }
 
-            if (gun != null)
+            // Liga o gatilho de tiro se o inimigo tiver arma mas ainda nao tiver o AIGunTrigger.
+            WeaponSystem weapons = root.GetComponent<WeaponSystem>();
+
+            if (weapons != null)
             {
                 AIGunTrigger trigger = GetOrAdd<AIGunTrigger>(root);
-                EditorAssetUtility.SetObject(trigger, "_gun", gun);
+                EditorAssetUtility.SetObject(trigger, "_weapons", weapons);
                 EditorAssetUtility.SetObject(trigger, "_agent", agent);
             }
 
@@ -579,7 +587,7 @@ public class ShipCreatorWindow : EditorWindow
         _enemyMovement = set.Movement;
         _flockProfile = set.FlockProfile;
         _soloProfile = set.SoloProfile;
-        _enemyGun = set.Gun;
+        _enemyWeapon = set.WeaponAsset;
         _initialState = set.InitialState;
 
         if (_flockProfile == null && _soloProfile != null) _profileChoice = ProfileChoice.Solo;
@@ -682,15 +690,15 @@ public class ShipCreatorWindow : EditorWindow
                     DestroyImmediate(existingFsm);
             }
 
-            if (_enemyGun != null)
+            if (_enemyWeapon != null)
             {
                 Transform muzzle = ShipPrefabUtility.GetOrCreateFiringPoint(root);
-                GunController gun = GetOrAdd<GunController>(root);
+                WeaponSystem weapons = GetOrAdd<WeaponSystem>(root);
+                WeaponMount mount = GetOrAdd<WeaponMount>(muzzle.gameObject);
                 AIGunTrigger trigger = GetOrAdd<AIGunTrigger>(root);
 
-                EditorAssetUtility.SetObject(gun, "_gunData", _enemyGun);
-                EditorAssetUtility.SetObject(gun, "_firingPoint", muzzle);
-                EditorAssetUtility.SetObject(trigger, "_gun", gun);
+                EditorAssetUtility.SetObject(mount, "_weapon", _enemyWeapon);
+                EditorAssetUtility.SetObject(trigger, "_weapons", weapons);
                 EditorAssetUtility.SetObject(trigger, "_agent", agent);
             }
 
@@ -805,19 +813,18 @@ public class ShipCreatorWindow : EditorWindow
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Arma (opcional)", EditorStyles.boldLabel);
-        Prop("_playerGun", "Arma 1 (Gun Data)");
-        Prop("_playerSecondGun", "Arma 2 (opcional)");
+        Prop("_playerWeapon", "Arma 1 (Weapon Data)");
+        Prop("_playerSecondWeapon", "Arma 2 (opcional)");
 
-        if (_playerSecondGun != null)
+        if (_playerSecondWeapon != null)
         {
             Prop("_playerGunSpacing", "Distancia de cada arma ao centro");
             EditorGUILayout.HelpBox(
-                "Com duas armas, o tool cria Gun_Left (arma 1) e Gun_Right (arma 2), cada uma com o seu GunController, " +
-                "ponto de disparo e GunAimer. O GunController e o ponto de disparo do centro sao removidos.",
+                "Com duas armas, o tool cria Gun_Left (arma 1) e Gun_Right (arma 2), cada uma com o seu ponto de disparo, " +
+                "WeaponMount e GunAimer. O ponto de disparo do centro e removido. Armas diferentes disparam com botoes diferentes.",
                 MessageType.None);
         }
 
-        Prop("_playerShootClip", "Som de disparo");
         Prop("_playerDeathClip", "Som de morte");
 
         EditorGUILayout.Space();
@@ -900,59 +907,55 @@ public class ShipCreatorWindow : EditorWindow
             if (_playerDeathClip != null)
                 EditorAssetUtility.SetObject(health, "_deathClip", _playerDeathClip);
 
-            if (_playerGun != null)
+            if (_playerWeapon != null)
             {
-                // Cada arma da nave tem o seu proprio GunController (com o seu ponto de disparo).
-                // So se cria um na raiz, com o ponto central, quando a nave ainda nao tem nenhum.
-                List<(GunController controller, GunData data)> guns = new List<(GunController, GunData)>();
+                // Uma WeaponMount por arma (no ponto de disparo) e um WeaponSystem na raiz com os servicos partilhados.
+                WeaponSystem weapons = GetOrAdd<WeaponSystem>(root);
+                PlayerWeaponInput weaponInput = GetOrAdd<PlayerWeaponInput>(root);
+                EditorAssetUtility.SetObject(weaponInput, "_weapons", weapons);
 
-                if (_playerSecondGun != null)
+                // Os tiros usam o filho "Audio Source shots" (criado se faltar). O AudioSource da raiz e o do motor.
+                Transform shotsTransform = root.transform.Find("Audio Source shots");
+
+                if (shotsTransform == null)
                 {
-                    // Duas armas: uma montagem em cada lado, cada uma com o seu controller e o seu ponto de disparo.
-                    GunController centerGun = root.GetComponent<GunController>();
-                    if (centerGun != null)
-                        DestroyImmediate(centerGun);
+                    GameObject shotsObject = new GameObject("Audio Source shots");
+                    shotsObject.transform.SetParent(root.transform, false);
+                    shotsTransform = shotsObject.transform;
+                }
 
+                AudioSource source = GetOrAdd<AudioSource>(shotsTransform.gameObject);
+                source.playOnAwake = false;
+                EditorAssetUtility.SetObject(weapons, "_audioSource", source);
+
+                List<(WeaponMount mount, WeaponData data)> mounts = new List<(WeaponMount, WeaponData)>();
+
+                if (_playerSecondWeapon != null)
+                {
+                    // Duas armas: uma montagem em cada lado. O ponto de disparo do centro deixa de existir.
                     Transform centerMuzzle = root.transform.Find("FiringPoint");
                     if (centerMuzzle != null)
                         DestroyImmediate(centerMuzzle.gameObject);
 
                     float muzzleZ = ShipPrefabUtility.TryGetLocalBounds(root, out Bounds shipBounds) ? shipBounds.max.z + 0.5f : 1f;
 
-                    guns.Add((GetOrCreateGunMount(root, "Gun_Left", -_playerGunSpacing, muzzleZ), _playerGun));
-                    guns.Add((GetOrCreateGunMount(root, "Gun_Right", _playerGunSpacing, muzzleZ), _playerSecondGun));
+                    mounts.Add((GetOrCreateWeaponMount(root, "Gun_Left", -_playerGunSpacing, muzzleZ), _playerWeapon));
+                    mounts.Add((GetOrCreateWeaponMount(root, "Gun_Right", _playerGunSpacing, muzzleZ), _playerSecondWeapon));
                 }
                 else
                 {
-                    foreach (GunController existing in root.GetComponentsInChildren<GunController>(true))
-                        guns.Add((existing, _playerGun));
+                    foreach (WeaponMount existing in root.GetComponentsInChildren<WeaponMount>(true))
+                        mounts.Add((existing, _playerWeapon));
 
-                    if (guns.Count == 0)
+                    if (mounts.Count == 0)
                     {
-                        GunController rootGun = GetOrAdd<GunController>(root);
-                        EditorAssetUtility.SetObject(rootGun, "_firingPoint", ShipPrefabUtility.GetOrCreateFiringPoint(root));
-                        guns.Add((rootGun, _playerGun));
+                        Transform muzzle = ShipPrefabUtility.GetOrCreateFiringPoint(root);
+                        mounts.Add((GetOrAdd<WeaponMount>(muzzle.gameObject), _playerWeapon));
                     }
                 }
 
-                AudioSource source = null;
-
-                if (_playerShootClip != null)
-                {
-                    source = GetOrAdd<AudioSource>(root);
-                    source.playOnAwake = false;
-                }
-
-                foreach ((GunController gun, GunData gunData) in guns)
-                {
-                    EditorAssetUtility.SetObject(gun, "_gunData", gunData);
-
-                    if (source != null)
-                    {
-                        EditorAssetUtility.SetObject(gun, "_audioSource", source);
-                        EditorAssetUtility.SetObject(gun, "_shootClip", _playerShootClip);
-                    }
-                }
+                foreach ((WeaponMount mount, WeaponData data) in mounts)
+                    EditorAssetUtility.SetObject(mount, "_weapon", data);
             }
 
             if (_playerMovement)
@@ -981,8 +984,8 @@ public class ShipCreatorWindow : EditorWindow
 
     // Valores atualizados de cada vez que o prefab e criado/atualizado, tal como nos dados do inimigo.
     // Componentes cujo script foi apagado ou renomeado (ex.: o antigo ReticleGimbal) impedem guardar o prefab.
-    // Montagem de uma arma: objeto filho com o seu GunController e um FiringPoint a frente.
-    private static GunController GetOrCreateGunMount(GameObject root, string mountName, float x, float muzzleZ)
+    // Montagem de uma arma: objeto filho com um FiringPoint a frente, onde fica o WeaponMount.
+    private static WeaponMount GetOrCreateWeaponMount(GameObject root, string mountName, float x, float muzzleZ)
     {
         Transform mount = root.transform.Find(mountName);
 
@@ -1005,9 +1008,7 @@ public class ShipCreatorWindow : EditorWindow
             muzzle.localPosition = new Vector3(0f, 0f, muzzleZ);
         }
 
-        GunController controller = GetOrAdd<GunController>(mount.gameObject);
-        EditorAssetUtility.SetObject(controller, "_firingPoint", muzzle);
-        return controller;
+        return GetOrAdd<WeaponMount>(muzzle.gameObject);
     }
 
     private static void RemoveMissingScripts(GameObject root)
@@ -1052,12 +1053,12 @@ public class ShipCreatorWindow : EditorWindow
             EditorAssetUtility.SetObject(ship, "_bankVisual", bankModel);
 
         // O cano segue a mira livre, para os tiros sairem onde esta o crosshair.
-        // Um GunAimer em cada ponto de disparo de cada GunController da nave.
+        // Um GunAimer em cada ponto de disparo de cada WeaponMount da nave.
         List<Transform> gimbalMuzzles = new List<Transform>();
 
-        foreach (GunController gunController in root.GetComponentsInChildren<GunController>(true))
+        foreach (WeaponMount weaponMount in root.GetComponentsInChildren<WeaponMount>(true))
         {
-            Transform point = new SerializedObject(gunController).FindProperty("_firingPoint").objectReferenceValue as Transform;
+            Transform point = weaponMount.FiringPoint;
 
             if (point != null && !gimbalMuzzles.Contains(point))
                 gimbalMuzzles.Add(point);
@@ -1518,16 +1519,16 @@ public class ShipCreatorWindow : EditorWindow
         Undo.RegisterCreatedObjectUndo(instance, "Place player");
         instance.transform.position = GetSpawnCenter();
 
-        // Cada arma tem o seu GunController (na raiz ou nos filhos): todos precisam da pool para disparar.
-        GunController[] playerGuns = instance.GetComponentsInChildren<GunController>(true);
+        // O WeaponSystem precisa da pool para as armas de projetil dispararem.
+        WeaponSystem[] playerWeapons = instance.GetComponentsInChildren<WeaponSystem>(true);
 
-        foreach (GunController playerGun in playerGuns)
+        foreach (WeaponSystem playerWeapon in playerWeapons)
         {
             if (_playerPool != null)
-                EditorAssetUtility.SetObject(playerGun, "_projectilePool", _playerPool);
+                EditorAssetUtility.SetObject(playerWeapon, "_projectilePool", _playerPool);
         }
 
-        if (playerGuns.Length > 0 && _playerPool == null)
+        if (playerWeapons.Length > 0 && _playerPool == null)
             Debug.LogWarning("Ship Creator: o jogador tem arma mas nao ha pool do jogador ligada.");
 
         if (_setupCameraOnPlace)
@@ -1770,7 +1771,7 @@ public class ShipCreatorWindow : EditorWindow
     {
         foreach (SpawnEntry entry in _entries)
         {
-            if (entry.Prefab != null && entry.Prefab.GetComponent<GunController>() != null)
+            if (entry.Prefab != null && entry.Prefab.GetComponent<WeaponSystem>() != null)
                 return true;
         }
 
@@ -1854,9 +1855,9 @@ public class ShipCreatorWindow : EditorWindow
         else
             EditorAssetUtility.SetObject(agent, "_target", target);
 
-        GunController gun = instance.GetComponent<GunController>();
-        if (gun != null)
-            EditorAssetUtility.SetObject(gun, "_projectilePool", _enemyPool);
+        WeaponSystem weapons = instance.GetComponent<WeaponSystem>();
+        if (weapons != null)
+            EditorAssetUtility.SetObject(weapons, "_projectilePool", _enemyPool);
 
         // Se ja houver pontuacao na cena, o inimigo passa a dar pontos ao morrer.
         EnemyHealth health = instance.GetComponent<EnemyHealth>();

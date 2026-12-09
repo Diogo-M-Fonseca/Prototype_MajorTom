@@ -56,8 +56,7 @@ public class TargetLockSystem : MonoBehaviour
     private SpaceshipController _ship;
     private CameraFollow _cameraFollow;
     private Camera _cam;
-    private WeaponManager _weaponManager;
-    private GunController _gunController;
+    private WeaponSystem _weapons;
     private AimPositioner _aimPositioner;
 
     private IAimLockable _target;
@@ -147,7 +146,7 @@ public class TargetLockSystem : MonoBehaviour
             _ship == null
             || _cameraFollow == null
             || _cam == null
-            || (_weaponManager == null && _gunController == null)
+            || _weapons == null
             || _aimPositioner == null;
         if (!missing || Time.unscaledTime < _nextResolveTime)
             return;
@@ -162,10 +161,8 @@ public class TargetLockSystem : MonoBehaviour
 
         if (_ship != null)
         {
-            if (_weaponManager == null)
-                _weaponManager = _ship.GetComponentInChildren<WeaponManager>();
-            if (_weaponManager == null && _gunController == null)
-                _gunController = _ship.GetComponentInChildren<GunController>();
+            if (_weapons == null)
+                _weapons = _ship.GetComponentInChildren<WeaponSystem>();
         }
         if (_aimPositioner == null)
             _aimPositioner = AimPositioner.Instance;
@@ -310,33 +307,26 @@ public class TargetLockSystem : MonoBehaviour
         inheritShipSpeed = false;
         isProjectile = true;
 
-        if (_weaponManager != null)
-        {
-            if (_weaponManager.FiringPoint != null)
-                muzzle = _weaponManager.FiringPoint;
+        if (_weapons == null)
+            return;
 
-            Weapon weapon = _weaponManager.CurrentWeapon;
-            if (weapon != null && weapon.Data != null)
-            {
-                if (weapon.Data.WeaponBehaviour is ProjectileWeaponBehaviour projectile)
-                {
-                    speed = projectile.ProjectileSpeed * _weaponManager.SpeedMultiplier;
-                    range = projectile.Range;
-                    inheritShipSpeed = true;
-                }
-                else
-                {
-                    isProjectile = false;
-                }
-            }
-        }
-        else if (_gunController != null)
+        if (_weapons.FiringPoint != null)
+            muzzle = _weapons.FiringPoint;
+
+        Weapon weapon = _weapons.PrimaryWeapon;
+
+        if (weapon == null)
+            return;
+
+        if (weapon.Data.WeaponBehaviour.FiresProjectiles)
         {
-            if (_gunController.FiringPoint != null)
-                muzzle = _gunController.FiringPoint;
-            speed = _gunController.ProjectileSpeed;
-            range = _gunController.Range;
+            speed = _weapons.PrimaryProjectileSpeed;
+            range = _weapons.PrimaryRange;
             inheritShipSpeed = true;
+        }
+        else
+        {
+            isProjectile = false;
         }
     }
 
