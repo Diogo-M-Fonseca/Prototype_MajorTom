@@ -46,7 +46,6 @@ GameObject:
   - component: {fileID: 8434428945768344462}
   - component: {fileID: 8021357176176194541}
   - component: {fileID: 6012385566165290538}
-  - component: {fileID: 2372126844215373664}
   - component: {fileID: 2758392674510494713}
   - component: {fileID: 3976131854059403542}
   - component: {fileID: 6645150424918536132}
@@ -129,6 +128,9 @@ MonoBehaviour:
   _behaviour: {fileID: 11400000, guid: f10c34f789d3a754bb6d699f1ff7a8cd, type: 2}
   _target: {fileID: 0}
   _flock: {fileID: 0}
+  _slowNearTarget: 1
+  _slowRadius: 40
+  _minThrottleNearTarget: 0.5
 --- !u!114 &8434428945768344462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -182,65 +184,6 @@ MonoBehaviour:
   _health: {fileID: 8434428945768344462}
   _maxTimeAwayFromInitial: 15
   _combatRange: 300
---- !u!114 &2372126844215373664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8389490400881655520}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
-  _gunData: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
-  _projectilePool: {fileID: 0}
-  _firingPoint: {fileID: 5657813684993031851}
-  _shipTransform: {fileID: 7265071298528938118}
-  _scaleSpeedWithBoost: 1
-  _shipBoost: {fileID: 0}
-  _audioSource: {fileID: 0}
-  _shootClip: {fileID: 0}
-  _reloadClip: {fileID: 0}
-  _fireAction: {fileID: 0}
-  _reloadAction: {fileID: 0}
-  _aimTransform: {fileID: 0}
-  _aimCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.3
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  _aimDuration: 0.1
-  _aimScaleAmount: 0.3
 --- !u!114 &2758392674510494713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -253,10 +196,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83d52d3a342053a4d81fb6f6caaae23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIGunTrigger
-  _gun: {fileID: 2372126844215373664}
+  _weapons: {fileID: 0}
   _agent: {fileID: 1149941160672194693}
   _coneAngle: 20
   _rangeFraction: 0.9
+  _debug: 0
 --- !u!114 &3976131854059403542
 MonoBehaviour:
   m_ObjectHideFlags: 0

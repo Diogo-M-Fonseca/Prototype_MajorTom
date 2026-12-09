@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 900930989202583668}
   - component: {fileID: 3994488466035747562}
+  - component: {fileID: 592550261255396489}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
@@ -44,5 +45,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba894a543de9ad4689e71b3b1f9b3fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
-  levelConfig: {fileID: 11400000, guid: 6c8a24286687db241a341f80fe78940b, type: 2}
-  scoreManager: {fileID: 0}
+  _playerHealth: {fileID: 0}
+  _objectiveManager: {fileID: 592550261255396489}
+  _victoryPanel: {fileID: 0}
+  _gameplayBehaviourToDisableOnVictory: []
+  _defeatPanel: {fileID: 0}
+  _gameplayBehaviourToDisableOnDefeat: []
+  _playerShipToDisableOnDefeat: {fileID: 0}
+  _slowDownDuration: 1.5
+  _mainMenuSceneName: MainMenu
+--- !u!114 &592550261255396489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7046321994269158356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7390ca744b0e80419fa8595232e81f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelObjectiveManager
+  _stages:
+  - _name: First
+    _objectives:
+    - {fileID: 0}
+  - _name: Second
+    _objectives:
+    - {fileID: 0}

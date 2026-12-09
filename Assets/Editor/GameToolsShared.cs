@@ -237,9 +237,20 @@ public static class ShipPrefabUtility
 
             if (model != null)
             {
-                GameObject visual = (GameObject)PrefabUtility.InstantiatePrefab(model, previewScene);
-                visual.name = "Model";
-                visual.transform.SetParent(root.transform, false);
+                GameObject visual = PrefabUtility.IsPartOfPrefabAsset(model)
+                    ? (GameObject)PrefabUtility.InstantiatePrefab(model, previewScene)
+                    : null;
+
+                if (visual == null)
+                {
+                    Debug.LogWarning($"Ship Creator: o modelo '{model.name}' nao e um prefab ou modelo do projeto " +
+                                     "(arrasta o asset da pasta Project, nao um objeto da cena). O prefab foi criado sem modelo.");
+                }
+                else
+                {
+                    visual.name = "Model";
+                    visual.transform.SetParent(root.transform, false);
+                }
             }
 
             PrefabUtility.SaveAsPrefabAsset(root, path);

@@ -101,6 +101,9 @@ public class WeaponMount : MonoBehaviour
 
         _visualInstance = Instantiate(source, transform);
 
+        foreach (Transform child in _visualInstance.GetComponentsInChildren<Transform>(true))
+            child.gameObject.layer = gameObject.layer;
+
         Transform visual = _visualInstance.transform;
         visual.localPosition = Vector3.zero;
         visual.localRotation = Quaternion.identity;

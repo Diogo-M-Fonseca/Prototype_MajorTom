@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -195,6 +196,9 @@ public class ShipCreatorWindow : EditorWindow
     [SerializeField] private ShipStats _playerStats;
     [SerializeField] private WeaponData _playerWeapon;
     [SerializeField] private WeaponData _playerSecondWeapon;
+    [SerializeField] private bool _playerOverwriteMovement;
+    [SerializeField] private bool _playerMirrorWeapon = true;
+    [SerializeField] private GameObject _playerWeaponModel;
     [SerializeField, Min(0.1f)] private float _playerGunSpacing = 2f;
     [SerializeField] private AudioClip _playerDeathClip;
     [SerializeField] private List<MonoScript> _playerExtraScripts = new List<MonoScript>();
@@ -749,6 +753,7 @@ public class ShipCreatorWindow : EditorWindow
 
         if (_playerMovement)
         {
+            Prop("_playerOverwriteMovement", "Reescrever movimento de uma nave que ja o tem");
             Prop("_movement", "Parametros de movimento");
 
             if (_movement.InvertForward)
@@ -816,14 +821,19 @@ public class ShipCreatorWindow : EditorWindow
         Prop("_playerWeapon", "Arma 1 (Weapon Data)");
         Prop("_playerSecondWeapon", "Arma 2 (opcional)");
 
-        if (_playerSecondWeapon != null)
-        {
-            Prop("_playerGunSpacing", "Distancia de cada arma ao centro");
-            EditorGUILayout.HelpBox(
-                "Com duas armas, o tool cria Gun_Left (arma 1) e Gun_Right (arma 2), cada uma com o seu ponto de disparo, " +
-                "WeaponMount e GunAimer. O ponto de disparo do centro e removido. Armas diferentes disparam com botoes diferentes.",
-                MessageType.None);
-        }
+        if (_playerSecondWeapon == null)
+            Prop("_playerMirrorWeapon", "Montar a arma 1 nos dois lados");
+
+        Prop("_playerWeaponModel", "Modelo da arma 1 (prefab antigo, ex.: Blaster)");
+
+        EditorGUILayout.HelpBox(
+            "Cria Gun_Left e Gun_Right (WeaponMount + GunAimer) na nave. Se a nave ja tiver instancias do prefab antigo da arma, " +
+            "usa as posicoes delas e remove-as. O prefab do modelo recebe um WeaponVisual (muzzle = 'Firing Point'), perde o " +
+            "GunController e os colliders, e fica ligado ao WeaponData (campo Visual). Armas diferentes usam botoes diferentes.",
+            MessageType.None);
+
+        if (_playerSecondWeapon != null || _playerMirrorWeapon)
+            Prop("_playerGunSpacing", "Distancia de cada arma ao centro (se nao houver posicoes antigas)");
 
         Prop("_playerDeathClip", "Som de morte");
 
@@ -928,19 +938,43 @@ public class ShipCreatorWindow : EditorWindow
                 source.playOnAwake = false;
                 EditorAssetUtility.SetObject(weapons, "_audioSource", source);
 
+                RemoveMissingScripts(root);
+                RemoveLegacyWeaponObjects(root, _playerWeaponModel, out List<LegacyMount> legacyMounts);
+
+                if (_playerWeaponModel != null)
+                    PrepareWeaponModel(_playerWeaponModel, _playerWeapon);
+
                 List<(WeaponMount mount, WeaponData data)> mounts = new List<(WeaponMount, WeaponData)>();
 
-                if (_playerSecondWeapon != null)
+                if (_playerSecondWeapon != null || _playerMirrorWeapon)
                 {
-                    // Duas armas: uma montagem em cada lado. O ponto de disparo do centro deixa de existir.
+                    // Uma montagem em cada lado. O ponto de disparo do centro deixa de existir.
                     Transform centerMuzzle = root.transform.Find("FiringPoint");
                     if (centerMuzzle != null)
                         DestroyImmediate(centerMuzzle.gameObject);
 
-                    float muzzleZ = ShipPrefabUtility.TryGetLocalBounds(root, out Bounds shipBounds) ? shipBounds.max.z + 0.5f : 1f;
+                    LegacyMount left = null;
+                    LegacyMount right = null;
 
-                    mounts.Add((GetOrCreateWeaponMount(root, "Gun_Left", -_playerGunSpacing, muzzleZ), _playerWeapon));
-                    mounts.Add((GetOrCreateWeaponMount(root, "Gun_Right", _playerGunSpacing, muzzleZ), _playerSecondWeapon));
+                    if (legacyMounts.Count >= 2)
+                    {
+                        legacyMounts.Sort((m1, m2) => m1.Position.x.CompareTo(m2.Position.x));
+                        left = legacyMounts[0];
+                        right = legacyMounts[legacyMounts.Count - 1];
+                    }
+                    else if (root.GetComponentsInChildren<WeaponMount>(true).Length < 2)
+                    {
+                        bool hasBounds = ShipPrefabUtility.TryGetLocalBounds(root, out Bounds shipBounds);
+                        float y = hasBounds ? shipBounds.center.y : 0f;
+                        float z = hasBounds ? shipBounds.max.z * 0.5f : 0.5f;
+                        left = new LegacyMount(root.transform, new Vector3(-_playerGunSpacing, y, z), Quaternion.identity);
+                        right = new LegacyMount(root.transform, new Vector3(_playerGunSpacing, y, z), Quaternion.identity);
+                    }
+
+                    WeaponData secondWeapon = _playerSecondWeapon != null ? _playerSecondWeapon : _playerWeapon;
+
+                    mounts.Add((GetOrCreateWeaponMount(root, "Gun_Left", left), _playerWeapon));
+                    mounts.Add((GetOrCreateWeaponMount(root, "Gun_Right", right), secondWeapon));
                 }
                 else
                 {
@@ -984,10 +1018,26 @@ public class ShipCreatorWindow : EditorWindow
 
     // Valores atualizados de cada vez que o prefab e criado/atualizado, tal como nos dados do inimigo.
     // Componentes cujo script foi apagado ou renomeado (ex.: o antigo ReticleGimbal) impedem guardar o prefab.
-    // Montagem de uma arma: objeto filho com um FiringPoint a frente, onde fica o WeaponMount.
-    private static WeaponMount GetOrCreateWeaponMount(GameObject root, string mountName, float x, float muzzleZ)
+    // Onde estava uma instancia antiga da arma: o mesmo pai, posicao e rotacao locais.
+    private class LegacyMount
     {
-        Transform mount = root.transform.Find(mountName);
+        public readonly Transform Parent;
+        public readonly Vector3 Position;
+        public readonly Quaternion Rotation;
+
+        public LegacyMount(Transform parent, Vector3 position, Quaternion rotation)
+        {
+            Parent = parent;
+            Position = position;
+            Rotation = rotation;
+        }
+    }
+
+    // Montagem de uma arma: objeto vazio com o WeaponMount. O modelo e criado em runtime pelo WeaponData.Visual.
+    // Sem sitio novo (null) mantem o objeto onde ja esta. Remove um FiringPoint vazio deixado por versoes antigas.
+    private static WeaponMount GetOrCreateWeaponMount(GameObject root, string mountName, LegacyMount place)
+    {
+        Transform mount = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == mountName);
 
         if (mount == null)
         {
@@ -996,19 +1046,116 @@ public class ShipCreatorWindow : EditorWindow
             mount = mountObject.transform;
         }
 
-        mount.localPosition = new Vector3(x, 0f, 0f);
-
-        Transform muzzle = mount.Find("FiringPoint");
-
-        if (muzzle == null)
+        if (place != null)
         {
-            GameObject muzzleObject = new GameObject("FiringPoint");
-            muzzleObject.transform.SetParent(mount, false);
-            muzzle = muzzleObject.transform;
-            muzzle.localPosition = new Vector3(0f, 0f, muzzleZ);
+            mount.SetParent(place.Parent, false);
+            mount.localPosition = place.Position;
+            mount.localRotation = place.Rotation;
         }
 
-        return GetOrAdd<WeaponMount>(muzzle.gameObject);
+        // Versoes antigas do tool poem o WeaponMount (e o GunAimer) num filho "FiringPoint". O mount fica no proprio objeto.
+        Transform oldPoint = mount.Find("FiringPoint");
+
+        if (oldPoint != null && oldPoint.childCount == 0)
+        {
+            foreach (WeaponMount oldMount in oldPoint.GetComponents<WeaponMount>())
+                DestroyImmediate(oldMount);
+
+            foreach (GunAimer oldAimer in oldPoint.GetComponents<GunAimer>())
+                DestroyImmediate(oldAimer);
+
+            if (oldPoint.GetComponents<Component>().Length == 1)
+                DestroyImmediate(oldPoint.gameObject);
+        }
+
+        return GetOrAdd<WeaponMount>(mount.gameObject);
+    }
+
+    // Remove o que o sistema antigo deixou na nave, em qualquer nivel: instancias do prefab da arma (guarda onde
+    // estavam) e os objetos WeaponController/WeaponManager que ficaram vazios.
+    private static void RemoveLegacyWeaponObjects(GameObject root, GameObject legacyPrefab, out List<LegacyMount> mounts)
+    {
+        mounts = new List<LegacyMount>();
+
+        foreach (Transform child in root.GetComponentsInChildren<Transform>(true).ToList())
+        {
+            if (child == null || child == root.transform)
+                continue;
+
+            bool isInstance = PrefabUtility.IsAnyPrefabInstanceRoot(child.gameObject);
+            bool fromLegacyPrefab = isInstance && legacyPrefab != null &&
+                                    PrefabUtility.GetCorrespondingObjectFromSource(child.gameObject) == legacyPrefab;
+            bool looksLegacy = isInstance && legacyPrefab == null && child.GetComponentsInChildren<GunAimer>(true).Length > 0 &&
+                               child.GetComponentsInChildren<WeaponMount>(true).Length == 0;
+
+            bool isEmptyLegacy = (child.name == "WeaponController" || child.name == "WeaponManager") &&
+                                 child.GetComponents<Component>().Length == 1 && child.childCount == 0;
+
+            if (fromLegacyPrefab || looksLegacy)
+            {
+                mounts.Add(new LegacyMount(child.parent, child.localPosition, child.localRotation));
+                DestroyImmediate(child.gameObject);
+            }
+            else if (isEmptyLegacy)
+            {
+                DestroyImmediate(child.gameObject);
+            }
+        }
+    }
+
+    // Transforma o prefab antigo da arma num modelo: WeaponVisual com muzzle em "Firing Point", sem GunController,
+    // sem AudioSource e sem colliders. Liga-o ao WeaponData.
+    private static void PrepareWeaponModel(GameObject modelPrefab, WeaponData data)
+    {
+        string path = AssetDatabase.GetAssetPath(modelPrefab);
+
+        if (string.IsNullOrEmpty(path))
+        {
+            Debug.LogWarning("Ship Creator: o modelo da arma tem de ser um prefab do projeto.");
+            return;
+        }
+
+        GameObject contents = PrefabUtility.LoadPrefabContents(path);
+
+        try
+        {
+            GameObjectUtility.RemoveMonoBehavioursWithMissingScript(contents);
+
+            foreach (Transform child in contents.GetComponentsInChildren<Transform>(true))
+                GameObjectUtility.RemoveMonoBehavioursWithMissingScript(child.gameObject);
+
+            foreach (AudioSource audio in contents.GetComponentsInChildren<AudioSource>(true))
+                DestroyImmediate(audio);
+
+            foreach (Collider collider in contents.GetComponentsInChildren<Collider>(true))
+                DestroyImmediate(collider);
+
+            Transform muzzle = contents.transform.Find("Firing Point");
+
+            if (muzzle == null)
+                muzzle = contents.transform.Find("FiringPoint");
+
+            if (muzzle == null)
+            {
+                GameObject muzzleObject = new GameObject("Firing Point");
+                muzzleObject.transform.SetParent(contents.transform, false);
+                muzzle = muzzleObject.transform;
+            }
+
+            WeaponVisual visual = GetOrAdd<WeaponVisual>(contents);
+            EditorAssetUtility.SetObject(visual, "_muzzle", muzzle);
+
+            PrefabUtility.SaveAsPrefabAsset(contents, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(contents);
+        }
+
+        WeaponVisual savedVisual = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<WeaponVisual>();
+        EditorAssetUtility.SetObject(data, "_visual", savedVisual);
+        EditorUtility.SetDirty(data);
+        AssetDatabase.SaveAssets();
     }
 
     private static void RemoveMissingScripts(GameObject root)
@@ -1025,8 +1172,13 @@ public class ShipCreatorWindow : EditorWindow
     private void BuildPlayerMovement(GameObject root)
     {
         // O SpaceshipController exige o Rigidbody, que ja foi adicionado acima.
+        bool newShipController = root.GetComponent<SpaceshipController>() == null;
         SpaceshipController ship = GetOrAdd<SpaceshipController>(root);
 
+        // Nave que ja tem SpaceshipController: os valores de movimento dela nao sao reescritos
+        // (a nao ser que "Reescrever movimento" esteja ligado), para nao perder o que ja afinaste.
+        if (newShipController || _playerOverwriteMovement)
+        {
         EditorAssetUtility.SetFloat(ship, "_maxSpeed", _movement.MaxSpeed);
         EditorAssetUtility.SetFloat(ship, "_enginePower", _movement.EnginePower);
         EditorAssetUtility.SetFloat(ship, "_reverseRatio", _movement.ReverseRatio);
@@ -1048,6 +1200,8 @@ public class ShipCreatorWindow : EditorWindow
         EditorAssetUtility.SetFloat(ship, "_turnAcceleration", _movement.TurnAcceleration);
         EditorAssetUtility.SetFloat(ship, "_bankAngle", _movement.BankAngle);
         EditorAssetUtility.SetFloat(ship, "_pitchTiltAngle", _movement.PitchTiltAngle);
+        }
+
         Transform bankModel = root.transform.Find("Model");
         if (bankModel != null)
             EditorAssetUtility.SetObject(ship, "_bankVisual", bankModel);
@@ -1367,6 +1521,19 @@ public class ShipCreatorWindow : EditorWindow
             GUIUtility.ExitGUI();
         }
 
+        EditorGUILayout.Space(2);
+
+        if (GUILayout.Button("Ligar pools as naves ja na cena"))
+        {
+            LinkPoolsInScene();
+            GUIUtility.ExitGUI();
+        }
+
+        EditorGUILayout.HelpBox(
+            "Ordem: 1) prefab do projetil, 2) Criar pool do jogador (e dos inimigos), 3) Colocar a nave ou, se ja esta na cena, " +
+            "Ligar pools. Sem pool o WeaponSystem avisa e as armas de projetil nao disparam.",
+            MessageType.None);
+
         // ---- Jogador
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Jogador", EditorStyles.boldLabel);
@@ -1536,6 +1703,27 @@ public class ShipCreatorWindow : EditorWindow
 
         Selection.activeGameObject = instance;
         Debug.Log("Ship Creator: jogador colocado na cena.", instance);
+    }
+
+    // Liga o _projectilePool de cada WeaponSystem da cena: jogador (tem PlayerWeaponInput) ou inimigo.
+    private void LinkPoolsInScene()
+    {
+        _so.ApplyModifiedProperties();
+        int linked = 0;
+
+        foreach (WeaponSystem weapons in FindObjectsByType<WeaponSystem>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            ProjectilePool pool = weapons.GetComponent<PlayerWeaponInput>() != null ? _playerPool : _enemyPool;
+
+            if (pool == null)
+                continue;
+
+            EditorAssetUtility.SetObject(weapons, "_projectilePool", pool);
+            EditorUtility.SetDirty(weapons);
+            linked++;
+        }
+
+        Debug.Log($"Ship Creator: pools ligadas a {linked} nave(s) na cena.");
     }
 
     private void SetupCameraForScenePlayer()

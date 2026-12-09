@@ -14,5 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WeaponData
   _weaponName: Blaster
   _weaponIcon: {fileID: 0}
+  _visual: {fileID: 8920246154518401529, guid: aa9e7f6448399a9448d4ce20754c2d8e, type: 3}
   _weaponBehaviour: {fileID: 11400000, guid: b0adf1fa40ced7746a74c597815ebd77, type: 2}
   _limiter: {fileID: 11400000, guid: 53e997e878dd586498fb4a0673575a15, type: 2}
