@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileWeaponBehaviour
   _fireRate: 10
   _projectileSpeed: 100
-  _range: 500
+  _range: 300
   _damage: 10
   _shootClip: {fileID: 8300000, guid: 7b554a611ec2cc04dbc43793bbf78fa3, type: 3}

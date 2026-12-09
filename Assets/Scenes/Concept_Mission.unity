@@ -10182,10 +10182,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
       propertyPath: _invertMouseX
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
       propertyPath: _invertMouseY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 702154829817820651, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+      propertyPath: _invertForward
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1382303700593088073, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
@@ -57010,7 +57014,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20d3d3de798050c46a16bf09c445c118, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WeaponHeatUI
-  _weapons: {fileID: 0}
+  _weapons: {fileID: 1527942635}
   _heatFill: {fileID: 342454480}
   _normalColor: {r: 1, g: 0.6509804, b: 0, a: 0.6509804}
   _overheatedColor: {r: 1, g: 0, b: 0, a: 0.6509804}
@@ -58258,6 +58262,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 683782125de7a8345a2aaf2b9c3eb6df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDelivery
+--- !u!114 &1527942635 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4334875989584292404, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+  m_PrefabInstance: {fileID: 305387762}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 997583192}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 015b0599f303b1b4ea0056824e24637f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSystem
 --- !u!1 &1528541635
 GameObject:
   m_ObjectHideFlags: 0

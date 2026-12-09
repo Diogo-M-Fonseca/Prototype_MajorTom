@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: HeatLimiter
   m_EditorClassIdentifier: Assembly-CSharp::HeatLimiter
   _heatPerSecond: 0.25
-  _coolingPerSecond: 0.15
+  _coolingPerSecond: 0.5
   _resumeThreshold: 0
