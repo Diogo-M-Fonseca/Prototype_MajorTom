@@ -80790,6 +80790,10 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 72449442327252518, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 82308417557334341, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
@@ -80802,6 +80806,10 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 176623453729258078, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 186562385578386746, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -80866,6 +80874,10 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 738574430965985228, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 747101434861040366, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -80874,10 +80886,18 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 995883752864585916, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 1030128981063899703, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 1148996003386184148, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 1336662247341986991, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -80902,6 +80922,14 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 1748919571843731195, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
+    - target: {fileID: 1861006524130420839, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 2004586079555227625, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
@@ -80914,10 +80942,22 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 2332883922017005999, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
+    - target: {fileID: 2470751816874351751, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 2494918770269090877, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 2632748138444949227, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 2674163928570924480, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -80926,21 +80966,29 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 2694601832366615144, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
+    - target: {fileID: 2729393834138747538, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 2745983515030437838, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1449611874}
     - target: {fileID: 2752318529328601459, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
     - target: {fileID: 2887690117540170435, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _debug
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2887690117540170435, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _coneAngle
-      value: 5
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 2960702266676781135, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _projectilePool
@@ -80962,6 +81010,10 @@ PrefabInstance:
       propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 222306577}
+    - target: {fileID: 3333738243595628808, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 3350322495012621537, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
@@ -80978,10 +81030,18 @@ PrefabInstance:
       propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 222306577}
+    - target: {fileID: 3531136595184676321, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 3558079778048683807, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 3596139818482425408, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 3685167779427377079, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 
@@ -81022,6 +81082,18 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 4580430673734970564, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
+    - target: {fileID: 4622883665993467657, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
+    - target: {fileID: 4715880055485958270, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 4738551264047006976, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
@@ -81046,6 +81118,10 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 5210267039011811069, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 5322178916948362428, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
@@ -81070,10 +81146,22 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 5601977878131219485, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
+    - target: {fileID: 5832998021235319313, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 5857834929341262322, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 5939080412282460040, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 6010949723861295258, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 
@@ -81118,6 +81206,10 @@ PrefabInstance:
       propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 222306577}
+    - target: {fileID: 7171036426854531054, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 7234616317027591204, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
@@ -81130,11 +81222,23 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 7314965381562738221, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 7404542489082764121, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 222306577}
+    - target: {fileID: 7507222483515256527, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 7555908825850053414, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
+    - target: {fileID: 7580390592637176050, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 222306577}
@@ -81146,6 +81250,10 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 7898575424552462225, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 7988438972040174309, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -81158,10 +81266,18 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8059735408771602233, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 8141075836394096942, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8173294580610449137, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 8409264822991585596, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _target
       value: 
@@ -81190,6 +81306,10 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 8945982249010482203, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
+      propertyPath: _projectilePool
+      value: 
+      objectReference: {fileID: 222306577}
     - target: {fileID: 9002950457649128609, guid: 645c0a4bde6f76f4baaa1d3e21ad9e40, type: 3}
       propertyPath: _scoreManager
       value: 

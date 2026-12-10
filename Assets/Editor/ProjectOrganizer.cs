@@ -338,13 +338,16 @@ public class ProjectOrganizer : EditorWindow
                 "Mover", "Cancelar"))
             return;
 
+        // As pastas tem de ser criadas antes do StartAssetEditing: dentro do bloco ainda nao entram na base de dados.
+        foreach (Entry entry in entries)
+            EnsureFolder(entry.ExpectedFolder);
+
         AssetDatabase.StartAssetEditing();
 
         try
         {
             foreach (Entry entry in entries)
             {
-                EnsureFolder(entry.ExpectedFolder);
                 string target = $"{entry.ExpectedFolder}/{System.IO.Path.GetFileName(entry.Path)}";
                 string error = AssetDatabase.MoveAsset(entry.Path, target);
 
