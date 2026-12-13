@@ -280,7 +280,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 64145160}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 165939578}
+        m_TargetAssemblyTypeName: ShipUpgradeUI, Assembly-CSharp
+        m_MethodName: OnSelectWeaponLeft
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &64145160
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,8 +425,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1092148582}
-  - {fileID: 818418818}
+  - {fileID: 165939577}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -487,6 +498,57 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &165939576
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 165939577}
+  - component: {fileID: 165939578}
+  m_Layer: 5
+  m_Name: ShipUpgradesUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &165939577
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165939576}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1092148582}
+  - {fileID: 818418818}
+  m_Father: {fileID: 96641636}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 1755.9124, y: 936.2416}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &165939578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 165939576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0838ba5685ed0d34bb6b309e08da5f92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShipUpgradeUI
+  _cameraAnimator: {fileID: 1235935565}
 --- !u!1 &243626506
 GameObject:
   m_ObjectHideFlags: 0
@@ -914,7 +976,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 711930323}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 165939578}
+        m_TargetAssemblyTypeName: ShipUpgradeUI, Assembly-CSharp
+        m_MethodName: OnSelectUpgradeMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &711930323
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1035,7 +1109,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 714497900}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 165939576}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &714497900
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1236,7 +1322,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 818418817}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1244,11 +1330,11 @@ RectTransform:
   - {fileID: 940146990}
   - {fileID: 398269751}
   - {fileID: 158653946}
-  m_Father: {fileID: 96641636}
+  m_Father: {fileID: 165939577}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 535, y: 0.00001812}
+  m_AnchoredPosition: {x: 535, y: 0.000018120001}
   m_SizeDelta: {x: 791.4924, y: 936.2416}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &818418820
@@ -1574,12 +1660,12 @@ GameObject:
   - component: {fileID: 1092148584}
   - component: {fileID: 1092148583}
   m_Layer: 5
-  m_Name: UpgradeSelection
+  m_Name: UpgradeSelectionUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1092148582
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1596,11 +1682,11 @@ RectTransform:
   - {fileID: 64145158}
   - {fileID: 711930321}
   - {fileID: 1949650253}
-  m_Father: {fileID: 96641636}
+  m_Father: {fileID: 165939577}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.000022888, y: -0.00001812}
+  m_AnchoredPosition: {x: 0.000022888184, y: -0.00001812}
   m_SizeDelta: {x: 1650.3323, y: 871.7751}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1092148583
@@ -2162,7 +2248,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1766836168}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 165939578}
+        m_TargetAssemblyTypeName: ShipUpgradeUI, Assembly-CSharp
+        m_MethodName: OnReturn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1766836168
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2420,7 +2518,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1864253761}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 165939576}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1864253761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2680,7 +2790,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1894332142}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 165939578}
+        m_TargetAssemblyTypeName: ShipUpgradeUI, Assembly-CSharp
+        m_MethodName: OnSelectWeaponRight
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1894332142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2801,7 +2923,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1949650255}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 165939578}
+        m_TargetAssemblyTypeName: ShipUpgradeUI, Assembly-CSharp
+        m_MethodName: OnReturn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1949650255
 MonoBehaviour:
   m_ObjectHideFlags: 0
