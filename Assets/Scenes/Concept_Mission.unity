@@ -1959,7 +1959,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _debugLabel
@@ -2750,7 +2750,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _debugLabel
@@ -13504,7 +13504,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _debugLabel
@@ -18974,18 +18974,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
-    - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _debugLabel
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _initialState
-      value: 
-      objectReference: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
     - target: {fileID: 6500385278274784592, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1933.1941
@@ -19030,22 +19018,10 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
-    - target: {fileID: 6834136821576448876, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _weapon
-      value: 
-      objectReference: {fileID: 11400000, guid: 0d244575b28cee046b6b43adaf2859ed, type: 2}
     - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
-    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _behaviour
-      value: 
-      objectReference: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
-    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _debugInfo
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45121,7 +45097,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1166067834
 Transform:
   m_ObjectHideFlags: 0
@@ -48231,7 +48207,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee4b64b55bb4fe946a7e64827cb86fc6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawner
-  _flockGroup: {fileID: 0}
+  _enemyGroup: {fileID: 0}
   _spawnRadius: 60
   _facePlayer: 1
 --- !u!65 &1250106136
@@ -48510,7 +48486,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _debugLabel

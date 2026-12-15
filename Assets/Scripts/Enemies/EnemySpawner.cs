@@ -5,9 +5,9 @@ using UnityEngine;
 public class EnemySpawner : MonoBehaviour
 {
     [Header("References")]
-    [Tooltip("GameObject que contém o Flock e os inimigos filhos. " +
+    [Tooltip("GameObject que contém o parent e os inimigos filhos. " +
                  "Deve estar desactivado na cena e é activado quando o KillEnemiesObjective começar e o jogador entrar no trigger.")]
-    [SerializeField] private GameObject _flockGroup;
+    [SerializeField] private GameObject _enemyGroup;
 
     [Header("Spawn")]
     [Tooltip("Raio à volta do jogador onde os inimigos aparecem.")]
@@ -47,7 +47,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void Awake()
     {
-        if (_flockGroup == gameObject)
+        if (_enemyGroup == gameObject)
         {
             Debug.LogError(
                 $"{name}: o EnemySpawner e o Flock Group não podem ser o mesmo GameObject " +
@@ -55,8 +55,8 @@ public class EnemySpawner : MonoBehaviour
                 this);
         }
 
-        if (_flockGroup != null)
-            _enemies = _flockGroup.GetComponentsInChildren<EnemyHealth>(true);
+        if (_enemyGroup != null)
+            _enemies = _enemyGroup.GetComponentsInChildren<EnemyHealth>(true);
     }
 
     private void OnDisable()
@@ -125,7 +125,7 @@ public class EnemySpawner : MonoBehaviour
         if (_spawned || !_armed || !_playerInside)
             return;
 
-        if (_flockGroup == null)
+        if (_enemyGroup == null)
         {
             Debug.LogError($"{name}: falta o Flock Group.", this);
             return;
@@ -137,10 +137,10 @@ public class EnemySpawner : MonoBehaviour
         if (player != null)
             PositionFlockAroundPlayer(player);
 
-        _flockGroup.SetActive(true);
+        _enemyGroup.SetActive(true);
 
         if (_enemies == null)
-            _enemies = _flockGroup.GetComponentsInChildren<EnemyHealth>(true);
+            _enemies = _enemyGroup.GetComponentsInChildren<EnemyHealth>(true);
 
         int count = 0;
 
@@ -178,9 +178,9 @@ public class EnemySpawner : MonoBehaviour
         if (player == null || _enemies == null)
             return;
 
-        Flock flock = _flockGroup.GetComponent<Flock>();
+        Flock flock = _enemyGroup.GetComponent<Flock>();
         if (flock == null)
-            flock = _flockGroup.GetComponentInChildren<Flock>();
+            flock = _enemyGroup.GetComponentInChildren<Flock>();
 
         if (flock != null)
         {

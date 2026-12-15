@@ -238,7 +238,7 @@ MonoBehaviour:
   _health: {fileID: 6610450649291765814}
   _maxTimeAwayFromInitial: 15
   _combatRange: 300
-  _debugLabel: 0
+  _debugLabel: 1
 --- !u!114 &1635632770718404892
 MonoBehaviour:
   m_ObjectHideFlags: 0
