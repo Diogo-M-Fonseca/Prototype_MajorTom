@@ -399,6 +399,9 @@ public static class EnemyDataFactory
     // Se um asset com o mesmo nome ja existir, e reaproveitado e os valores sao atualizados.
     public static EnemyDataSet Create(EnemyDataSettings settings)
     {
+        ProfileEntries.Clear();
+        DeferredWrites.Clear();
+
         string root = settings.Folder.TrimEnd('/');
         string sharedFolder = $"{root}/Shared";
         string typeFolder = $"{root}/{settings.Name}";
@@ -502,6 +505,9 @@ public static class EnemyDataFactory
     // Devolve o estado inicial (ou null se "Criar FSM" estiver desligado).
     public static AIState CreateAi(EnemyDataSettings settings)
     {
+        ProfileEntries.Clear();
+        DeferredWrites.Clear();
+
         string root = settings.Folder.TrimEnd('/');
         string sharedFolder = $"{root}/Shared";
         string typeFolder = $"{root}/{settings.Name}";
@@ -768,6 +774,33 @@ public static class EnemyDataFactory
         SetTransitions(evadeState, (lowHealth, fleeState), (timeUpAndSlot, attack), (timeUp, orbitState));
         SetTransitions(fleeState, (timeUp, patrol));
 
+        // Reescreve as referencias entre assets criados nesta corrida (estado -> perfil, condicoes combinadas, transicoes).
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+
+        foreach (System.Collections.Generic.KeyValuePair<BehaviourProfile, System.Collections.Generic.List<(SteeringBehaviour behaviour, float weight)>> pair in ProfileEntries)
+        {
+            SerializedObject profileObject = new SerializedObject(pair.Key);
+            SerializedProperty list = FindEntries(profileObject);
+
+            if (list == null)
+                continue;
+
+            list.arraySize = pair.Value.Count;
+
+            for (int i = 0; i < pair.Value.Count; i++)
+                WriteEntry(list.GetArrayElementAtIndex(i), pair.Value[i].behaviour, pair.Value[i].weight);
+
+            profileObject.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(pair.Key);
+        }
+
+        ProfileEntries.Clear();
+
+        foreach (System.Action write in DeferredWrites)
+            write();
+
+        DeferredWrites.Clear();
         EditorUtility.SetDirty(patrol);
         AssetDatabase.SaveAssets();
         VerifyFsm(settings, patrol, new[] { telegraph, attack, breakAway, flankState, orbitState, evadeState, fleeState });
@@ -787,10 +820,22 @@ public static class EnemyDataFactory
 
             SerializedObject serializedState = new SerializedObject(state);
 
-            if (serializedState.FindProperty("_profile").objectReferenceValue == null)
+            Object profileAsset = serializedState.FindProperty("_profile").objectReferenceValue;
+
+            if (profileAsset == null)
             {
                 Debug.LogError($"Ship Creator: o estado '{state.name}' ficou sem perfil.", state);
                 problems++;
+            }
+            else
+            {
+                SerializedProperty profileEntries = FindEntries(new SerializedObject(profileAsset));
+
+                if (profileEntries == null || profileEntries.arraySize == 0)
+                {
+                    Debug.LogError($"Ship Creator: o perfil '{profileAsset.name}' (estado '{state.name}') ficou sem comportamentos.", profileAsset);
+                    problems++;
+                }
             }
 
             SerializedProperty transitions = serializedState.FindProperty("_transitions");
@@ -806,6 +851,13 @@ public static class EnemyDataFactory
             for (int i = 0; i < transitions.arraySize; i++)
             {
                 Object condition = transitions.GetArrayElementAtIndex(i).FindPropertyRelative("_condition").objectReferenceValue;
+                Object nextState = transitions.GetArrayElementAtIndex(i).FindPropertyRelative("_next").objectReferenceValue;
+
+                if (condition == null || nextState == null)
+                {
+                    Debug.LogError($"Ship Creator: a transicao {i} do estado '{state.name}' ficou incompleta (condicao ou destino vazio).", state);
+                    problems++;
+                }
 
                 if (condition is AllOfCondition all)
                 {
@@ -873,6 +925,14 @@ public static class EnemyDataFactory
 
         WriteEntry(array.GetArrayElementAtIndex(index), behaviour, weight);
         serialized.ApplyModifiedProperties();
+
+        if (!ProfileEntries.TryGetValue(profile, out System.Collections.Generic.List<(SteeringBehaviour behaviour, float weight)> list))
+        {
+            list = new System.Collections.Generic.List<(SteeringBehaviour behaviour, float weight)>();
+            ProfileEntries[profile] = list;
+        }
+
+        list.Add((behaviour, weight));
     }
 
     private static BehaviourProfile CreateStateProfile(string folder, string assetName, EnemyDataSettings settings,
@@ -891,11 +951,48 @@ public static class EnemyDataFactory
         return profile;
     }
 
+    // Referencias a assets criados nesta mesma corrida: reescritas no fim, depois de guardar e atualizar a base de assets.
+    private static readonly System.Collections.Generic.Dictionary<BehaviourProfile, System.Collections.Generic.List<(SteeringBehaviour behaviour, float weight)>> ProfileEntries =
+        new System.Collections.Generic.Dictionary<BehaviourProfile, System.Collections.Generic.List<(SteeringBehaviour behaviour, float weight)>>();
+
+    private static readonly System.Collections.Generic.List<System.Action> DeferredWrites = new System.Collections.Generic.List<System.Action>();
+
+    private static void WriteReference(Object owner, string field, Object value)
+    {
+        SerializedObject serialized = new SerializedObject(owner);
+        SerializedProperty property = serialized.FindProperty(field);
+
+        if (property == null)
+            return;
+
+        property.objectReferenceValue = value;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(owner);
+    }
+
+    private static void WriteReferenceList(Object owner, string field, StateCondition[] values)
+    {
+        SerializedObject serialized = new SerializedObject(owner);
+        SerializedProperty array = serialized.FindProperty(field);
+
+        if (array == null)
+            return;
+
+        array.arraySize = values.Length;
+
+        for (int i = 0; i < values.Length; i++)
+            array.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(owner);
+    }
+
     private static AIState CreateState(string folder, string assetName, BehaviourProfile profile,
         float minDuration, float maxDuration, float commitTime)
     {
         AIState state = EditorAssetUtility.LoadOrCreateAsset<AIState>(folder, assetName);
         EditorAssetUtility.SetObject(state, "_profile", profile);
+        DeferredWrites.Add(() => WriteReference(state, "_profile", profile));
         EditorAssetUtility.SetFloat(state, "_minDuration", minDuration);
         EditorAssetUtility.SetFloat(state, "_maxDuration", maxDuration);
         EditorAssetUtility.SetFloat(state, "_commitTime", commitTime);
@@ -944,6 +1041,7 @@ public static class EnemyDataFactory
             array.GetArrayElementAtIndex(i).objectReferenceValue = conditions[i];
 
         serialized.ApplyModifiedProperties();
+        DeferredWrites.Add(() => WriteReferenceList(all, "_conditions", conditions));
         return all;
     }
 
@@ -961,6 +1059,24 @@ public static class EnemyDataFactory
         }
 
         serialized.ApplyModifiedProperties();
+
+        (StateCondition condition, AIState next)[] copy = transitions;
+        DeferredWrites.Add(() =>
+        {
+            SerializedObject again = new SerializedObject(state);
+            SerializedProperty list = again.FindProperty("_transitions");
+            list.arraySize = copy.Length;
+
+            for (int i = 0; i < copy.Length; i++)
+            {
+                SerializedProperty element = list.GetArrayElementAtIndex(i);
+                element.FindPropertyRelative("_condition").objectReferenceValue = copy[i].condition;
+                element.FindPropertyRelative("_next").objectReferenceValue = copy[i].next;
+            }
+
+            again.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(state);
+        });
     }
 
     private static void ConfigureProfile(BehaviourProfile profile, EnemyDataSettings settings,
@@ -981,6 +1097,15 @@ public static class EnemyDataFactory
             WriteEntry(array.GetArrayElementAtIndex(i), entries[i].behaviour, entries[i].weight);
 
         serialized.ApplyModifiedProperties();
+        EditorUtility.SetDirty(profile);
+
+        System.Collections.Generic.List<(SteeringBehaviour behaviour, float weight)> registered =
+            new System.Collections.Generic.List<(SteeringBehaviour behaviour, float weight)>();
+
+        foreach ((SteeringBehaviour behaviour, float weight) entry in entries)
+            registered.Add(entry);
+
+        ProfileEntries[profile] = registered;
     }
 }
 

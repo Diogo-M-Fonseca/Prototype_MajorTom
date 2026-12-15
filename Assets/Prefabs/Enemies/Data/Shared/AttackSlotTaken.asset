@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffc6a9a012791274c8998d0d1227183c, type: 3}
   m_Name: AttackSlotTaken
   m_EditorClassIdentifier: Assembly-CSharp::NotCondition
-  _condition: {fileID: 11400000, guid: f26994e305559ea41b49a0a5bbdbfce6, type: 2}
+  _condition: {fileID: 0}

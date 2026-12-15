@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BasicEnemy_RollJoust
   m_EditorClassIdentifier: Assembly-CSharp::EntryRollCondition
   _from: 0
-  _to: 0.44444445
+  _to: 0.5

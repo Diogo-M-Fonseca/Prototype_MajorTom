@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8e5b26e34b87a104785e436416a67dae, type: 3}
   m_Name: BasicEnemy_Lose
   m_EditorClassIdentifier: Assembly-CSharp::TargetDistanceCondition
-  _mode: 1
-  _distance: 500
+  _mode: 0
+  _distance: 25

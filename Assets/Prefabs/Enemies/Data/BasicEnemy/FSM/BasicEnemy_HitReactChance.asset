@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a523fb1b066240248b4fcc1a7d1ed542, type: 3}
   m_Name: BasicEnemy_HitReactChance
   m_EditorClassIdentifier: Assembly-CSharp::RandomChanceCondition
-  _chancePerSecond: 3
+  _chancePerSecond: 0.15

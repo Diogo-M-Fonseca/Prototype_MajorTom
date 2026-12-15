@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2f5eca651ad01649936037c7bd74197, type: 3}
   m_Name: BasicEnemy_RollOrbit
   m_EditorClassIdentifier: Assembly-CSharp::EntryRollCondition
-  _from: 0.7777778
-  _to: 1
+  _from: 0
+  _to: 0.5

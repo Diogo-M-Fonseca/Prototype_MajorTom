@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AimedAtCondition
   _angle: 15
   _maxDistance: 250
-  _chancePerSecond: 0.4
+  _chancePerSecond: 0.8

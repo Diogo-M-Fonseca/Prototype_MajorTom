@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BasicEnemy_PlayerBehindMe
   m_EditorClassIdentifier: Assembly-CSharp::TargetAngleCondition
   _mode: 1
-  _angle: 120
+  _angle: 110

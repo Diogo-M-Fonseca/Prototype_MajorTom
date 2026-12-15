@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BasicEnemy_FlankNear
   m_EditorClassIdentifier: Assembly-CSharp::TargetDistanceCondition
   _mode: 0
-  _distance: 150
+  _distance: 25

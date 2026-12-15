@@ -178,7 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 161e3a66a030bd74792e900a5fd137f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteeringAgent
-  _behaviour: {fileID: 0}
+  _behaviour: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
   _target: {fileID: 0}
   _flock: {fileID: 0}
   _slowNearTarget: 1

@@ -1937,6 +1937,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1166067834}
     m_Modifications:
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowRange
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowIntensity
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 5077383509332182590, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -2001,6 +2013,10 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 6834136821576448876, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d244575b28cee046b6b43adaf2859ed, type: 2}
     - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _target
       value: 
@@ -2712,6 +2728,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1166067834}
     m_Modifications:
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowRange
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowIntensity
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 5077383509332182590, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -2776,6 +2804,10 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 6834136821576448876, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d244575b28cee046b6b43adaf2859ed, type: 2}
     - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _target
       value: 
@@ -13450,6 +13482,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1166067834}
     m_Modifications:
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowRange
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowIntensity
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 5077383509332182590, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -13514,6 +13558,10 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 6834136821576448876, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d244575b28cee046b6b43adaf2859ed, type: 2}
     - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _target
       value: 
@@ -18928,7 +18976,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _debugLabel
@@ -18982,6 +19030,10 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 6834136821576448876, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d244575b28cee046b6b43adaf2859ed, type: 2}
     - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _target
       value: 
@@ -48436,6 +48488,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1166067834}
     m_Modifications:
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowRange
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _glowIntensity
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 5077383509332182590, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -48500,6 +48564,10 @@ PrefabInstance:
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
+    - target: {fileID: 6834136821576448876, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _weapon
+      value: 
+      objectReference: {fileID: 11400000, guid: 0d244575b28cee046b6b43adaf2859ed, type: 2}
     - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _target
       value: 

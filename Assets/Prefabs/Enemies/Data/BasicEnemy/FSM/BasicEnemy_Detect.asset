@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: BasicEnemy_Detect
   m_EditorClassIdentifier: Assembly-CSharp::TargetDistanceCondition
   _mode: 0
-  _distance: 300
+  _distance: 25

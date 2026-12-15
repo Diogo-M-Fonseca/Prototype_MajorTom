@@ -456,6 +456,20 @@ public class ShipCreatorWindow : EditorWindow
         EditorGUI.indentLevel--;
     }
 
+    // Verdadeiro se o prefab ja tem algum WeaponMount com uma arma atribuida.
+    private static bool HasEquippedMount(GameObject root)
+    {
+        foreach (WeaponMount mount in root.GetComponentsInChildren<WeaponMount>(true))
+        {
+            SerializedProperty weapon = new SerializedObject(mount).FindProperty("_weapon");
+
+            if (weapon != null && weapon.objectReferenceValue != null)
+                return true;
+        }
+
+        return false;
+    }
+
     private void UpgradeEnemyAi()
     {
         _so.ApplyModifiedProperties();
@@ -540,7 +554,7 @@ public class ShipCreatorWindow : EditorWindow
             EditorAssetUtility.SetObject(agent, "_behaviour", initialState.Profile);
 
             // Sem arma escolhida e sem WeaponSystem no prefab: cria a arma a partir dos Parametros.
-            if (_enemyWeapon == null && root.GetComponent<WeaponSystem>() == null && _settings.CreateGun)
+            if (_enemyWeapon == null && _settings.CreateGun && !HasEquippedMount(root))
                 _enemyWeapon = EnemyDataFactory.CreateWeapon(_settings);
 
             // Migra o inimigo existente: com uma arma escolhida, cria o WeaponSystem e o WeaponMount que faltarem.
