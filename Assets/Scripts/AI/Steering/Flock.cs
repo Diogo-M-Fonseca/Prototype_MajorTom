@@ -34,6 +34,8 @@ public class Flock : MonoBehaviour
 
     private Neighbourhood BuildNeighbourhood(SteeringAgent self)
     {
+        if (self.Behaviour == null) return default;
+
         float neighbourRadius = self.Behaviour.NeighbourRadius;
         float separationRadius = self.Behaviour.SeparationRadius;
         float neighbourSqr = neighbourRadius * neighbourRadius;

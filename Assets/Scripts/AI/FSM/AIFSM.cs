@@ -28,8 +28,33 @@ public class AIFSM : MonoBehaviour
 
     private readonly TargetAim _targetAim = new();
 
+    private AttackSlots _slots;
+
+    private Transform _slotsTarget;
+
+    private bool _holdsSlot;
+
+    private float _entryRoll;
+
+    private Transform _bodyTarget;
+
+    private Rigidbody _targetBody;
+
+    [Tooltip("Mostra no Scene view o estado atual por cima do inimigo (útil para afinar).")]
+    [SerializeField] private bool _debugLabel;
+
 
     public AIState Current => _current;
+
+    /// <summary>
+    /// Disparado sempre que o inimigo entra num estado.
+    /// </summary>
+    public event System.Action<AIState> OnStateChanged;
+
+    /// <summary>
+    /// O estado atual deixa a arma disparar.
+    /// </summary>
+    public bool AllowFire => _current == null || _current.AllowFire;
 
     private void Awake()
     {
@@ -53,8 +78,52 @@ public class AIFSM : MonoBehaviour
 
     private void OnDisable()
     {
+        ReleaseSlot();
+
         if (_health != null)
             _health.OnDamaged -= HandleDamaged;
+    }
+
+    private AttackSlots GetSlots(Transform target)
+    {
+        if (target != _slotsTarget)
+        {
+            ReleaseSlot();
+            _slotsTarget = target;
+            _slots = target != null ? target.GetComponentInParent<AttackSlots>() : null;
+        }
+
+        return _slots;
+    }
+
+    private float GetTargetSpeed(Transform target)
+    {
+        if (target == null)
+            return 0f;
+
+        if (target != _bodyTarget)
+        {
+            _bodyTarget = target;
+            _targetBody = target.GetComponentInParent<Rigidbody>();
+        }
+
+        return _targetBody != null ? _targetBody.linearVelocity.magnitude : 0f;
+    }
+
+    private void AcquireSlot()
+    {
+        AttackSlots slots = GetSlots(_agent.TargetTransform);
+
+        if (slots != null)
+            _holdsSlot = slots.TryAcquire(this);
+    }
+
+    private void ReleaseSlot()
+    {
+        if (_holdsSlot && _slots != null)
+            _slots.Release(this);
+
+        _holdsSlot = false;
     }
 
     private void HandleDamaged()
@@ -120,6 +189,8 @@ public class AIFSM : MonoBehaviour
 
     private void Enter(AIState state)
     {
+        ReleaseSlot();
+
         _current = state;
         _elapsed = 0f;
 
@@ -130,10 +201,16 @@ public class AIFSM : MonoBehaviour
             return;
 
         _duration = state.RollDuration();
+        _entryRoll = Random.value;
+
+        if (state.UsesAttackSlot)
+            AcquireSlot();
 
         BehaviourProfile profile = state.Profile != null ? state.Profile : _baseProfile;
         if (profile != null)
             _agent.SetBehaviour(profile);
+
+        OnStateChanged?.Invoke(state);
     }
 
     private StateContext BuildContext(float dt)
@@ -163,7 +240,21 @@ public class AIFSM : MonoBehaviour
         float health = _health != null ? _health.HealthFraction : 1f;
         float sinceDamaged = Time.time - _lastDamageTime;
 
+        AttackSlots slots = GetSlots(target);
+        bool slotFree = slots == null || slots.HasFree(this);
+
         return new StateContext(_elapsed, _duration, dt, Random.value, hasTarget, distance, angle, health,
-            aimedAt, sinceDamaged);
+            aimedAt, sinceDamaged, slotFree, _entryRoll, GetTargetSpeed(target));
     }
+
+#if UNITY_EDITOR
+    private void OnDrawGizmos()
+    {
+        if (!_debugLabel || _current == null)
+            return;
+
+        string label = _current.name + (_current.AllowFire ? string.Empty : "  (sem tiro)") + (_holdsSlot ? "  [ataque]" : string.Empty);
+        UnityEditor.Handles.Label(transform.position + Vector3.up * 4f, label);
+    }
+#endif
 }

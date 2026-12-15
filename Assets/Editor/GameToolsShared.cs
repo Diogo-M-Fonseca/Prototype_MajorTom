@@ -466,27 +466,36 @@ public static class EnemyDataFactory
         WeaponData weapon = null;
 
         if (settings.CreateGun)
-        {
-            ProjectileWeaponBehaviour behaviour =
-                EditorAssetUtility.LoadOrCreateAsset<ProjectileWeaponBehaviour>(typeFolder, $"{name}_Projectile");
-            EditorAssetUtility.SetFloat(behaviour, "_damage", settings.Damage);
-            EditorAssetUtility.SetFloat(behaviour, "_fireRate", settings.FireRate);
-            EditorAssetUtility.SetFloat(behaviour, "_projectileSpeed", settings.ProjectileSpeed);
-            EditorAssetUtility.SetFloat(behaviour, "_range", settings.Range);
-
-            AmmoLimiter ammo = EditorAssetUtility.LoadOrCreateAsset<AmmoLimiter>(typeFolder, $"{name}_Ammo");
-            EditorAssetUtility.SetInt(ammo, "_maxAmmo", settings.MaxAmmo);
-            EditorAssetUtility.SetFloat(ammo, "_reloadDuration", settings.ReloadDuration);
-
-            weapon = EditorAssetUtility.LoadOrCreateAsset<WeaponData>(typeFolder, $"{name}_Weapon");
-            EditorAssetUtility.SetString(weapon, "_weaponName", name);
-            EditorAssetUtility.SetObject(weapon, "_weaponBehaviour", behaviour);
-            EditorAssetUtility.SetObject(weapon, "_limiter", ammo);
-        }
+            weapon = CreateWeapon(settings);
 
         AssetDatabase.SaveAssets();
 
         return new EnemyDataSet(stats, movement, flockProfile, soloProfile, weapon, initialState);
+    }
+
+    // Cria (ou atualiza) so a arma do inimigo: comportamento de projetil + limitador de municao + WeaponData.
+    public static WeaponData CreateWeapon(EnemyDataSettings settings)
+    {
+        string typeFolder = $"{settings.Folder.TrimEnd('/')}/{settings.Name}";
+        string name = settings.Name;
+
+        ProjectileWeaponBehaviour behaviour =
+            EditorAssetUtility.LoadOrCreateAsset<ProjectileWeaponBehaviour>(typeFolder, $"{name}_Projectile");
+        EditorAssetUtility.SetFloat(behaviour, "_damage", settings.Damage);
+        EditorAssetUtility.SetFloat(behaviour, "_fireRate", settings.FireRate);
+        EditorAssetUtility.SetFloat(behaviour, "_projectileSpeed", settings.ProjectileSpeed);
+        EditorAssetUtility.SetFloat(behaviour, "_range", settings.Range);
+
+        AmmoLimiter ammo = EditorAssetUtility.LoadOrCreateAsset<AmmoLimiter>(typeFolder, $"{name}_Ammo");
+        EditorAssetUtility.SetInt(ammo, "_maxAmmo", settings.MaxAmmo);
+        EditorAssetUtility.SetFloat(ammo, "_reloadDuration", settings.ReloadDuration);
+
+        WeaponData weapon = EditorAssetUtility.LoadOrCreateAsset<WeaponData>(typeFolder, $"{name}_Weapon");
+        EditorAssetUtility.SetString(weapon, "_weaponName", name);
+        EditorAssetUtility.SetObject(weapon, "_weaponBehaviour", behaviour);
+        EditorAssetUtility.SetObject(weapon, "_limiter", ammo);
+        AssetDatabase.SaveAssets();
+        return weapon;
     }
 
     // So a IA: refaz os behaviours, perfis, estados e condicoes da FSM sem tocar em stats, movimento ou arma.
@@ -547,7 +556,9 @@ public static class EnemyDataFactory
         return material;
     }
 
-    // Patrol (inicial) -> Attack <-> Orbit, e Flee quando a vida esta baixa.
+    // Ciclo de combate: Patrol (inicial) -> Attack (passagem, com tiro) -> BreakAway (afasta, sem tiro) -> Flank (vai para
+    // tras do alvo, sem tiro) -> Attack. Orbit e a espera quando nao ha lugar de ataque (AttackSlots) ou o alvo esta longe,
+    // Evade quando o alvo aponta para o inimigo e Flee quando a vida esta baixa.
     // Todos os perfis mantem Separation/Alignment/Cohesion: com bando mantem o cardume junto,
     // a solo esses behaviours devolvem zero (vizinhanca vazia), por isso a mesma FSM serve nos dois casos.
     private static AIState CreateFsm(EnemyDataSettings settings, string sharedFolder, string typeFolder,
@@ -592,15 +603,55 @@ public static class EnemyDataFactory
         BehaviourProfile fleeProfile = CreateStateProfile(fsmFolder, $"{name}_FleeProfile", settings,
             flee, settings.FleeWeight, separation, alignment, cohesion, avoid);
 
+        FlankTargetBehaviour flank = EditorAssetUtility.LoadOrCreateAsset<FlankTargetBehaviour>(typeFolder, $"{name}_Flank");
+        EditorAssetUtility.SetFloat(flank, "_behindDistance", settings.FlankBehindDistance);
+        EditorAssetUtility.SetFloat(flank, "_sideOffset", settings.FlankSideOffset);
+
+        // Afastar: foge do alvo com um pouco de desvio lateral (wander) para nao sair em linha reta.
+        BehaviourProfile breakAwayProfile = CreateStateProfile(fsmFolder, $"{name}_BreakAwayProfile", settings,
+            flee, settings.BreakAwayWeight, separation, alignment, cohesion, avoid);
+        AddProfileEntry(breakAwayProfile, wander, settings.WanderWeight * 0.5f);
+
+        BehaviourProfile flankProfile = CreateStateProfile(fsmFolder, $"{name}_FlankProfile", settings,
+            flank, settings.FlankWeight, separation, alignment, cohesion, avoid);
+
+        // Aviso: o inimigo abranda e aponta para o jogador antes de atacar.
+        BehaviourProfile telegraphProfile = CreateStateProfile(fsmFolder, $"{name}_TelegraphProfile", settings,
+            aimLead, settings.AimLeadWeight, separation, alignment, cohesion, avoid);
+
+        // Velocidade por estado (o perfil tem a ultima palavra sobre o throttle).
+        EditorAssetUtility.SetFloat(attackProfile, "_throttleMin", settings.AttackThrottleMin);
+        EditorAssetUtility.SetFloat(breakAwayProfile, "_throttleMin", settings.BreakAwayThrottleMin);
+        EditorAssetUtility.SetFloat(flankProfile, "_throttleMin", settings.FlankThrottleMin);
+        EditorAssetUtility.SetFloat(orbitProfile, "_throttleMax", settings.OrbitThrottleMax);
+        EditorAssetUtility.SetFloat(telegraphProfile, "_throttleMax", settings.TelegraphThrottleMax);
+
         // Estados
         AIState patrol = CreateState(fsmFolder, $"{name}_Patrol", patrolProfile, 3f, 6f, settings.CommitTime);
-        AIState attack = CreateState(fsmFolder, $"{name}_Attack", attackProfile, 3f, 6f, settings.CommitTime);
+        AIState attack = CreateState(fsmFolder, $"{name}_Attack", attackProfile,
+            settings.AttackMinDuration, settings.AttackMaxDuration, settings.CommitTime);
+        EditorAssetUtility.SetBool(attack, "_usesAttackSlot", true);
         AIState orbitState = CreateState(fsmFolder, $"{name}_OrbitState", orbitProfile,
             settings.OrbitMinDuration, settings.OrbitMaxDuration, settings.CommitTime);
         AIState evadeState = CreateState(fsmFolder, $"{name}_EvadeState", evadeProfile,
             settings.EvadeMinDuration, settings.EvadeMaxDuration, settings.EvadeCommitTime);
         AIState fleeState = CreateState(fsmFolder, $"{name}_Flee", fleeProfile,
             settings.FleeMinDuration, settings.FleeMaxDuration, settings.CommitTime);
+        EditorAssetUtility.SetBool(fleeState, "_allowFire", false);
+
+        AIState breakAway = CreateState(fsmFolder, $"{name}_BreakAway", breakAwayProfile,
+            settings.BreakAwayMinDuration, settings.BreakAwayMaxDuration, settings.CommitTime);
+        EditorAssetUtility.SetBool(breakAway, "_allowFire", false);
+
+        AIState flankState = CreateState(fsmFolder, $"{name}_Flank", flankProfile,
+            settings.FlankMinDuration, settings.FlankMaxDuration, settings.CommitTime);
+        EditorAssetUtility.SetBool(flankState, "_allowFire", false);
+
+        AIState telegraph = CreateState(fsmFolder, $"{name}_Telegraph", telegraphProfile,
+            settings.TelegraphMinDuration, settings.TelegraphMaxDuration, 0f);
+        EditorAssetUtility.SetBool(telegraph, "_allowFire", false);
+        EditorAssetUtility.SetBool(telegraph, "_usesAttackSlot", true);
+        EditorAssetUtility.SetBool(telegraph, "_isTelegraph", true);
 
         // Condicoes
         StateTimeUpCondition timeUp = EditorAssetUtility.LoadOrCreateAsset<StateTimeUpCondition>(sharedFolder, "StateTimeUp");
@@ -626,26 +677,148 @@ public static class EnemyDataFactory
         EditorAssetUtility.SetEnum(lowHealth, "_mode", (int)ComparisonMode.Below);
         EditorAssetUtility.SetFloat(lowHealth, "_fraction", settings.FleeHealthFraction);
 
+        // Lugar de ataque: sem AttackSlots no alvo e sempre verdadeiro.
+        AttackSlotCondition slotFree = EditorAssetUtility.LoadOrCreateAsset<AttackSlotCondition>(sharedFolder, "AttackSlotFree");
+
+        TargetDistanceCondition breakFar = CreateDistanceCondition(fsmFolder, $"{name}_BreakAwayFar",
+            ComparisonMode.Above, settings.BreakAwayDistance);
+        TargetDistanceCondition flankNear = CreateDistanceCondition(fsmFolder, $"{name}_FlankNear",
+            ComparisonMode.Below, settings.FlankEngageRange);
+
+        TargetFacingCondition behindTarget = EditorAssetUtility.LoadOrCreateAsset<TargetFacingCondition>(fsmFolder, $"{name}_BehindTarget");
+        EditorAssetUtility.SetEnum(behindTarget, "_mode", (int)ComparisonMode.Above);
+        EditorAssetUtility.SetFloat(behindTarget, "_angle", settings.FlankRearAngle);
+
+        AllOfCondition detectAndSlot = CreateAllOf(fsmFolder, $"{name}_DetectAndSlot", detect, slotFree);
+        AllOfCondition damagedAndSlot = CreateAllOf(fsmFolder, $"{name}_DamagedAndSlot", damaged, slotFree);
+        AllOfCondition timeUpAndSlot = CreateAllOf(fsmFolder, $"{name}_TimeUpAndSlot", timeUp, slotFree);
+        AllOfCondition orbitBreakAndSlot = CreateAllOf(fsmFolder, $"{name}_OrbitBreakAndSlot", orbitBreak, slotFree);
+        AllOfCondition flankReady = CreateAllOf(fsmFolder, $"{name}_FlankReady", behindTarget, flankNear, slotFree);
+
+        // Pesos do tipo de passagem: cada inimigo sorteia um numero ao entrar em BreakAway e cai num intervalo.
+        float joustWeight = settings.PassJoustWeight;
+        float flankWeight = settings.UseFlank ? settings.PassFlankWeight : 0f;
+        float orbitWeight = settings.PassOrbitWeight;
+        float totalWeight = joustWeight + flankWeight + orbitWeight;
+
+        if (totalWeight <= 0f)
+        {
+            joustWeight = 1f;
+            totalWeight = 1f;
+        }
+
+        float joustEnd = joustWeight / totalWeight;
+        float flankEnd = (joustWeight + flankWeight) / totalWeight;
+
+        EntryRollCondition rollJoust = CreateEntryRoll(fsmFolder, $"{name}_RollJoust", 0f, joustEnd);
+        EntryRollCondition rollFlank = CreateEntryRoll(fsmFolder, $"{name}_RollFlank", joustEnd, flankEnd);
+        EntryRollCondition rollOrbit = CreateEntryRoll(fsmFolder, $"{name}_RollOrbit", flankEnd, 1f);
+
+        TargetSpeedCondition targetSlow = EditorAssetUtility.LoadOrCreateAsset<TargetSpeedCondition>(fsmFolder, $"{name}_TargetSlow");
+        EditorAssetUtility.SetEnum(targetSlow, "_mode", (int)ComparisonMode.Below);
+        EditorAssetUtility.SetFloat(targetSlow, "_speed", settings.OrbitTargetMaxSpeed);
+
+        NotCondition slotTaken = EditorAssetUtility.LoadOrCreateAsset<NotCondition>(sharedFolder, "AttackSlotTaken");
+        SetConditionReference(slotTaken, "_condition", slotFree);
+
+        AllOfCondition joustPass = CreateAllOf(fsmFolder, $"{name}_JoustPass", breakFar, rollJoust, slotFree);
+        AllOfCondition flankPass = CreateAllOf(fsmFolder, $"{name}_FlankPass", breakFar, rollFlank);
+        AllOfCondition orbitPass = CreateAllOf(fsmFolder, $"{name}_OrbitPass", breakFar, rollOrbit, targetSlow);
+        AllOfCondition waitForSlot = CreateAllOf(fsmFolder, $"{name}_WaitForSlot", breakFar, slotTaken);
+
+        // Reacoes: jogador na cauda do inimigo (e a apontar-lhe) e dano recente.
+        TargetAngleCondition behindMe = EditorAssetUtility.LoadOrCreateAsset<TargetAngleCondition>(fsmFolder, $"{name}_PlayerBehindMe");
+        EditorAssetUtility.SetEnum(behindMe, "_mode", (int)ComparisonMode.Above);
+        EditorAssetUtility.SetFloat(behindMe, "_angle", settings.TailAngle);
+        TargetDistanceCondition tailNear = CreateDistanceCondition(fsmFolder, $"{name}_TailNear",
+            ComparisonMode.Below, settings.TailDistance);
+        AllOfCondition tail = CreateAllOf(fsmFolder, $"{name}_PlayerOnTail", behindMe, tailNear, aimedAt);
+
+        RandomChanceCondition hitChance = EditorAssetUtility.LoadOrCreateAsset<RandomChanceCondition>(fsmFolder, $"{name}_HitReactChance");
+        EditorAssetUtility.SetFloat(hitChance, "_chancePerSecond", settings.HitReactChance);
+        AllOfCondition hitReact = CreateAllOf(fsmFolder, $"{name}_HitReact", damaged, hitChance);
+
         // Transicoes (a primeira que for verdadeira ganha, por isso a fuga vem sempre primeiro)
-        SetTransitions(patrol, (damaged, attack), (detect, attack));
-        SetTransitions(attack, (lowHealth, fleeState), (aimedAt, evadeState), (close, orbitState), (lose, patrol));
-        SetTransitions(orbitState, (lowHealth, fleeState), (aimedAt, evadeState), (orbitBreak, attack), (timeUp, attack));
-        SetTransitions(evadeState, (lowHealth, fleeState), (timeUp, attack));
+        AIState afterBreakAway = settings.UseFlank ? flankState : telegraph;
+
+        System.Collections.Generic.List<(StateCondition condition, AIState next)> breakAwayTransitions =
+            new System.Collections.Generic.List<(StateCondition, AIState)>
+            {
+                (lowHealth, fleeState),
+                (orbitPass, orbitState),
+                (joustPass, telegraph)
+            };
+
+        if (settings.UseFlank)
+            breakAwayTransitions.Add((flankPass, flankState));
+
+        breakAwayTransitions.Add((waitForSlot, orbitState));
+        breakAwayTransitions.Add((breakFar, afterBreakAway));
+        breakAwayTransitions.Add((timeUp, afterBreakAway));
+
+        SetTransitions(patrol, (damagedAndSlot, telegraph), (detectAndSlot, telegraph), (damaged, orbitState), (detect, orbitState));
+        SetTransitions(telegraph, (lowHealth, fleeState), (timeUp, attack));
+        SetTransitions(attack, (lowHealth, fleeState), (tail, evadeState), (hitReact, evadeState), (aimedAt, evadeState),
+            (close, breakAway), (timeUp, breakAway), (lose, patrol));
+        SetTransitions(breakAway, breakAwayTransitions.ToArray());
+        SetTransitions(flankState, (lowHealth, fleeState), (tail, evadeState), (flankReady, telegraph),
+            (timeUpAndSlot, telegraph), (timeUp, orbitState));
+        SetTransitions(orbitState, (lowHealth, fleeState), (tail, evadeState), (aimedAt, evadeState),
+            (orbitBreakAndSlot, telegraph), (timeUpAndSlot, telegraph));
+        SetTransitions(evadeState, (lowHealth, fleeState), (timeUpAndSlot, attack), (timeUp, orbitState));
         SetTransitions(fleeState, (timeUp, patrol));
 
         return patrol;
     }
 
+    // A lista de comportamentos do BehaviourProfile (aceita o nome antigo, sem underscore).
+    private static SerializedProperty FindEntries(SerializedObject serialized)
+    {
+        SerializedProperty array = serialized.FindProperty("_entries") ?? serialized.FindProperty("entries");
+
+        if (array == null || !array.isArray)
+        {
+            System.Text.StringBuilder names = new System.Text.StringBuilder();
+            SerializedProperty iterator = serialized.GetIterator();
+
+            for (bool enter = true; iterator.NextVisible(enter); enter = false)
+                names.Append(iterator.propertyPath).Append(", ");
+
+            Debug.LogError("Ship Creator: o BehaviourProfile nao tem a lista '_entries'. Campos que o Unity ve neste asset: " +
+                           names + "Substitui BehaviourProfile.cs e BehaviourEntry.cs pelas versoes novas e verifica a Console por erros de compilacao.",
+                serialized.targetObject);
+        }
+
+        return array;
+    }
+
+    private static void WriteEntry(SerializedProperty element, SteeringBehaviour behaviour, float weight)
+    {
+        SerializedProperty behaviourProperty = element.FindPropertyRelative("_behaviour") ?? element.FindPropertyRelative("behaviour");
+        SerializedProperty weightProperty = element.FindPropertyRelative("_weight") ?? element.FindPropertyRelative("weight");
+
+        if (behaviourProperty == null || weightProperty == null)
+        {
+            Debug.LogError("Ship Creator: os campos '_behaviour'/'_weight' nao existem em BehaviourEntry. Substitui BehaviourEntry.cs pela versao nova.");
+            return;
+        }
+
+        behaviourProperty.objectReferenceValue = behaviour;
+        weightProperty.floatValue = weight;
+    }
+
     private static void AddProfileEntry(BehaviourProfile profile, SteeringBehaviour behaviour, float weight)
     {
         SerializedObject serialized = new SerializedObject(profile);
-        SerializedProperty array = serialized.FindProperty("_entries");
+        SerializedProperty array = FindEntries(serialized);
+
+        if (array == null)
+            return;
+
         int index = array.arraySize;
         array.arraySize = index + 1;
 
-        SerializedProperty element = array.GetArrayElementAtIndex(index);
-        element.FindPropertyRelative("_behaviour").objectReferenceValue = behaviour;
-        element.FindPropertyRelative("_weight").floatValue = weight;
+        WriteEntry(array.GetArrayElementAtIndex(index), behaviour, weight);
         serialized.ApplyModifiedProperties();
     }
 
@@ -685,6 +858,35 @@ public static class EnemyDataFactory
         return condition;
     }
 
+    private static EntryRollCondition CreateEntryRoll(string folder, string assetName, float from, float to)
+    {
+        EntryRollCondition roll = EditorAssetUtility.LoadOrCreateAsset<EntryRollCondition>(folder, assetName);
+        EditorAssetUtility.SetFloat(roll, "_from", from);
+        EditorAssetUtility.SetFloat(roll, "_to", to);
+        return roll;
+    }
+
+    private static void SetConditionReference(StateCondition owner, string field, StateCondition value)
+    {
+        SerializedObject serialized = new SerializedObject(owner);
+        serialized.FindProperty(field).objectReferenceValue = value;
+        serialized.ApplyModifiedProperties();
+    }
+
+    private static AllOfCondition CreateAllOf(string folder, string assetName, params StateCondition[] conditions)
+    {
+        AllOfCondition all = EditorAssetUtility.LoadOrCreateAsset<AllOfCondition>(folder, assetName);
+        SerializedObject serialized = new SerializedObject(all);
+        SerializedProperty array = serialized.FindProperty("_conditions");
+        array.arraySize = conditions.Length;
+
+        for (int i = 0; i < conditions.Length; i++)
+            array.GetArrayElementAtIndex(i).objectReferenceValue = conditions[i];
+
+        serialized.ApplyModifiedProperties();
+        return all;
+    }
+
     private static void SetTransitions(AIState state, params (StateCondition condition, AIState next)[] transitions)
     {
         SerializedObject serialized = new SerializedObject(state);
@@ -708,15 +910,15 @@ public static class EnemyDataFactory
         EditorAssetUtility.SetFloat(profile, "_separationRadius", settings.SeparationRadius);
 
         SerializedObject serialized = new SerializedObject(profile);
-        SerializedProperty array = serialized.FindProperty("_entries");
+        SerializedProperty array = FindEntries(serialized);
+
+        if (array == null)
+            return;
+
         array.arraySize = entries.Length;
 
         for (int i = 0; i < entries.Length; i++)
-        {
-            SerializedProperty element = array.GetArrayElementAtIndex(i);
-            element.FindPropertyRelative("_behaviour").objectReferenceValue = entries[i].behaviour;
-            element.FindPropertyRelative("_weight").floatValue = entries[i].weight;
-        }
+            WriteEntry(array.GetArrayElementAtIndex(i), entries[i].behaviour, entries[i].weight);
 
         serialized.ApplyModifiedProperties();
     }
@@ -781,8 +983,8 @@ public class EnemyDataSettings
 
     [Header("FSM: fuga e duracoes")]
     [SerializeField, Range(0f, 1f)] private float _fleeHealthFraction = 0.25f;
-    [SerializeField] private float _orbitMinDuration = 3f;
-    [SerializeField] private float _orbitMaxDuration = 6f;
+    [SerializeField] private float _orbitMinDuration = 2.5f;
+    [SerializeField] private float _orbitMaxDuration = 4.5f;
     [SerializeField] private float _fleeMinDuration = 4f;
     [SerializeField] private float _fleeMaxDuration = 7f;
 
@@ -796,6 +998,55 @@ public class EnemyDataSettings
     [SerializeField] private float _evadeMinDuration = 0.8f;
     [SerializeField] private float _evadeMaxDuration = 1.6f;
     [SerializeField, Min(0f)] private float _evadeCommitTime = 0.4f;
+
+    [Header("FSM: passagem de ataque (atacar, afastar, flanquear)")]
+    [SerializeField] private float _attackMinDuration = 4f;
+    [SerializeField] private float _attackMaxDuration = 7f;
+    [Tooltip("Depois de atacar, o inimigo afasta-se do alvo (sem disparar) para ganhar distancia.")]
+    [SerializeField] private float _breakAwayWeight = 3f;
+    [SerializeField] private float _breakAwayDistance = 110f;
+    [SerializeField] private float _breakAwayMinDuration = 1.5f;
+    [SerializeField] private float _breakAwayMaxDuration = 3f;
+    [Tooltip("Depois de se afastar, tenta chegar atras do alvo antes de voltar a atacar.")]
+    [SerializeField] private bool _useFlank = true;
+    [SerializeField] private float _flankWeight = 2.5f;
+    [SerializeField] private float _flankBehindDistance = 60f;
+    [SerializeField] private float _flankSideOffset = 40f;
+    [Tooltip("Angulo a partir do qual o inimigo conta como estando atras do alvo (180 = mesmo atras).")]
+    [SerializeField, Range(0f, 180f)] private float _flankRearAngle = 110f;
+    [SerializeField] private float _flankEngageRange = 150f;
+    [SerializeField] private float _flankMinDuration = 3f;
+    [SerializeField] private float _flankMaxDuration = 6f;
+
+    [Header("FSM: tipo de passagem (pesos, escolhido ao acaso depois de se afastar)")]
+    [Tooltip("De frente: aproxima-se, dispara uma rajada e cruza-se contigo.")]
+    [SerializeField, Min(0f)] private float _passJoustWeight = 2f;
+    [Tooltip("Por tras (so conta se 'Use Flank' estiver ligado).")]
+    [SerializeField, Min(0f)] private float _passFlankWeight = 1.5f;
+    [Tooltip("Orbitar o jogador. So acontece se o jogador estiver lento ou parado.")]
+    [SerializeField, Min(0f)] private float _passOrbitWeight = 1f;
+    [Tooltip("Velocidade (m/s) abaixo da qual o jogador conta como parado para o inimigo orbitar.")]
+    [SerializeField, Min(0f)] private float _orbitTargetMaxSpeed = 8f;
+
+    [Header("FSM: aviso antes de atacar")]
+    [SerializeField, Min(0.1f)] private float _telegraphMinDuration = 0.5f;
+    [SerializeField, Min(0.1f)] private float _telegraphMaxDuration = 0.8f;
+    [Tooltip("Durante o aviso o inimigo abranda e vira-se para o jogador.")]
+    [SerializeField, Range(0f, 1f)] private float _telegraphThrottleMax = 0.4f;
+
+    [Header("FSM: velocidade por estado (0 a 1)")]
+    [SerializeField, Range(0f, 1f)] private float _attackThrottleMin = 0.7f;
+    [SerializeField, Range(0f, 1f)] private float _breakAwayThrottleMin = 1f;
+    [SerializeField, Range(0f, 1f)] private float _flankThrottleMin = 0.6f;
+    [SerializeField, Range(0f, 1f)] private float _orbitThrottleMax = 0.5f;
+
+    [Header("FSM: reacoes")]
+    [Tooltip("Distancia a que o jogador, estando na cauda do inimigo e a apontar-lhe, o faz esquivar.")]
+    [SerializeField, Min(0f)] private float _tailDistance = 80f;
+    [Tooltip("Angulo (inimigo -> jogador) acima do qual o jogador conta como estando atras do inimigo.")]
+    [SerializeField, Range(0f, 180f)] private float _tailAngle = 120f;
+    [Tooltip("Probabilidade por segundo de esquivar depois de levar dano.")]
+    [SerializeField, Min(0f)] private float _hitReactChance = 3f;
     [SerializeField, Range(1f, 90f)] private float _aimedAtAngle = 15f;
     [SerializeField] private float _aimedAtMaxDistance = 250f;
     [SerializeField, Min(0f)] private float _reactionChancePerSecond = 0.4f;
@@ -865,6 +1116,34 @@ public class EnemyDataSettings
     public float EvadeMinDuration => _evadeMinDuration;
     public float EvadeMaxDuration => _evadeMaxDuration;
     public float EvadeCommitTime => _evadeCommitTime;
+    public float AttackMinDuration => _attackMinDuration;
+    public float AttackMaxDuration => _attackMaxDuration;
+    public float BreakAwayWeight => _breakAwayWeight;
+    public float BreakAwayDistance => _breakAwayDistance;
+    public float BreakAwayMinDuration => _breakAwayMinDuration;
+    public float BreakAwayMaxDuration => _breakAwayMaxDuration;
+    public bool UseFlank => _useFlank;
+    public float FlankWeight => _flankWeight;
+    public float FlankBehindDistance => _flankBehindDistance;
+    public float FlankSideOffset => _flankSideOffset;
+    public float FlankRearAngle => _flankRearAngle;
+    public float FlankEngageRange => _flankEngageRange;
+    public float FlankMinDuration => _flankMinDuration;
+    public float FlankMaxDuration => _flankMaxDuration;
+    public float PassJoustWeight => _passJoustWeight;
+    public float PassFlankWeight => _passFlankWeight;
+    public float PassOrbitWeight => _passOrbitWeight;
+    public float OrbitTargetMaxSpeed => _orbitTargetMaxSpeed;
+    public float TelegraphMinDuration => _telegraphMinDuration;
+    public float TelegraphMaxDuration => _telegraphMaxDuration;
+    public float TelegraphThrottleMax => _telegraphThrottleMax;
+    public float AttackThrottleMin => _attackThrottleMin;
+    public float BreakAwayThrottleMin => _breakAwayThrottleMin;
+    public float FlankThrottleMin => _flankThrottleMin;
+    public float OrbitThrottleMax => _orbitThrottleMax;
+    public float TailDistance => _tailDistance;
+    public float TailAngle => _tailAngle;
+    public float HitReactChance => _hitReactChance;
     public float AimedAtAngle => _aimedAtAngle;
     public float AimedAtMaxDistance => _aimedAtMaxDistance;
     public float ReactionChancePerSecond => _reactionChancePerSecond;

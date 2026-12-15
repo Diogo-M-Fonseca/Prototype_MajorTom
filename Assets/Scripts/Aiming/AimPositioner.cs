@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 
 [DefaultExecutionOrder(10000)]
@@ -16,6 +17,11 @@ public class AimPositioner : MonoBehaviour
 
     [SerializeField]
     private Camera _aimCamera;
+
+    [Header("Visual")]
+    [Tooltip("Aspeto da mira (sprite, tamanho, cor). Vazio = a mira fica como está no Canvas.")]
+    [SerializeField]
+    private AimStyle _style;
 
     [Header("Settings")]
     [SerializeField]
@@ -108,6 +114,15 @@ public class AimPositioner : MonoBehaviour
             Debug.LogError("AimPositioner: não há câmara (Aim Camera vazio e sem Camera.main).", this);
         }
 
+        // Sem referencia atribuida, procura a nave do jogador na cena.
+        if (_shipTransform == null && _aimOrigin == null)
+        {
+            SpaceshipController found = FindFirstObjectByType<SpaceshipController>();
+
+            if (found != null)
+                _shipTransform = found.transform;
+        }
+
         Transform shipRoot = _shipTransform != null ? _shipTransform : _aimOrigin;
         if (shipRoot != null)
             _ship = shipRoot.GetComponentInParent<SpaceshipController>();
@@ -129,6 +144,8 @@ public class AimPositioner : MonoBehaviour
             return;
         }
 
+        ApplyStyle();
+
         _aimParentRect = _aimRect.parent as RectTransform;
         _baseScale = _aimRect.localScale;
 
@@ -142,6 +159,22 @@ public class AimPositioner : MonoBehaviour
     private void LateUpdate()
     {
         UpdateAimPosition();
+    }
+
+    private void ApplyStyle()
+    {
+        if (_style == null || _aimRect == null)
+            return;
+
+        _aimRect.sizeDelta = _style.CrosshairSize;
+
+        if (_aimRect.TryGetComponent(out Image image))
+        {
+            if (_style.CrosshairSprite != null)
+                image.sprite = _style.CrosshairSprite;
+
+            image.color = _style.CrosshairColor;
+        }
     }
 
     private static Vector3 AimPoint(Transform muzzle, float distance) =>

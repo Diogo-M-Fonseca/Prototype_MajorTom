@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3968910652083876026}
+  - component: {fileID: 6834136821576448876}
   m_Layer: 7
   m_Name: FiringPoint
   m_TagString: Untagged
@@ -31,6 +32,57 @@ Transform:
   m_Children: []
   m_Father: {fileID: 6500385278274784592}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6834136821576448876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4999893978495973095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc2b9627981dbc14da8259f80a4fd6a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponMount
+  _weapon: {fileID: 11400000, guid: 0d244575b28cee046b6b43adaf2859ed, type: 2}
+  _firingPoint: {fileID: 0}
+  _laserBeam: {fileID: 0}
+  _aimTransform: {fileID: 0}
+  _aimCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.3
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _aimDuration: 0.1
+  _aimScaleAmount: 0.3
 --- !u!1 &5446110276852740870
 GameObject:
   m_ObjectHideFlags: 0
@@ -46,9 +98,10 @@ GameObject:
   - component: {fileID: 6610450649291765814}
   - component: {fileID: 9072559946352936213}
   - component: {fileID: 6200783554302476725}
-  - component: {fileID: 2861314368763327180}
   - component: {fileID: 1635632770718404892}
   - component: {fileID: 2250159113281988105}
+  - component: {fileID: 1326389811638357257}
+  - component: {fileID: 5077383509332182590}
   m_Layer: 7
   m_Name: BasicEnemy
   m_TagString: Untagged
@@ -128,6 +181,9 @@ MonoBehaviour:
   _behaviour: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
   _target: {fileID: 0}
   _flock: {fileID: 0}
+  _slowNearTarget: 1
+  _slowRadius: 40
+  _minThrottleNearTarget: 0.5
 --- !u!114 &6610450649291765814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,10 +196,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a62203c10b1892a4da1e5cb7b3e08858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  stats: {fileID: 11400000, guid: 0a9887382133c5149b847430332084cc, type: 2}
-  scoreValue: 10
-  scoreManager: {fileID: 0}
-  deathClip: {fileID: 0}
+  _stats: {fileID: 0}
+  _scoreValue: 10
+  _scoreManager: {fileID: 0}
+  _deathClip: {fileID: 0}
 --- !u!135 &9072559946352936213
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -180,65 +236,8 @@ MonoBehaviour:
   _initialState: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
   _health: {fileID: 6610450649291765814}
   _maxTimeAwayFromInitial: 15
---- !u!114 &2861314368763327180
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5446110276852740870}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cbd08891fa15a4547b236782e657b03e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GunController
-  gunData: {fileID: 11400000, guid: c3eb4862faea78447ba64fba81670c9b, type: 2}
-  projectilePool: {fileID: 0}
-  firingPoint: {fileID: 3968910652083876026}
-  shipTransform: {fileID: 0}
-  scaleSpeedWithBoost: 1
-  shipBoost: {fileID: 0}
-  audioSource: {fileID: 0}
-  shootClip: {fileID: 0}
-  reloadClip: {fileID: 0}
-  fireAction: {fileID: 0}
-  reloadAction: {fileID: 0}
-  aimTransform: {fileID: 0}
-  aimCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 0.3
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  aimDuration: 0.1
-  aimScaleAmount: 0.3
+  _combatRange: 300
+  _debugLabel: 0
 --- !u!114 &1635632770718404892
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -251,10 +250,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83d52d3a342053a4d81fb6f6caaae23c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AIGunTrigger
-  _gun: {fileID: 2861314368763327180}
+  _weapons: {fileID: 5077383509332182590}
   _agent: {fileID: 7904535642354195017}
   _coneAngle: 10
   _rangeFraction: 0.9
+  _burstDuration: 1.5
+  _burstPause: 1
+  _reactionDelay: 0.35
+  _debug: 0
 --- !u!114 &2250159113281988105
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,6 +270,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 110d5b10da7facb458b4baab529cea78, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RadarTarget
+--- !u!114 &1326389811638357257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5446110276852740870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7287d572836483b46910f16c66ed72e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AttackTelegraph
+  _warningClip: {fileID: 0}
+  _volume: 1
+  _useGlow: 0
+  _glowColor: {r: 1, g: 0.35, b: 0.1, a: 1}
+  _glowIntensity: 6
+  _glowRange: 10
+  _glowDuration: 0.6
+--- !u!114 &5077383509332182590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5446110276852740870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 015b0599f303b1b4ea0056824e24637f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSystem
+  _projectilePool: {fileID: 0}
+  _audioSource: {fileID: 0}
+  _modifiers: []
 --- !u!1001 &2588411227073149180
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -230,12 +230,13 @@ public class ShipCreatorWindow : EditorWindow
 
     // ---- Inimigo: radar / lock de alvo
     [SerializeField] private bool _enemyRadarTarget = true;
+    [SerializeField] private AudioClip _enemyTelegraphClip;
+    [SerializeField] private bool _enemyTelegraphGlow;
 
     // ---- Sistemas: mira, lock de alvo, radar
     [FolderPopup]
     [SerializeField] private string _hudFolder = "Assets/UI";
-    [SerializeField] private Sprite _crosshairSprite;
-    [SerializeField] private Vector2 _crosshairSize = new Vector2(32f, 32f);
+    [SerializeField] private AimStyle _aimStyle;
     [SerializeField, Min(1f)] private float _aimDistance = 100f;
     [SerializeField, Range(0.02f, 1f)] private float _lockSelectionRadius = 0.25f;
     [SerializeField, Range(0f, 1f)] private float _lockCameraFocusBlend = 0.5f;
@@ -359,64 +360,81 @@ public class ShipCreatorWindow : EditorWindow
 
     // =============================================================== Inimigo
 
+    private bool _enemyAdvanced;
+
     private void DrawEnemyTab()
     {
-        EditorGUILayout.LabelField("Atualizar a IA de um inimigo que ja existe", EditorStyles.boldLabel);
-        Prop("_existingEnemy", "Inimigo (arrasta o prefab ou um da cena)");
-        EditorGUILayout.HelpBox(
-            "Arrasta o prefab ou escolhe um inimigo da cena. O tool usa o nome dele, refaz so a FSM (estados, perfis, " +
-            "condicoes) com os valores dos Parametros e liga-a ao inimigo. Stats, movimento e arma ficam como estao. " +
-            "Os pesos e duracoes da FSM sao reescritos com os valores dos Parametros.",
+        bool existing = _existingEnemy != null;
+
+        EditorGUILayout.LabelField("Inimigo", EditorStyles.boldLabel);
+        Prop("_settings", "Parametros (nome, pasta dos dados, valores)");
+        Prop("_existingEnemy", "Prefab existente (opcional)");
+
+        EditorGUILayout.HelpBox(existing
+                ? "Vai preparar este prefab para o sistema novo: refaz a FSM, liga o aviso de ataque, o WeaponSystem, o " +
+                  "WeaponMount e o AIGunTrigger. Stats e movimento do prefab nao sao tocados."
+                : "Vai criar os dados (stats, movimento, FSM, arma) e o prefab do inimigo. Se o prefab ja existir com o " +
+                  "mesmo nome, e atualizado. Para aproveitar um prefab antigo, arrasta-o para 'Prefab existente'.",
             MessageType.None);
 
-        using (new EditorGUI.DisabledScope(_existingEnemy == null))
+        if (!existing)
         {
-            if (GUILayout.Button("Aplicar IA nova ao inimigo", GUILayout.Height(28)))
+            Prop("_enemyModel", "Modelo");
+            Prop("_enemyCollider", "Collider");
+            _enemyLayer = EditorGUILayout.LayerField("Layer", _enemyLayer);
+            Prop("_enemyPrefabFolder", "Pasta do prefab");
+            Prop("_enemyRadarTarget", "Radar / lock de alvo (RadarTarget)");
+        }
+
+        Prop("_enemyTelegraphClip", "Som de aviso antes de atacar");
+        Prop("_enemyTelegraphGlow", "Brilho no aviso (opcional)");
+
+        EditorGUILayout.Space();
+
+        if (GUILayout.Button(existing ? "Preparar inimigo existente" : "Criar inimigo (dados + prefab)", GUILayout.Height(36)))
+        {
+            if (existing)
             {
                 UpgradeEnemyAi();
-                GUIUtility.ExitGUI();
             }
+            else
+            {
+                CreateEnemyData();
+
+                if (ValidateEnemyPrefab() == null)
+                    BuildEnemyPrefab();
+                else
+                    Debug.LogWarning($"Ship Creator: {ValidateEnemyPrefab()}");
+            }
+
+            GUIUtility.ExitGUI();
         }
 
         EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Ou criar um inimigo de raiz", EditorStyles.miniBoldLabel);
-        EditorGUILayout.LabelField("1. Dados do inimigo", EditorStyles.boldLabel);
+        _enemyAdvanced = EditorGUILayout.Foldout(_enemyAdvanced, "Avancado (passos separados e dados criados)", true);
 
-        Prop("_settings", "Parametros");
+        if (!_enemyAdvanced)
+            return;
 
-        if (GUILayout.Button("Criar / atualizar dados", GUILayout.Height(28)))
+        EditorGUI.indentLevel++;
+
+        if (GUILayout.Button("So criar / atualizar dados"))
         {
             CreateEnemyData();
             GUIUtility.ExitGUI();
         }
 
-        EditorGUILayout.HelpBox(
-            "Se um asset com o mesmo nome ja existir, e reaproveitado e os valores sao atualizados. " +
-            "Separation, Alignment, Cohesion, Flee e StateTimeUp ficam em <pasta>/Shared e sao partilhados. " +
-            "Os estados, perfis por estado e condicoes da FSM ficam em <pasta>/<nome>/FSM.",
-            MessageType.None);
-
-        EditorGUILayout.Space();
-        EditorGUILayout.LabelField("Dados criados (podes trocar por outros)", EditorStyles.boldLabel);
         Prop("_enemyStats", "Stats");
         Prop("_enemyMovement", "Movement Profile");
         Prop("_flockProfile", "Behaviour (Flock)");
         Prop("_soloProfile", "Behaviour (Solo)");
         Prop("_initialState", "Estado inicial (FSM)");
-        Prop("_enemyWeapon", "Arma (opcional)");
-
-        EditorGUILayout.Space();
-        EditorGUILayout.LabelField("2. Prefab do inimigo", EditorStyles.boldLabel);
-        Prop("_enemyModel", "Modelo");
-        Prop("_enemyCollider", "Collider");
-        _enemyLayer = EditorGUILayout.LayerField("Layer", _enemyLayer);
+        Prop("_enemyWeapon", "Arma");
         Prop("_useFsm", "Usar FSM (igual em bando e a solo)");
 
         if (!_useFsm)
             Prop("_profileChoice", "Perfil a usar");
 
-        Prop("_enemyRadarTarget", "Radar / lock de alvo (RadarTarget)");
-        Prop("_enemyPrefabFolder", "Pasta do prefab");
         Prop("_replaceModel", "Substituir modelo (se o prefab ja existir)");
         Prop("_rebuildCollider", "Refazer collider (se o prefab ja existir)");
 
@@ -428,23 +446,14 @@ public class ShipCreatorWindow : EditorWindow
 
         using (new EditorGUI.DisabledScope(error != null))
         {
-            if (GUILayout.Button("Criar / atualizar prefab", GUILayout.Height(28)))
+            if (GUILayout.Button("So criar / atualizar prefab"))
             {
                 BuildEnemyPrefab();
                 GUIUtility.ExitGUI();
             }
         }
 
-        EditorGUILayout.Space();
-        if (GUILayout.Button("Fazer tudo (dados + prefab)", GUILayout.Height(32)))
-        {
-            CreateEnemyData();
-
-            if (ValidateEnemyPrefab() == null)
-                BuildEnemyPrefab();
-
-            GUIUtility.ExitGUI();
-        }
+        EditorGUI.indentLevel--;
     }
 
     private void UpgradeEnemyAi()
@@ -523,11 +532,16 @@ public class ShipCreatorWindow : EditorWindow
             EnemyHealth health = root.GetComponent<EnemyHealth>();
             AIFSM fsm = GetOrAdd<AIFSM>(root);
             EditorAssetUtility.SetObject(fsm, "_initialState", initialState);
+            SetupTelegraph(root);
 
             if (health != null)
                 EditorAssetUtility.SetObject(fsm, "_health", health);
 
             EditorAssetUtility.SetObject(agent, "_behaviour", initialState.Profile);
+
+            // Sem arma escolhida e sem WeaponSystem no prefab: cria a arma a partir dos Parametros.
+            if (_enemyWeapon == null && root.GetComponent<WeaponSystem>() == null && _settings.CreateGun)
+                _enemyWeapon = EnemyDataFactory.CreateWeapon(_settings);
 
             // Migra o inimigo existente: com uma arma escolhida, cria o WeaponSystem e o WeaponMount que faltarem.
             if (_enemyWeapon != null)
@@ -686,6 +700,7 @@ public class ShipCreatorWindow : EditorWindow
                 AIFSM fsm = GetOrAdd<AIFSM>(root);
                 EditorAssetUtility.SetObject(fsm, "_initialState", _initialState);
                 EditorAssetUtility.SetObject(fsm, "_health", health);
+                SetupTelegraph(root);
             }
             else
             {
@@ -922,6 +937,7 @@ public class ShipCreatorWindow : EditorWindow
                 // Uma WeaponMount por arma (no ponto de disparo) e um WeaponSystem na raiz com os servicos partilhados.
                 WeaponSystem weapons = GetOrAdd<WeaponSystem>(root);
                 PlayerWeaponInput weaponInput = GetOrAdd<PlayerWeaponInput>(root);
+                GetOrAdd<AttackSlots>(root); // limita quantos inimigos atacam ao mesmo tempo (ver AttackSlots)
                 EditorAssetUtility.SetObject(weaponInput, "_weapons", weapons);
 
                 // Os tiros usam o filho "Audio Source shots" (criado se faltar). O AudioSource da raiz e o do motor.
@@ -1031,6 +1047,17 @@ public class ShipCreatorWindow : EditorWindow
             Position = position;
             Rotation = rotation;
         }
+    }
+
+    // Aviso antes de atacar: som para todos os inimigos, brilho opcional.
+    private void SetupTelegraph(GameObject root)
+    {
+        AttackTelegraph telegraph = GetOrAdd<AttackTelegraph>(root);
+
+        if (_enemyTelegraphClip != null)
+            EditorAssetUtility.SetObject(telegraph, "_warningClip", _enemyTelegraphClip);
+
+        EditorAssetUtility.SetBool(telegraph, "_useGlow", _enemyTelegraphGlow);
     }
 
     // Montagem de uma arma: objeto vazio com o WeaponMount. O modelo e criado em runtime pelo WeaponData.Visual.
@@ -2094,8 +2121,19 @@ public class ShipCreatorWindow : EditorWindow
         // ---- Mira + lock de alvo
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Mira e lock de alvo", EditorStyles.boldLabel);
-        Prop("_crosshairSprite", "Sprite da mira (vazio = circulo)");
-        Prop("_crosshairSize", "Tamanho da mira");
+        Prop("_aimStyle", "Estilo da mira (sprites, tamanhos, cores)");
+
+        if (_aimStyle == null && GUILayout.Button("Criar estilo de mira"))
+        {
+            _aimStyle = EditorAssetUtility.LoadOrCreateAsset<AimStyle>(_hudFolder.TrimEnd('/'), "AimStyle");
+            _so.Update();
+            GUIUtility.ExitGUI();
+        }
+
+        EditorGUILayout.HelpBox(
+            "Para trocar o visual edita o asset do estilo (sprites, tamanhos, cores): vale para a mira e para o lock. " +
+            "Sprite vazio = fica o que ja esta no Canvas. Sem estilo, o tool cria um com os valores por defeito.",
+            MessageType.None);
         Prop("_aimDistance", "Distancia da mira");
         Prop("_lockSelectionRadius", "Raio de selecao (fracao do ecra)");
         Prop("_lockCameraFocusBlend", "Foco da camara no alvo");
@@ -2193,10 +2231,19 @@ public class ShipCreatorWindow : EditorWindow
 
         Canvas canvas = GetOrCreateHudCanvas();
 
+        if (_aimStyle == null)
+        {
+            _aimStyle = EditorAssetUtility.LoadOrCreateAsset<AimStyle>(_hudFolder.TrimEnd('/'), "AimStyle");
+            _so.Update();
+        }
+
+        if (player.GetComponentInChildren<WeaponMount>(true) == null)
+            Debug.LogWarning("Ship Creator: o jogador nao tem WeaponMount; a mira vai usar a nave como origem.");
+
         RectTransform crosshair = GetOrCreateUiImage(canvas.transform, "Crosshair",
-            _crosshairSprite != null ? _crosshairSprite : BuiltinCircle(),
-            new Vector2(0.5f, 0.5f), Vector2.zero, _crosshairSize);
-        crosshair.GetComponent<Image>().color = new Color(1f, 1f, 1f, 0.85f);
+            _aimStyle.CrosshairSprite != null ? _aimStyle.CrosshairSprite : BuiltinCircle(),
+            new Vector2(0.5f, 0.5f), Vector2.zero, _aimStyle.CrosshairSize);
+        crosshair.GetComponent<Image>().color = _aimStyle.CrosshairColor;
 
         // A mira projeta-se a partir do ponto de disparo (e para onde as balas vao). Sem ele, usa a nave,
         // com distancia negativa se a nave voar para -Z (invertForward).
@@ -2212,6 +2259,7 @@ public class ShipCreatorWindow : EditorWindow
         EditorAssetUtility.SetObject(positioner, "_aimRect", crosshair);
         EditorAssetUtility.SetObject(positioner, "_aimCamera", camera);
         EditorAssetUtility.SetFloat(positioner, "_aimDistance", distance);
+        EditorAssetUtility.SetObject(positioner, "_style", _aimStyle);
 
         // O TargetLockSystem nao cria a propria UI (so a liga) e o Awake nao corre em edicao:
         // por isso a UI e o AimAssist sao criados e ligados aqui.
@@ -2226,6 +2274,7 @@ public class ShipCreatorWindow : EditorWindow
         EditorAssetUtility.SetFloat(lockSystem, "_selectionRadius", _lockSelectionRadius);
         EditorAssetUtility.SetFloat(lockSystem, "_cameraFocusBlend", _lockCameraFocusBlend);
         EditorAssetUtility.SetFloat(lockSystem, "_aimDistance", Mathf.Abs(_aimDistance));
+        EditorAssetUtility.SetObject(lockSystem, "_style", _aimStyle);
         LinkTargetLockUi(canvas, lockSystem);
 
         AimAssist assist = lockSystem.GetComponent<AimAssist>();

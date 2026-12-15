@@ -19,5 +19,10 @@ MonoBehaviour:
   _transitions:
   - _condition: {fileID: 11400000, guid: 73c3b99b5d4164c43bfb40cf97368bc7, type: 2}
     _next: {fileID: 11400000, guid: 05c5921cb3139a14a95189538ac31638, type: 2}
-  - _condition: {fileID: 11400000, guid: cc9113e5b2e04b24b8dc675386189009, type: 2}
+  - _condition: {fileID: 11400000, guid: c9dca3a00d61fd14db850ee6d0983b9f, type: 2}
     _next: {fileID: 11400000, guid: e442e80996d795246b020fe8d3478f77, type: 2}
+  - _condition: {fileID: 11400000, guid: cc9113e5b2e04b24b8dc675386189009, type: 2}
+    _next: {fileID: 11400000, guid: aacb96821cc96e04492f94a9b20ff3b2, type: 2}
+  _allowFire: 1
+  _usesAttackSlot: 0
+  _isTelegraph: 0

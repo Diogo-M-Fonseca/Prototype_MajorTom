@@ -13,15 +13,24 @@ MonoBehaviour:
   m_Name: BasicEnemy_Attack
   m_EditorClassIdentifier: Assembly-CSharp::AIState
   _profile: {fileID: 11400000, guid: 46ae66a4ab52904459362a870baa9ad5, type: 2}
-  _minDuration: 3
-  _maxDuration: 6
+  _minDuration: 4
+  _maxDuration: 7
   _commitTime: 1
   _transitions:
   - _condition: {fileID: 11400000, guid: 73c3b99b5d4164c43bfb40cf97368bc7, type: 2}
     _next: {fileID: 11400000, guid: 05c5921cb3139a14a95189538ac31638, type: 2}
+  - _condition: {fileID: 11400000, guid: 1b7cc9a94c0e2d14888f5a4f040be509, type: 2}
+    _next: {fileID: 11400000, guid: b21bdb2918fabfe4694138d12e56d6c3, type: 2}
+  - _condition: {fileID: 11400000, guid: c644c459630787f4e8e5de5e755948cc, type: 2}
+    _next: {fileID: 11400000, guid: b21bdb2918fabfe4694138d12e56d6c3, type: 2}
   - _condition: {fileID: 11400000, guid: ef3f154a62d38b44f9a0a6ca41e98cda, type: 2}
     _next: {fileID: 11400000, guid: b21bdb2918fabfe4694138d12e56d6c3, type: 2}
   - _condition: {fileID: 11400000, guid: 3ed85a3e5b8fe6e45a96ac688bdef5ba, type: 2}
-    _next: {fileID: 11400000, guid: aacb96821cc96e04492f94a9b20ff3b2, type: 2}
+    _next: {fileID: 11400000, guid: ce11b457cb54dbb4a98a1d5eb12c9bd0, type: 2}
+  - _condition: {fileID: 11400000, guid: cc9113e5b2e04b24b8dc675386189009, type: 2}
+    _next: {fileID: 11400000, guid: ce11b457cb54dbb4a98a1d5eb12c9bd0, type: 2}
   - _condition: {fileID: 11400000, guid: 5a87cb11783c980499208411c9d833ba, type: 2}
     _next: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
+  _allowFire: 1
+  _usesAttackSlot: 1
+  _isTelegraph: 0

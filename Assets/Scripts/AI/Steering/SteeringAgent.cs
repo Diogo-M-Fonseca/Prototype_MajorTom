@@ -77,6 +77,7 @@ public class SteeringAgent : MonoBehaviour
 
     public void Think(Neighbourhood neighbourhood, TargetInfo flockTarget, float dt)
     {
+        // Sem perfil de comportamento ou sem perfil de movimento: não há nada a decidir.
         if (_behaviour == null || _movement.Profile == null)
         {
             _desiredDirection = Vector3.zero;
@@ -92,7 +93,7 @@ public class SteeringAgent : MonoBehaviour
             target.Forward, Velocity, _weapons != null ? _weapons.PrimaryProjectileSpeed : 0f);
 
         Vector3 sum = transform.forward;
-        foreach (BehaviourProfile.Entry entry in _behaviour.Entries)
+        foreach (BehaviourEntry entry in _behaviour.Entries)
         {
             if (entry.Behaviour == null)
                 continue;
@@ -113,6 +114,9 @@ public class SteeringAgent : MonoBehaviour
             slow = Mathf.Max(slow, _minThrottleNearTarget);
             _throttle *= slow;
         }
+
+        // O perfil do estado tem a última palavra na velocidade.
+        _throttle = Mathf.Clamp(Mathf.Max(_throttle, 0f), _behaviour.ThrottleMin, _behaviour.ThrottleMax);
     }
 
     public void Act(float dt) => _movement.Steer(_desiredDirection, _throttle, dt);

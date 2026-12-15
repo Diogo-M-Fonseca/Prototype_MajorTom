@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36c46ab0f231d364a9c3dfcd63238656, type: 3}
+  m_Name: BasicEnemy_DamagedAndSlot
+  m_EditorClassIdentifier: Assembly-CSharp::AllOfCondition
+  _conditions:
+  - {fileID: 11400000, guid: 0a955bedad27dca47b14f7f3db359e51, type: 2}
+  - {fileID: 11400000, guid: f26994e305559ea41b49a0a5bbdbfce6, type: 2}

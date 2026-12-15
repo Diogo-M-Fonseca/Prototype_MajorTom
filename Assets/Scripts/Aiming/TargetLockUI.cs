@@ -11,7 +11,7 @@ public class TargetLockUI : MonoBehaviour
     [Header("Linha")]
     [Tooltip("Linha que liga a caixa do alvo à caixa de lead.")]
     [SerializeField] private RectTransform _line;
-    [Tooltip("Imagem da linha (recebe a cor do estado).")]
+    [Tooltip("Imagem da linha.")]
     [SerializeField] private Image _lineImage;
 
     [Header("Caixa do alvo")]
@@ -31,7 +31,7 @@ public class TargetLockUI : MonoBehaviour
     [Header("Posição prevista")]
     [Tooltip("Anel que mostra onde o alvo vai estar quando o projétil chegar.")]
     [SerializeField] private RectTransform _predictBox;
-    [Tooltip("Imagem do anel de posição prevista (recebe a cor do estado).")]
+    [Tooltip("Imagem do anel de posição prevista.")]
     [SerializeField] private Image _predictImage;
 
     public RectTransform Root => _root;
@@ -44,4 +44,31 @@ public class TargetLockUI : MonoBehaviour
     public Image LeadImage => _leadImage;
     public RectTransform PredictBox => _predictBox;
     public Image PredictImage => _predictImage;
+
+    /// <summary>
+    /// Aplica o estilo: sprites (se definidos), fonte e tamanho do texto de distância.
+    /// </summary>
+    public void ApplyStyle(AimStyle style)
+    {
+        if (style == null)
+            return;
+
+        SetSprite(_targetImage, style.TargetSprite);
+        SetSprite(_leadImage, style.LeadSprite);
+        SetSprite(_predictImage, style.PredictSprite);
+
+        if (_distanceLabel != null)
+        {
+            _distanceLabel.fontSize = style.LabelFontSize;
+
+            if (style.LabelFont != null)
+                _distanceLabel.font = style.LabelFont;
+        }
+    }
+
+    private static void SetSprite(Image image, Sprite sprite)
+    {
+        if (image != null && sprite != null)
+            image.sprite = sprite;
+    }
 }

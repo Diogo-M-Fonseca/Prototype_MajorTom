@@ -32,26 +32,13 @@ public class TargetLockSystem : MonoBehaviour
     private float _leadSmoothing = 0.05f;
 
     [Header("UI")]
+    [Tooltip("Aspeto do lock. Vazio = valores por defeito.")]
     [SerializeField]
-    private float _leadBoxSize = 44f;
+    private AimStyle _style;
 
-    [SerializeField]
-    private float _targetBoxSize = 70f;
-
-    [SerializeField]
-    private float _predictBoxSize = 26f;
-
+    [Tooltip("Tolerância para a mira contar como apontada ao ponto de lead (1 = metade da caixa de lead).")]
     [SerializeField]
     private float _aimedTolerance = 1f;
-
-    [SerializeField]
-    private Color _idleColor = new Color(1f, 0.85f, 0.2f, 1f);
-
-    [SerializeField]
-    private Color _aimedColor = new Color(0.2f, 1f, 0.3f, 1f);
-
-    [SerializeField]
-    private Color _unreachableColor = new Color(1f, 0.25f, 0.25f, 0.8f);
 
     private SpaceshipController _ship;
     private CameraFollow _cameraFollow;
@@ -368,7 +355,7 @@ public class TargetLockSystem : MonoBehaviour
 
         SetUIVisible(true);
         PlaceOnScreen(_targetBox, _cam.WorldToScreenPoint(targetPos), out bool targetOnScreen);
-        _targetBox.sizeDelta = Vector2.one * _targetBoxSize;
+        _targetBox.sizeDelta = Vector2.one * _style.TargetSize;
         _distanceLabel.text = Mathf.RoundToInt(distance) + " m";
 
         if (!isProjectile || !_target.ShowLead)
@@ -376,7 +363,7 @@ public class TargetLockSystem : MonoBehaviour
             _leadBox.gameObject.SetActive(false);
             _predictBox.gameObject.SetActive(false);
             _line.gameObject.SetActive(false);
-            _targetImg.color = _idleColor;
+            _targetImg.color = _style.IdleColor;
             return;
         }
 
@@ -416,11 +403,11 @@ public class TargetLockSystem : MonoBehaviour
         Vector3 aimScreen = _cam.WorldToScreenPoint(aimOrigin + aimOffset);
 
         PlaceOnScreen(_leadBox, leadScreen, out bool leadOnScreen);
-        _leadBox.sizeDelta = Vector2.one * _leadBoxSize;
+        _leadBox.sizeDelta = Vector2.one * _style.LeadSize;
         _leadBox.gameObject.SetActive(true);
 
         PlaceOnScreen(_predictBox, _cam.WorldToScreenPoint(_smoothedPredicted), out _);
-        _predictBox.sizeDelta = Vector2.one * _predictBoxSize;
+        _predictBox.sizeDelta = Vector2.one * _style.PredictSize;
         _predictBox.gameObject.SetActive(solved);
         _predictedWorld = _smoothedPredicted;
         _predictedValid = solved && !outOfRange;
@@ -434,13 +421,13 @@ public class TargetLockSystem : MonoBehaviour
             && !outOfRange
             && aimScreen.z > 0f
             && leadScreen.z > 0f
-            && Vector2.Distance(aimScreen, leadScreen) <= _leadBoxSize * 0.5f * _aimedTolerance;
+            && Vector2.Distance(aimScreen, leadScreen) <= _style.LeadSize * 0.5f * _aimedTolerance;
 
-        Color c = !solved || outOfRange ? _unreachableColor : (aimed ? _aimedColor : _idleColor);
+        Color c = !solved || outOfRange ? _style.UnreachableColor : (aimed ? _style.AimedColor : _style.IdleColor);
         _leadImg.color = c;
         _predictImg.color = c;
         _targetImg.color = c;
-        _lineImg.color = new Color(c.r, c.g, c.b, 0.45f);
+        _lineImg.color = new Color(c.r, c.g, c.b, _style.LineAlpha);
         _distanceLabel.color = c;
 
         bool showLine = targetOnScreen && leadOnScreen;
@@ -451,7 +438,7 @@ public class TargetLockSystem : MonoBehaviour
             Vector2 b2 = _leadBox.position;
             Vector2 diff = b2 - a2;
             _line.position = (a2 + b2) * 0.5f;
-            _line.sizeDelta = new Vector2(diff.magnitude, 2f);
+            _line.sizeDelta = new Vector2(diff.magnitude, _style.LineThickness);
             _line.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg);
         }
     }
@@ -491,6 +478,11 @@ public class TargetLockSystem : MonoBehaviour
             enabled = false;
             return;
         }
+
+        if (_style == null)
+            _style = AimStyle.CreateDefault();
+
+        _ui.ApplyStyle(_style);
 
         _root = _ui.Root;
         _line = _ui.Line;

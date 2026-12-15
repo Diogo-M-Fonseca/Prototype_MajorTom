@@ -11,8 +11,23 @@ public class AIGunTrigger : MonoBehaviour
     [Tooltip("Fração do range da arma a partir da qual deixa de disparar.")]
     [SerializeField, Range(0f, 1f)] private float _rangeFraction = 0.95f;
 
-    [Tooltip("Liga para ver na consola porque é que o inimigo (não) está a disparar.")]
+    [Header("Dificuldade")]
+    [Tooltip("Tempo seguido a disparar antes de uma pausa (0 = dispara sempre que puder).")]
+    [SerializeField, Min(0f)] private float _burstDuration = 1.5f;
+
+    [Tooltip("Pausa entre rajadas.")]
+    [SerializeField, Min(0f)] private float _burstPause = 1f;
+
+    [Tooltip("Tempo que o alvo tem de estar no cone antes de o inimigo começar a disparar.")]
+    [SerializeField, Min(0f)] private float _reactionDelay = 0.35f;
+
+    [Tooltip("Liga para ver na consola mensagem de Debug.")]
     [SerializeField] private bool _debug;
+
+    private AIFSM _fsm;
+    private float _timeInCone;
+    private float _burstTimer;
+    private bool _inPause;
 
     private void Awake()
     {
@@ -21,6 +36,8 @@ public class AIGunTrigger : MonoBehaviour
 
         if (_weapons == null)
             _weapons = GetComponentInParent<WeaponSystem>();
+
+        _fsm = GetComponentInParent<AIFSM>();
     }
 
     private void Update()
@@ -28,7 +45,49 @@ public class AIGunTrigger : MonoBehaviour
         if (_weapons == null)
             return;
 
-        _weapons.SetFiring(ShouldFire());
+        _weapons.SetFiring(ApplyDiscipline(ShouldFire(), Time.deltaTime));
+    }
+
+    // Reação e rajadas: o inimigo não abre fogo no instante em que a mira passa e faz pausas.
+    private bool ApplyDiscipline(bool wantsToFire, float dt)
+    {
+        if (!wantsToFire)
+        {
+            _timeInCone = 0f;
+            _burstTimer = 0f;
+            _inPause = false;
+            return false;
+        }
+
+        _timeInCone += dt;
+
+        if (_timeInCone < _reactionDelay)
+            return false;
+
+        if (_burstDuration <= 0f)
+            return true;
+
+        _burstTimer += dt;
+
+        if (_inPause)
+        {
+            if (_burstTimer >= _burstPause)
+            {
+                _inPause = false;
+                _burstTimer = 0f;
+            }
+
+            return false;
+        }
+
+        if (_burstTimer >= _burstDuration)
+        {
+            _inPause = true;
+            _burstTimer = 0f;
+            return false;
+        }
+
+        return true;
     }
 
     private void OnDisable()
@@ -40,6 +99,10 @@ public class AIGunTrigger : MonoBehaviour
     private bool ShouldFire()
     {
         if (_agent == null || _weapons == null)
+            return false;
+
+        // A FSM decide em que estados se pode disparar.
+        if (_fsm != null && !_fsm.AllowFire)
             return false;
 
         Transform target = _agent.TargetTransform;

@@ -1,25 +1,23 @@
 using System;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(menuName = "Game/AI/Behaviour Profile")]
 public class BehaviourProfile : ScriptableObject
 {
-    [Serializable]
-    public struct Entry
-    {
-        [SerializeField, FormerlySerializedAs("behaviour")] private SteeringBehaviour _behaviour;
-        [SerializeField, FormerlySerializedAs("weight")] private float _weight;
+    [SerializeField] private float _neighbourRadius = 40f;
+    [SerializeField] private float _separationRadius = 12f;
+    [SerializeField] private BehaviourEntry[] _entries;
 
-        public SteeringBehaviour Behaviour => _behaviour;
-        public float Weight => _weight;
-    }
+    [Header("Velocidade")]
+    [Tooltip("Throttle mínimo neste perfil (1 = vai sempre à velocidade máxima, útil para um 'dash').")]
+    [SerializeField, Range(0f, 1f)] private float _throttleMin;
 
-    [SerializeField, FormerlySerializedAs("neighbourRadius")] private float _neighbourRadius = 40f;
-    [SerializeField, FormerlySerializedAs("separationRadius")] private float _separationRadius = 12f;
-    [SerializeField, FormerlySerializedAs("entries")] private Entry[] _entries;
+    [Tooltip("Throttle máximo neste perfil (valores baixos fazem o inimigo abrandar, ex.: aviso ou espera).")]
+    [SerializeField, Range(0f, 1f)] private float _throttleMax = 1f;
 
     public float NeighbourRadius => _neighbourRadius;
     public float SeparationRadius => _separationRadius;
-    public Entry[] Entries => _entries;
+    public BehaviourEntry[] Entries => _entries;
+    public float ThrottleMin => _throttleMin;
+    public float ThrottleMax => Mathf.Max(_throttleMin, _throttleMax);
 }
