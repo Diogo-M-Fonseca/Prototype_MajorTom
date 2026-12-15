@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: BasicEnemy_BreakAway
   m_EditorClassIdentifier: Assembly-CSharp::AIState
   _profile: {fileID: 11400000, guid: 459914d262e6f9e49bc92f77a4054a7d, type: 2}
-  _minDuration: 1.5
-  _maxDuration: 3
-  _commitTime: 1
+  _minDuration: 3
+  _maxDuration: 6
+  _commitTime: 0
   _transitions:
   - _condition: {fileID: 11400000, guid: 73c3b99b5d4164c43bfb40cf97368bc7, type: 2}
     _next: {fileID: 11400000, guid: 05c5921cb3139a14a95189538ac31638, type: 2}
@@ -31,6 +31,6 @@ MonoBehaviour:
     _next: {fileID: 11400000, guid: 5fa7ce14e8d3f2a49b9ca6de4f349060, type: 2}
   - _condition: {fileID: 11400000, guid: cc9113e5b2e04b24b8dc675386189009, type: 2}
     _next: {fileID: 11400000, guid: 5fa7ce14e8d3f2a49b9ca6de4f349060, type: 2}
-  _allowFire: 0
+  _allowFire: 1
   _usesAttackSlot: 0
   _isTelegraph: 0

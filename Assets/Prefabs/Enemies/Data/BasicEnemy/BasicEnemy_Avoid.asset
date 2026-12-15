@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AvoidObstaclesBehaviour
   _obstacleMask:
     serializedVersion: 2
-    m_Bits: 4294967295
-  _distance: 40
-  _radius: 2.5
+    m_Bits: 448
+  _distance: 30
+  _radius: 2

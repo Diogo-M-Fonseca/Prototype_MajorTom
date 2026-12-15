@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: BasicEnemy_OrbitState
   m_EditorClassIdentifier: Assembly-CSharp::AIState
   _profile: {fileID: 11400000, guid: b8fd07025526b604aa1cc94e1bb933e4, type: 2}
-  _minDuration: 2.5
-  _maxDuration: 4.5
-  _commitTime: 1
+  _minDuration: 3
+  _maxDuration: 6
+  _commitTime: 0
   _transitions:
   - _condition: {fileID: 11400000, guid: 73c3b99b5d4164c43bfb40cf97368bc7, type: 2}
     _next: {fileID: 11400000, guid: 05c5921cb3139a14a95189538ac31638, type: 2}

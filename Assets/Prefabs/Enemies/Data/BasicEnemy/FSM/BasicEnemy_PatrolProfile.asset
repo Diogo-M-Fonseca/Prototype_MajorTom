@@ -12,11 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee9add41b0088134683d78c8ec484f9f, type: 3}
   m_Name: BasicEnemy_PatrolProfile
   m_EditorClassIdentifier: Assembly-CSharp::BehaviourProfile
-  _neighbourRadius: 60
-  _separationRadius: 15
+  _neighbourRadius: 40
+  _separationRadius: 12
   _entries:
-  - _behaviour: {fileID: 11400000, guid: 54eff5f4dc525134aa2d670761f926dd, type: 2}
-    _weight: 1
   - _behaviour: {fileID: 11400000, guid: ba22a6c67ed79024faa2f54c9389a37f, type: 2}
     _weight: 1.5
   - _behaviour: {fileID: 11400000, guid: 86f33991aa1f75b46b2a7a42bcfd5d69, type: 2}
@@ -25,3 +23,5 @@ MonoBehaviour:
     _weight: 0.8
   - _behaviour: {fileID: 11400000, guid: 7ceafd9157a83ba45a06075e4fd381cc, type: 2}
     _weight: 5
+  _throttleMin: 0
+  _throttleMax: 1

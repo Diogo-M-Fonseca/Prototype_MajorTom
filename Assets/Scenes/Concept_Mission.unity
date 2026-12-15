@@ -1945,6 +1945,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugLabel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _initialState
+      value: 
+      objectReference: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
     - target: {fileID: 6500385278274784592, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1945.2274
@@ -1986,10 +1998,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _stats
-      value: 
-      objectReference: {fileID: 11400000, guid: 0a9887382133c5149b847430332084cc, type: 2}
-    - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
@@ -1997,6 +2005,14 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _behaviour
+      value: 
+      objectReference: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugInfo
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2704,6 +2720,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugLabel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _initialState
+      value: 
+      objectReference: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
     - target: {fileID: 6500385278274784592, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1921.4329
@@ -2745,10 +2773,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _stats
-      value: 
-      objectReference: {fileID: 11400000, guid: 0a9887382133c5149b847430332084cc, type: 2}
-    - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
@@ -2756,6 +2780,14 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _behaviour
+      value: 
+      objectReference: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugInfo
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -10071,11 +10103,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 336978485711203430, guid: e3d4108c4d3513b48856809fcc6c1bab, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 53.9
+      value: 53.899902
       objectReference: {fileID: 0}
     - target: {fileID: 336978485711203430, guid: e3d4108c4d3513b48856809fcc6c1bab, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -80.7
+      value: -80.69995
       objectReference: {fileID: 0}
     - target: {fileID: 336978485711203430, guid: e3d4108c4d3513b48856809fcc6c1bab, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -13426,6 +13458,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugLabel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _initialState
+      value: 
+      objectReference: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
     - target: {fileID: 6500385278274784592, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1934.8898
@@ -13467,10 +13511,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _stats
-      value: 
-      objectReference: {fileID: 11400000, guid: 0a9887382133c5149b847430332084cc, type: 2}
-    - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
@@ -13478,6 +13518,14 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _behaviour
+      value: 
+      objectReference: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugInfo
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18870,10 +18918,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1166067834}
     m_Modifications:
-    - target: {fileID: 1326389811638357257, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _useGlow
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 5077383509332182590, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _projectilePool
       value: 
@@ -18882,6 +18926,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugLabel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _initialState
+      value: 
+      objectReference: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
     - target: {fileID: 6500385278274784592, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1933.1941
@@ -18923,10 +18979,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _stats
-      value: 
-      objectReference: {fileID: 11400000, guid: 0a9887382133c5149b847430332084cc, type: 2}
-    - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
@@ -18934,6 +18986,14 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _behaviour
+      value: 
+      objectReference: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugInfo
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -48384,6 +48444,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 5446110276852740870, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugLabel
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6200783554302476725, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _initialState
+      value: 
+      objectReference: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
     - target: {fileID: 6500385278274784592, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1944.8593
@@ -48425,10 +48497,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
-      propertyPath: _stats
-      value: 
-      objectReference: {fileID: 11400000, guid: 0a9887382133c5149b847430332084cc, type: 2}
-    - target: {fileID: 6610450649291765814, guid: 91103579dc897b04197540762a90ccd1, type: 3}
       propertyPath: _scoreManager
       value: 
       objectReference: {fileID: 1577628046}
@@ -48436,6 +48504,14 @@ PrefabInstance:
       propertyPath: _target
       value: 
       objectReference: {fileID: 1449611874}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _behaviour
+      value: 
+      objectReference: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
+    - target: {fileID: 7904535642354195017, guid: 91103579dc897b04197540762a90ccd1, type: 3}
+      propertyPath: _debugInfo
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

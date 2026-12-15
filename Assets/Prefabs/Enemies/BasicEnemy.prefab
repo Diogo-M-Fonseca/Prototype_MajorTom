@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b63084517b64ac640984f96d281d042a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShipMovementVelocity
-  _profile: {fileID: 11400000, guid: c8882d9081738fd47b2564ccab33da8d, type: 2}
+  _profile: {fileID: 11400000, guid: 140ac8512f9813b45a98d936e0b4be4e, type: 2}
 --- !u!114 &7904535642354195017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -178,12 +178,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 161e3a66a030bd74792e900a5fd137f9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SteeringAgent
-  _behaviour: {fileID: 11400000, guid: a161dd43b57f68744a30aec0db4d57b4, type: 2}
+  _behaviour: {fileID: 0}
   _target: {fileID: 0}
   _flock: {fileID: 0}
   _slowNearTarget: 1
   _slowRadius: 40
   _minThrottleNearTarget: 0.5
+  _debugInfo: 0
 --- !u!114 &6610450649291765814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -196,7 +197,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a62203c10b1892a4da1e5cb7b3e08858, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  _stats: {fileID: 0}
+  _stats: {fileID: 11400000, guid: 2f67e9d1b1a8c93479067ee3cc24ce01, type: 2}
   _scoreValue: 10
   _scoreManager: {fileID: 0}
   _deathClip: {fileID: 0}
@@ -284,7 +285,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackTelegraph
   _warningClip: {fileID: 0}
   _volume: 1
-  _useGlow: 0
+  _useGlow: 1
   _glowColor: {r: 1, g: 0.35, b: 0.1, a: 1}
   _glowIntensity: 6
   _glowRange: 10

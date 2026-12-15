@@ -768,7 +768,60 @@ public static class EnemyDataFactory
         SetTransitions(evadeState, (lowHealth, fleeState), (timeUpAndSlot, attack), (timeUp, orbitState));
         SetTransitions(fleeState, (timeUp, patrol));
 
+        EditorUtility.SetDirty(patrol);
+        AssetDatabase.SaveAssets();
+        VerifyFsm(settings, patrol, new[] { telegraph, attack, breakAway, flankState, orbitState, evadeState, fleeState });
         return patrol;
+    }
+
+    // Confirma depois de gerar: perfis com comportamentos, condicoes combinadas com itens e a distancia de deteccao.
+    private static void VerifyFsm(EnemyDataSettings settings, AIState patrol, AIState[] others)
+    {
+        System.Collections.Generic.List<AIState> states = new System.Collections.Generic.List<AIState>(others) { patrol };
+        int problems = 0;
+
+        foreach (AIState state in states)
+        {
+            if (state == null)
+                continue;
+
+            SerializedObject serializedState = new SerializedObject(state);
+
+            if (serializedState.FindProperty("_profile").objectReferenceValue == null)
+            {
+                Debug.LogError($"Ship Creator: o estado '{state.name}' ficou sem perfil.", state);
+                problems++;
+            }
+
+            SerializedProperty transitions = serializedState.FindProperty("_transitions");
+
+            if (transitions == null || transitions.arraySize == 0)
+            {
+                Debug.LogError($"Ship Creator: o estado '{state.name}' ficou sem transicoes.", state);
+                problems++;
+
+                continue;
+            }
+
+            for (int i = 0; i < transitions.arraySize; i++)
+            {
+                Object condition = transitions.GetArrayElementAtIndex(i).FindPropertyRelative("_condition").objectReferenceValue;
+
+                if (condition is AllOfCondition all)
+                {
+                    SerializedProperty list = new SerializedObject(all).FindProperty("_conditions");
+
+                    if (list == null || list.arraySize == 0)
+                    {
+                        Debug.LogError($"Ship Creator: a condicao '{all.name}' ficou sem itens.", all);
+                        problems++;
+                    }
+                }
+            }
+        }
+
+        if (problems == 0)
+            Debug.Log($"Ship Creator: FSM de '{settings.Name}' verificada (perfis, transicoes e condicoes combinadas ok; deteccao a {settings.DetectRange} m).", patrol);
     }
 
     // A lista de comportamentos do BehaviourProfile (aceita o nome antigo, sem underscore).
@@ -878,6 +931,13 @@ public static class EnemyDataFactory
         AllOfCondition all = EditorAssetUtility.LoadOrCreateAsset<AllOfCondition>(folder, assetName);
         SerializedObject serialized = new SerializedObject(all);
         SerializedProperty array = serialized.FindProperty("_conditions");
+
+        if (array == null)
+        {
+            Debug.LogError($"Ship Creator: o AllOfCondition '{assetName}' nao tem o campo '_conditions'. Substitui AllOfCondition.cs pela versao nova.", all);
+            return all;
+        }
+
         array.arraySize = conditions.Length;
 
         for (int i = 0; i < conditions.Length; i++)

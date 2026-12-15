@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee9add41b0088134683d78c8ec484f9f, type: 3}
   m_Name: BasicEnemy_OrbitProfile
   m_EditorClassIdentifier: Assembly-CSharp::BehaviourProfile
-  _neighbourRadius: 60
-  _separationRadius: 15
+  _neighbourRadius: 40
+  _separationRadius: 12
+  _entries: []
   _throttleMin: 0
   _throttleMax: 0.5

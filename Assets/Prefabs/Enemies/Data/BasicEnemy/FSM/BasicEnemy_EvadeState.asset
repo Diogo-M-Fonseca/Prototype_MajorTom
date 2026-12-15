@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: BasicEnemy_EvadeState
   m_EditorClassIdentifier: Assembly-CSharp::AIState
   _profile: {fileID: 11400000, guid: bb9d6b9b6e69b6844a7b16e523a04d83, type: 2}
-  _minDuration: 0.8
-  _maxDuration: 1.6
-  _commitTime: 0.4
+  _minDuration: 3
+  _maxDuration: 6
+  _commitTime: 0
   _transitions:
   - _condition: {fileID: 11400000, guid: 73c3b99b5d4164c43bfb40cf97368bc7, type: 2}
     _next: {fileID: 11400000, guid: 05c5921cb3139a14a95189538ac31638, type: 2}

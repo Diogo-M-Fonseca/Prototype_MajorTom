@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: BasicEnemy_Pursue
   m_EditorClassIdentifier: Assembly-CSharp::PursueTargetBehaviour
   _leadFactor: 1
+  _keepDistance: 0
+  _keepRange: 30

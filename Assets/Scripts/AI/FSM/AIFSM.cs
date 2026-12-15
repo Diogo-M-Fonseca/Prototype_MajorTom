@@ -253,7 +253,29 @@ public class AIFSM : MonoBehaviour
         if (!_debugLabel || _current == null)
             return;
 
-        string label = _current.name + (_current.AllowFire ? string.Empty : "  (sem tiro)") + (_holdsSlot ? "  [ataque]" : string.Empty);
+        Transform labelTarget = _agent != null ? _agent.TargetTransform : null;
+        string distance = labelTarget != null ? $"{Vector3.Distance(transform.position, labelTarget.position):0} m" : "sem alvo";
+        int transitionCount = _current.Transitions != null ? _current.Transitions.Length : 0;
+
+        string label = _current.name + (_current.AllowFire ? string.Empty : "  (sem tiro)") + (_holdsSlot ? "  [ataque]" : string.Empty) +
+                       $"\ndistancia ao alvo: {distance}  |  transicoes: {transitionCount}  |  {_elapsed:0.0}s (min {_current.CommitTime:0.0}s)";
+        // Em Play, mostra o resultado de cada transicao do estado atual (V = verdadeira, F = falsa).
+        if (Application.isPlaying && _current.Transitions != null)
+        {
+            StateContext context = BuildContext(0f);
+
+            foreach (StateTransition transition in _current.Transitions)
+            {
+                if (transition.Condition == null || transition.Next == null)
+                {
+                    label += "\n  ?  transicao incompleta (condicao ou destino vazio)";
+                    continue;
+                }
+
+                label += $"\n  {(transition.Condition.Evaluate(context) ? "V" : "F")}  {transition.Condition.name} -> {transition.Next.name}";
+            }
+        }
+
         UnityEditor.Handles.Label(transform.position + Vector3.up * 4f, label);
     }
 #endif

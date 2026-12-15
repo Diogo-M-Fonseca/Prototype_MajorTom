@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: BasicEnemy_Flee
   m_EditorClassIdentifier: Assembly-CSharp::AIState
   _profile: {fileID: 11400000, guid: ac1a439b260f75f468c5d124ec4086f7, type: 2}
-  _minDuration: 4
-  _maxDuration: 7
-  _commitTime: 1
+  _minDuration: 3
+  _maxDuration: 6
+  _commitTime: 0
   _transitions:
   - _condition: {fileID: 11400000, guid: cc9113e5b2e04b24b8dc675386189009, type: 2}
     _next: {fileID: 11400000, guid: 439e145ad8810df4eb0891a06cf6d0c3, type: 2}
-  _allowFire: 0
+  _allowFire: 1
   _usesAttackSlot: 0
   _isTelegraph: 0
