@@ -1,5 +1,5 @@
-using System.IO;
 using System;
+using System.IO;
 using UnityEngine;
 
 public static class SaveStore
@@ -7,6 +7,11 @@ public static class SaveStore
     private const string FileName = "progress.json";
 
     private static string Path => System.IO.Path.Combine(Application.persistentDataPath, FileName);
+
+    /// <summary>
+    /// Caminho completo do ficheiro de save.
+    /// </summary>
+    public static string FilePath => Path;
 
     public static bool Exists => File.Exists(Path) || File.Exists(Path + ".bak");
 
@@ -36,6 +41,8 @@ public static class SaveStore
                 File.Replace(tmp, Path, Path + ".bak");
             else
                 File.Move(tmp, Path);
+
+            Debug.Log("[SaveStore] Gravado: " + Path);
         }
         catch (Exception e)
         {

@@ -9,6 +9,9 @@ public class WeaponData : ScriptableObject
     [FormerlySerializedAs("weaponName")]
     [SerializeField] private string _weaponName;
 
+    [Tooltip("Descrição da arma mostrada na interface.")]
+    [SerializeField, TextArea(2, 4)] private string _description;
+
     [Tooltip("Ícone da arma mostrado na interface.")]
     [FormerlySerializedAs("weaponIcon")]
     [SerializeField] private Sprite _weaponIcon;
@@ -30,6 +33,11 @@ public class WeaponData : ScriptableObject
     /// Nome da arma mostrado na interface.
     /// </summary>
     public string WeaponName => _weaponName;
+
+    /// <summary>
+    /// Descrição da arma mostrada na interface.
+    /// </summary>
+    public string Description => _description;
 
     /// <summary>
     /// Ícone da arma mostrado na interface.

@@ -8,6 +8,9 @@ public class UpgradeShop : MonoBehaviour
     [Tooltip("Armazém onde os upgrades comprados ficam.")]
     [SerializeField] private UpgradeStorage _storage;
 
+    [Tooltip("Upgrades instalados na nave (para o Single Purchase).")]
+    [SerializeField] private ShipLoadout _loadout;
+
     [Tooltip("Upgrades à venda.")]
     [SerializeField] private UpgradeData[] _catalog;
 
@@ -21,7 +24,7 @@ public class UpgradeShop : MonoBehaviour
         if (data == null || _wallet == null || _storage == null)
             return false;
 
-        if (_singlePurchase && _storage.Contains(data))
+        if (_singlePurchase && (_storage.Contains(data) || IsInstalled(data)))
             return false;
 
         return _wallet.CanAfford(data.Cost);
@@ -34,5 +37,18 @@ public class UpgradeShop : MonoBehaviour
 
         _storage.Add(data);
         return true;
+    }
+
+    private bool IsInstalled(UpgradeData data)
+    {
+        if (_loadout == null || _loadout.Grid == null)
+            return false;
+
+        foreach (PlacedUpgrade placed in _loadout.Grid.Placed)
+        {
+            if (placed.Data == data)
+                return true;
+        }
+        return false;
     }
 }

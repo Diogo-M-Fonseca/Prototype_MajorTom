@@ -51,6 +51,14 @@ public class WeaponMount : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Muda a arma por defeito. Chamar antes de o WeaponSystem criar as armas (usado ao carregar o loadout do hangar).
+    /// </summary>
+    public void SetDefaultWeapon(WeaponData weapon)
+    {
+        _weapon = weapon;
+    }
+
     public LaserBeam LaserBeam => _laserBeam;
 
     /// <summary>
@@ -100,9 +108,6 @@ public class WeaponMount : MonoBehaviour
             return;
 
         _visualInstance = Instantiate(source, transform);
-
-        foreach (Transform child in _visualInstance.GetComponentsInChildren<Transform>(true))
-            child.gameObject.layer = gameObject.layer;
 
         Transform visual = _visualInstance.transform;
         visual.localPosition = Vector3.zero;

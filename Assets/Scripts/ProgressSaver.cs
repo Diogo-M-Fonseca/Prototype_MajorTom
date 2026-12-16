@@ -14,11 +14,22 @@ public class ProgressSaver : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("[ProgressSaver] A arrancar com " + _participants.Count + " sistemas. Save em: " + SaveStore.FilePath);
+
         // Start (e não Awake) para garantir que todos os sistemas já se inicializaram.
         if (SaveStore.TryLoad(out SaveData data))
         {
             foreach (ISaveParticipant p in _participants)
-                p.Restore(data);
+            {
+                try
+                {
+                    p.Restore(data);
+                }
+                catch (System.Exception e)
+                {
+                    Debug.LogError("[ProgressSaver] Falha a repor " + p.GetType().Name + ": " + e);
+                }
+            }
         }
 
         _ready = true;
@@ -53,6 +64,14 @@ public class ProgressSaver : MonoBehaviour
             WriteNow();
     }
 
+    /// <summary>
+    /// Grava já, sem esperar pelo fim do frame (usado antes de mudar de cena).
+    /// </summary>
+    public void SaveNow()
+    {
+        WriteNow();
+    }
+
     private void MarkDirty()
     {
         _dirty = true;
@@ -62,7 +81,17 @@ public class ProgressSaver : MonoBehaviour
     {
         SaveData data = new SaveData();
         foreach (ISaveParticipant p in _participants)
-            p.Capture(data);
+        {
+            // Um sistema com erro não pode impedir os outros de gravarem.
+            try
+            {
+                p.Capture(data);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError("[ProgressSaver] Falha a gravar " + p.GetType().Name + ": " + e);
+            }
+        }
 
         SaveStore.Save(data);
         _dirty = false;

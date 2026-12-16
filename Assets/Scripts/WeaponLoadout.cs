@@ -12,6 +12,9 @@ public class WeaponLoadout : MonoBehaviour, ISaveParticipant
     [Tooltip("Número de slots de arma da nave.")]
     [SerializeField, Min(1)] private int _slotCount = 2;
 
+    [Tooltip("Se ligado, a mesma arma pode estar equipada nos dois lados ao mesmo tempo. Se desligado, equipar uma arma que está no outro slot troca as duas.")]
+    [SerializeField] private bool _allowDuplicates = true;
+
     [Tooltip("Armas equipadas num jogo novo, por slot (ignorado se existir save).")]
     [SerializeField] private WeaponData[] _startWeapons;
 
@@ -63,7 +66,7 @@ public class WeaponLoadout : MonoBehaviour, ISaveParticipant
         if (!CanEquip(slot, weapon))
             return false;
 
-        int other = FindSlot(weapon);
+        int other = _allowDuplicates ? -1 : FindSlot(weapon);
         WeaponData previous = _slots[slot];
 
         _slots[slot] = weapon;

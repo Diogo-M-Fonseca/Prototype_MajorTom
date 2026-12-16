@@ -2,15 +2,49 @@ using UnityEngine;
 
 public class ShipUpgradeAnimationEvents : MonoBehaviour
 {
-    [SerializeField]
-    private GameObject[] _UIElements;
+    [SerializeField] private HangarController _hangar;
+    [SerializeField] private GameObject _upgradesPanel;
+    [SerializeField] private GameObject _weaponsPanel;
 
+    private void OnEnable()
+    {
+        _hangar.OnStateChanged += HandleStateChanged;
+        Show(null);
+    }
+
+    private void OnDisable()
+    {
+        _hangar.OnStateChanged -= HandleStateChanged;
+    }
+
+    // Esconde tudo enquanto a câmara se mexe.
+    private void HandleStateChanged(HangarState state)
+    {
+        Show(null);
+    }
+
+    // Chamado pelos Animation Events. O número é ignorado: quem manda é o estado do hangar.
     public void OnEnableUI(int uiToEnable)
     {
-        foreach (GameObject element in _UIElements)
+        switch (_hangar.State)
         {
-            element.SetActive(false);
+            case HangarState.Upgrades:
+                Show(_upgradesPanel);
+                break;
+            case HangarState.Weapons:
+                Show(_weaponsPanel);
+                break;
+            default:
+                Show(null);
+                break;
         }
-        _UIElements[uiToEnable].SetActive(true);
+    }
+
+    private void Show(GameObject panel)
+    {
+        if (_upgradesPanel != null)
+            _upgradesPanel.SetActive(_upgradesPanel == panel);
+        if (_weaponsPanel != null)
+            _weaponsPanel.SetActive(_weaponsPanel == panel);
     }
 }
