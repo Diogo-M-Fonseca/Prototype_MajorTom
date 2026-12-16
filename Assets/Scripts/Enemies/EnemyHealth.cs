@@ -68,6 +68,8 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             AudioSource.PlayClipAtPoint(_deathClip, transform.position);
         }
 
+        ExplosionManager.Explode(gameObject);
+
         Destroy(gameObject);
     }
 }
