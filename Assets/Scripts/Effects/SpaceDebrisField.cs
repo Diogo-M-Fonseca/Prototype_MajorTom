@@ -1,6 +1,22 @@
 using UnityEngine;
 using UnityEngine.Rendering;
 
+/// <summary>
+/// Detritos espaciais subtis que passam ao lado da nave quando esta se move.
+///
+/// Põe este script num Transform vazio da scene (NÃO na nave). Encontra a nave sozinho
+/// (SpaceshipController) ou podes arrastá-la para o campo Target.
+///
+/// Como funciona (eficiência):
+///  - Os detritos ficam parados no mundo; é a nave que passa por eles, por isso a velocidade
+///    aparente vem naturalmente da velocidade real da nave (incluindo boost).
+///  - Pool fixo (struct[]) pré-alocado: sem GameObjects, sem Instantiate/Destroy, sem GC por frame.
+///  - Desenho com GPU instancing (Graphics.RenderMeshInstanced): 1 draw call por variante de mesh.
+///  - Nascem por distância percorrida (não por tempo), logo a densidade no espaço é constante
+///    a qualquer velocidade; parada = não nascem novos.
+///  - Aparecem/desaparecem por escala (fade) à distância, junto da nave e junto da câmara,
+///    por isso nunca há "pop" nem detritos a atravessar o ecrã por cima da câmara.
+/// </summary>
 [DisallowMultipleComponent]
 public class SpaceDebrisField : MonoBehaviour
 {
@@ -121,8 +137,8 @@ public class SpaceDebrisField : MonoBehaviour
         Sanitize();
     }
 
-    // (distância ao centro ~ sqrt(spawn² + outer²))
-
+    // Garante combinações válidas: o ponto de nascimento (distância ao centro ~ sqrt(spawn² + outer²))
+    // tem de ficar abaixo da distância de remoção (1.2 * spawn), senão nasciam já "mortos".
     private void Sanitize()
     {
         _outerRadius = Mathf.Max(_outerRadius, _innerRadius + 0.5f);
@@ -246,6 +262,9 @@ public class SpaceDebrisField : MonoBehaviour
         Render();
     }
 
+    /// <summary>
+    /// Mantém a ligação à nave e devolve posição e velocidade. Falso se não há nave válida.
+    /// </summary>
     private bool UpdateTarget(float dt, bool advance, out Vector3 position, out Vector3 velocity)
     {
         position = default;
@@ -499,7 +518,7 @@ public class SpaceDebrisField : MonoBehaviour
         new[] { 0, 1, 3, 2 }  // -Z
     };
 
-    private static Mesh BuildRockMesh(int seed, float jitter)
+    internal static Mesh BuildRockMesh(int seed, float jitter)
     {
         System.Random rng = new System.Random(seed);
 
