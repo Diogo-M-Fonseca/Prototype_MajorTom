@@ -67425,6 +67425,70 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8082410936452746314, guid: 202aab7495fb25a47b1803ca4f692ba4, type: 3}
   m_PrefabInstance: {fileID: 1742508566}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1744120776
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1744120778}
+  - component: {fileID: 1744120777}
+  m_Layer: 0
+  m_Name: Debris
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1744120777
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1744120776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e9f1a7b5c2d4e8f9a0b1c2d3e4f5a6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpaceDebrisField
+  _target: {fileID: 1449611874}
+  _material: {fileID: 2100000, guid: 7c1d4e2a9b3f4a6d8e5f0a1b2c3d4e5f, type: 2}
+  _meshes: []
+  _maxCount: 48
+  _densityPerMeter: 0.25
+  _minSpeed: 1
+  _innerRadius: 4
+  _outerRadius: 22
+  _spawnDistance: 55
+  _despawnBehind: 25
+  _clearance: 3
+  _directionSharpness: 4
+  _minSize: 0.1
+  _maxSize: 0.45
+  _stretch: 0.5
+  _minSpin: 10
+  _maxSpin: 60
+  _maxDrift: 0.4
+  _maxLifetime: 40
+  _teleportDistance: 30
+--- !u!4 &1744120778
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1744120776}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 18.01226, y: -0.46842, z: 4.33798}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1745892332
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -81412,3 +81476,4 @@ SceneRoots:
   - {fileID: 305387762}
   - {fileID: 1957802976}
   - {fileID: 1166067834}
+  - {fileID: 1744120778}
