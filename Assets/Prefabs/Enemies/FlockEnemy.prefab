@@ -184,6 +184,7 @@ MonoBehaviour:
   _slowNearTarget: 1
   _slowRadius: 40
   _minThrottleNearTarget: 0.5
+  _debugInfo: 0
 --- !u!114 &8434428945768344462
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,6 +238,7 @@ MonoBehaviour:
   _health: {fileID: 8434428945768344462}
   _maxTimeAwayFromInitial: 15
   _combatRange: 300
+  _debugLabel: 0
 --- !u!114 &2758392674510494713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -253,6 +255,9 @@ MonoBehaviour:
   _agent: {fileID: 1149941160672194693}
   _coneAngle: 20
   _rangeFraction: 0.9
+  _burstDuration: 1.5
+  _burstPause: 1
+  _reactionDelay: 0.35
   _debug: 0
 --- !u!114 &3976131854059403542
 MonoBehaviour:
@@ -317,11 +322,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8e6b066347c45b246a6db947d34dd5fd, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.7071067
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8e6b066347c45b246a6db947d34dd5fd, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.7071068
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8e6b066347c45b246a6db947d34dd5fd, type: 3}
       propertyPath: m_LocalRotation.y
@@ -329,7 +334,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8e6b066347c45b246a6db947d34dd5fd, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 8e6b066347c45b246a6db947d34dd5fd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

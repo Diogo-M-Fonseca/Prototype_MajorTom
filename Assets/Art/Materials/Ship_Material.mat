@@ -8,18 +8,17 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Ship_Material
-  m_Shader: {fileID: 4800000, guid: e6cd5e9b122d6624d83426bbf25555b8, type: 3}
+  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _SHOWOUTLINE_ON
-  - _SHOWSOLID_ON
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -106,7 +105,7 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _LineWidth: 3.45
-    - _Metallic: 0
+    - _Metallic: 0.911
     - _Mode: 0
     - _OcclusionStrength: 1
     - _OutlineDepthBias: 0.2
@@ -124,7 +123,7 @@ Material:
     - _ShowOutline: 1
     - _ShowPattern: 0
     - _ShowSolid: 1
-    - _Smoothness: 0.5
+    - _Smoothness: 0.271
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -134,8 +133,8 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.6627065, g: 0.8867924, b: 0.497775, a: 1}
+    - _Color: {r: 0.6627065, g: 0.8867924, b: 0.49777496, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FillColor: {r: 0.061238702, g: 0.3773585, b: 0.05873977, a: 1}
     - _LineColor: {r: 0.078704715, g: 1, b: 0, a: 1}
