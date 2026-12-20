@@ -2787,7 +2787,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2fca906786430948913bdd091d3b8e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  _sceneToLoad: Concept_Mission
+  _sceneToLoad: Ship_Upgrades
   _artScene: Art_Showcase
 --- !u!114 &1774248883
 MonoBehaviour:
