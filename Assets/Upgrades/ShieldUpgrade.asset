@@ -19,8 +19,8 @@ MonoBehaviour:
   _icon: {fileID: 0}
   _color: {r: 0.25, g: 0.65, b: 1, a: 1}
   _cost:
-    _money: 250
-    _resources: 100
+    _money: 0
+    _resources: 0
   _shape: {fileID: 11400000, guid: e330c58f80ca41146b5871b74974ba14, type: 2}
   _effects:
   - {fileID: 11400000, guid: 6b730fb79d2c9ca4fa101075bac29044, type: 2}
