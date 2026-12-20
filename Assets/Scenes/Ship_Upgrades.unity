@@ -1798,7 +1798,7 @@ MonoBehaviour:
   _loadout: {fileID: 635004086}
   _catalog:
   - {fileID: 11400000, guid: f6636c39bc20d6b409589b5e3505a8a1, type: 2}
-  _singlePurchase: 0
+  _singlePurchase: 1
 --- !u!114 &635004084
 MonoBehaviour:
   m_ObjectHideFlags: 0

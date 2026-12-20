@@ -10,6 +10,9 @@ public class UpgradeStorage : MonoBehaviour, ISaveParticipant
     [Tooltip("Upgrades de um jogo novo, para testes (ignorado se existir save).")]
     [SerializeField] private List<UpgradeData> _startItems = new List<UpgradeData>();
 
+    [Tooltip("Se ligado, o armazém não aceita o mesmo upgrade duas vezes (e limpa repetidos de saves antigos).")]
+    [SerializeField] private bool _unique = true;
+
     private readonly List<UpgradeData> _items = new List<UpgradeData>();
 
     public IReadOnlyList<UpgradeData> Items => _items;
@@ -23,7 +26,7 @@ public class UpgradeStorage : MonoBehaviour, ISaveParticipant
 
     public void Add(UpgradeData data)
     {
-        if (data == null)
+        if (data == null || (_unique && _items.Contains(data)))
             return;
 
         _items.Add(data);
@@ -57,7 +60,10 @@ public class UpgradeStorage : MonoBehaviour, ISaveParticipant
         {
             UpgradeData u = _catalog != null ? _catalog.Find(id) : null;
             if (u != null)
-                _items.Add(u);
+            {
+                if (!_unique || !_items.Contains(u))
+                    _items.Add(u);
+            }
             else
                 Debug.LogWarning("[UpgradeStorage] Upgrade '" + id + "' do save não está no catálogo.");
         }

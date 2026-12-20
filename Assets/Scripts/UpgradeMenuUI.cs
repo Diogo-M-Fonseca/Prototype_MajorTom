@@ -29,10 +29,12 @@ public class UpgradeMenuUI : MonoBehaviour
     [SerializeField] private Color _invalidColor = new Color(1f, 0.2f, 0.2f, 0.65f);
 
     private const string PointActionName = "UI/Point";
+    private const string ClickActionName = "UI/Click";
     private const string RotateActionName = "RotateUpgrade";
     private const string UninstallActionName = "UninstallUpgrade";
 
     private InputAction _point;
+    private InputAction _clickAction;
     private InputAction _rotateAction;
     private InputAction _uninstallAction;
 
@@ -42,11 +44,18 @@ public class UpgradeMenuUI : MonoBehaviour
     private float _cellSize;
     private UpgradeData _dragged;
     private int _rotation;
+
+    // Arrastar uma peça que já está na grelha: guarda onde estava para a repor se largares num sítio inválido.
+    private bool _fromGrid;
+    private Vector2Int _returnOrigin;
+    private int _returnRotation;
+
     private readonly List<Image> _ghost = new List<Image>();
 
     private void Awake()
     {
         _point = InputSystem.actions.FindAction(PointActionName);
+        _clickAction = InputSystem.actions.FindAction(ClickActionName);
         _rotateAction = InputSystem.actions.FindAction(RotateActionName);
         _uninstallAction = InputSystem.actions.FindAction(UninstallActionName);
     }
@@ -68,6 +77,7 @@ public class UpgradeMenuUI : MonoBehaviour
         _wallet.OnChanged -= RefreshList;
         _storage.OnChanged -= RefreshList;
         _loadout.OnChanged -= RefreshAll;
+        ReturnGridDrag();
         CancelDrag();
     }
 
@@ -129,9 +139,12 @@ public class UpgradeMenuUI : MonoBehaviour
             if (_shop.Catalog == null)
                 return;
 
+            // Ignora entradas repetidas no catálogo da loja (o botão + do Inspector duplica o último elemento).
+            HashSet<UpgradeData> shown = new HashSet<UpgradeData>();
+
             foreach (UpgradeData data in _shop.Catalog)
             {
-                if (data != null)
+                if (data != null && shown.Add(data))
                     CreateItem(data, true);
             }
         }
@@ -145,9 +158,14 @@ public class UpgradeMenuUI : MonoBehaviour
     private void CreateItem(UpgradeData data, bool isShop)
     {
         Image background = CreateImage("Item_" + data.Id, _listContent);
+        bool owned = isShop && _shop.IsOwned(data);
         bool enabledItem = !isShop || _shop.CanBuy(data);
         Color color = data.Color;
         color.a = enabledItem ? 0.55f : 0.2f;
+
+        if (owned)
+            color = new Color(0.5f, 0.5f, 0.5f, 0.35f);
+
         background.color = color;
         background.gameObject.AddComponent<LayoutElement>().preferredHeight = _itemHeight;
 
@@ -164,7 +182,9 @@ public class UpgradeMenuUI : MonoBehaviour
         text.alignment = TextAlignmentOptions.MidlineLeft;
         text.raycastTarget = false;
         text.text = data.DisplayName;
-        if (isShop)
+        if (owned)
+            text.text += "\n<size=70%>Owned</size>";
+        else if (isShop)
             text.text += "\n<size=70%>" + FormatCost(data.Cost) + "</size>";
 
         UpgradeListItem item = background.gameObject.AddComponent<UpgradeListItem>();
@@ -241,16 +261,110 @@ public class UpgradeMenuUI : MonoBehaviour
                 _rotation = (_rotation + 1) % 4;
 
             DrawGhost(local, cell);
+
+            // Peça tirada da grelha: larga-se quando o botão é solto.
+            if (_fromGrid && _clickAction != null && _clickAction.WasReleasedThisFrame())
+                DropGridDrag(local, cell);
+
+            return;
         }
-        else if (_uninstallAction != null && _uninstallAction.WasPressedThisFrame())
-        {
-            PlacedUpgrade placed = _loadout.Grid.GetAt(cell);
-            if (placed != null)
-                _loadout.Uninstall(placed);
-        }
+
+        bool overGrid = _loadout.Grid.Layout.IsInside(cell);
+        PlacedUpgrade hovered = overGrid ? _loadout.Grid.GetAt(cell) : null;
+
+        if (hovered == null)
+            return;
+
+        if (_uninstallAction != null && _uninstallAction.WasPressedThisFrame())
+            _loadout.Uninstall(hovered);
+        else if (_rotateAction != null && _rotateAction.WasPressedThisFrame())
+            RotateInPlace(hovered);
+        else if (_clickAction != null && _clickAction.WasPressedThisFrame())
+            BeginGridDrag(hovered);
     }
 
+    /// <summary>
+    /// Pega numa peça que já está na grelha: sai da grelha e passa a ser arrastada.
+    /// </summary>
+    /// <param name="placed"></param>
+    private void BeginGridDrag(PlacedUpgrade placed)
+    {
+        UpgradeData data = placed.Data;
+        Vector2Int origin = placed.Origin;
+        int rotation = placed.Rotation;
+
+        if (!_loadout.Uninstall(placed))
+            return;
+
+        _dragged = data;
+        _rotation = rotation;
+        _fromGrid = true;
+        _returnOrigin = origin;
+        _returnRotation = rotation;
+    }
+
+    private void DropGridDrag(Vector2 local, Vector2Int cell)
+    {
+        UpgradeData data = _dragged;
+        int rotation = _rotation;
+        bool inside = _loadout.Grid.Layout.IsInside(cell);
+
+        ClearDrag();
+
+        if (inside)
+        {
+            // Dentro da grelha: instala aqui; se não couber, volta ao sítio de onde saiu.
+            if (!_loadout.TryInstall(data, cell, rotation))
+                _loadout.TryInstall(data, _returnOrigin, _returnRotation);
+        }
+        // Fora da grelha: fica no armazém (desinstalada).
+    }
+
+    /// <summary>
+    /// Repõe no sítio original uma peça que estava a ser arrastada da grelha (cancelamento).
+    /// </summary>
+    private void ReturnGridDrag()
+    {
+        if (!_fromGrid || _dragged == null)
+            return;
+
+        UpgradeData data = _dragged;
+        ClearDrag();
+        _loadout.TryInstall(data, _returnOrigin, _returnRotation);
+    }
+
+    /// <summary>
+    /// Roda uma peça já instalada no mesmo sítio (R com o rato por cima dela).
+    /// </summary>
+    /// <param name="placed"></param>
+    private void RotateInPlace(PlacedUpgrade placed)
+    {
+        UpgradeData data = placed.Data;
+        Vector2Int origin = placed.Origin;
+        int rotation = placed.Rotation;
+
+        if (data.Shape == null || !data.Shape.CanRotate || !_loadout.Uninstall(placed))
+            return;
+
+        for (int step = 1; step <= 4; step++)
+        {
+            int next = (rotation + step) % 4;
+
+            // step 4 = rotação original: repõe se nenhuma outra couber.
+            if (_loadout.CanInstall(data, origin, next))
+            {
+                _loadout.TryInstall(data, origin, next);
+                return;
+            }
+        }
+
+        _loadout.TryInstall(data, origin, rotation);
+    }
+
+    /// <summary>
     /// Posição do rato relativa ao canto superior esquerdo da grelha, com Y para baixo.
+    /// </summary>
+    /// <returns></returns>
     private Vector2 MouseInGrid()
     {
         Canvas canvas = _container.GetComponentInParent<Canvas>().rootCanvas;
@@ -283,6 +397,7 @@ public class UpgradeMenuUI : MonoBehaviour
 
     private void CancelDrag()
     {
+        _fromGrid = false;
         _dragged = null;
         foreach (Image image in _ghost)
         {
@@ -290,6 +405,12 @@ public class UpgradeMenuUI : MonoBehaviour
                 Destroy(image.gameObject);
         }
         _ghost.Clear();
+    }
+
+    // Termina o arrastar sem mexer na grelha.
+    private void ClearDrag()
+    {
+        CancelDrag();
     }
 
     private void DrawGhost(Vector2 local, Vector2Int cell)

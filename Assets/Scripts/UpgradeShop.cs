@@ -14,7 +14,7 @@ public class UpgradeShop : MonoBehaviour
     [Tooltip("Upgrades à venda.")]
     [SerializeField] private UpgradeData[] _catalog;
 
-    [Tooltip("Se verdadeiro, cada upgrade só pode ser comprado uma vez (enquanto não o tiveres).")]
+    [Tooltip("Se verdadeiro, cada upgrade só pode ser comprado uma vez.")]
     [SerializeField] private bool _singlePurchase;
 
     public UpgradeData[] Catalog => _catalog;
@@ -24,10 +24,22 @@ public class UpgradeShop : MonoBehaviour
         if (data == null || _wallet == null || _storage == null)
             return false;
 
-        if (_singlePurchase && (_storage.Contains(data) || IsInstalled(data)))
+        if (IsOwned(data))
             return false;
 
         return _wallet.CanAfford(data.Cost);
+    }
+
+    /// <summary>
+    /// Verdadeiro se o Single Purchase estiver ligado e o jogador já tiver este upgrade
+    /// (no armazém ou instalado na nave). A UI usa-o para mostrar "Owned".
+    /// </summary>
+    public bool IsOwned(UpgradeData data)
+    {
+        if (!_singlePurchase || data == null || _storage == null)
+            return false;
+
+        return _storage.Contains(data) || IsInstalled(data);
     }
 
     public bool TryBuy(UpgradeData data)
