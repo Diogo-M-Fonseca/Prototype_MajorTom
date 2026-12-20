@@ -32,6 +32,16 @@ public class LevelManager : MonoBehaviour
     /// </summary>
     public bool IsPaused { get; private set; }
 
+    /// <summary>
+    /// Disparado uma vez quando o nível é ganho (outros sistemas, como recompensas, escutam isto).
+    /// </summary>
+    public event System.Action OnLevelCompleted;
+
+    /// <summary>
+    /// Disparado uma vez quando o jogador perde.
+    /// </summary>
+    public event System.Action OnLevelFailed;
+
     private void Awake()
     {
         Instance = this;
@@ -94,6 +104,7 @@ public class LevelManager : MonoBehaviour
             return;
 
         _gameEnded = true;
+        OnLevelCompleted?.Invoke();
         EndGame(_victoryPanel, _gameplayBehaviourToDisableOnVictory, null);
     }
 
@@ -103,6 +114,7 @@ public class LevelManager : MonoBehaviour
             return;
 
         _gameEnded = true;
+        OnLevelFailed?.Invoke();
         EndGame(_defeatPanel, _gameplayBehaviourToDisableOnDefeat, _playerShipToDisableOnDefeat);
     }
 
