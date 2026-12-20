@@ -8,18 +8,17 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Enemy_Material
-  m_Shader: {fileID: 4800000, guid: e6cd5e9b122d6624d83426bbf25555b8, type: 3}
+  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords:
-  - _SHOWOUTLINE_ON
-  - _SHOWSOLID_ON
+  m_InvalidKeywords: []
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap: {}
+  stringTagMap:
+    RenderType: Opaque
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -106,7 +105,7 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _LineWidth: 10
-    - _Metallic: 0
+    - _Metallic: 0.906
     - _Mode: 0
     - _OcclusionStrength: 1
     - _OutlineDepthBias: 0.5
@@ -124,7 +123,7 @@ Material:
     - _ShowOutline: 1
     - _ShowPattern: 0
     - _ShowSolid: 1
-    - _Smoothness: 0.5
+    - _Smoothness: 0.251
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
     - _SrcBlend: 1
@@ -134,8 +133,8 @@ Material:
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _BaseColor: {r: 0.7169812, g: 0.29423285, b: 0.56127995, a: 1}
+    - _Color: {r: 0.7169812, g: 0.29423282, b: 0.5612799, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _FillColor: {r: 0.3764706, g: 0.071932554, b: 0.05882353, a: 1}
     - _LineColor: {r: 0.5754717, g: 0, b: 0.06798663, a: 1}

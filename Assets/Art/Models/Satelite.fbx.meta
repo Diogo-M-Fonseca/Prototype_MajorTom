@@ -14,6 +14,11 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Material
     second: {fileID: 2100000, guid: 22efe5a38a9ea6842b684d2bc05911ae, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Outline
+    second: {fileID: 2100000, guid: 4699610e174231046ab2c3c847b16755, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

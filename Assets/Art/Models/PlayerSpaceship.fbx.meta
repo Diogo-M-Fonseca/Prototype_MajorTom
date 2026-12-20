@@ -3,7 +3,27 @@ guid: 79e324d3ffa4abf4b8a135a30cd78438
 ModelImporter:
   serializedVersion: 24200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GlowMaterial
+    second: {fileID: 2100000, guid: c68d7f804c0dd8648befb9b659944580, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Outline
+    second: {fileID: 2100000, guid: 15fd089bf883c9840a2c4352de6a9d3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShipMain
+    second: {fileID: 2100000, guid: a3e42f6475d14f44e86b993642413029, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WindShield
+    second: {fileID: 2100000, guid: 1647dadc97a716343b01e9c621834055, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

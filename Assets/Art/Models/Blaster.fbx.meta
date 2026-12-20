@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: GlowMaterial
+    second: {fileID: 2100000, guid: c68d7f804c0dd8648befb9b659944580, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Material
     second: {fileID: 2100000, guid: e332cc1b0a59c5244a5564ddfe2baf65, type: 2}
   - first:
@@ -14,6 +19,16 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: Material.001
     second: {fileID: 2100000, guid: 7737a7336f2851f41b9630e8abc3ec4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Outline
+    second: {fileID: 2100000, guid: 15fd089bf883c9840a2c4352de6a9d3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShipMain
+    second: {fileID: 2100000, guid: a3e42f6475d14f44e86b993642413029, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
