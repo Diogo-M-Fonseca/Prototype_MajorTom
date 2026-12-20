@@ -12,10 +12,6 @@ public class SatelliteRing : MonoBehaviour
     [SerializeField, Min(1f)] private float _speedMultiplier = 3f;
     [SerializeField, Min(0.1f)] private float _boostDuration = 4f;
 
-    [Header("Escudo")]
-    [SerializeField, Min(0f)] private float _shieldAmount = 50f;
-    [SerializeField, Min(0.1f)] private float _shieldDuration = 10f;
-
     [Header("Feedback")]
     [SerializeField] private AudioClip _passClip;
     [SerializeField] private ParticleSystem _passEffect;
@@ -49,24 +45,12 @@ public class SatelliteRing : MonoBehaviour
             return;
         }
 
-        PlayerShield shield = root.GetComponentInParent<PlayerShield>();
-
-        if (shield == null)
-        {
-            shield = root.GetComponentInChildren<PlayerShield>();
-        }
-
-        OnPlayerPassed(boost, shield, boost.transform.position);
+        OnPlayerPassed(boost, boost.transform.position);
     }
 
-    private void OnPlayerPassed(ShipBoost boost, PlayerShield shield, Vector3 position)
+    private void OnPlayerPassed(ShipBoost boost, Vector3 position)
     {
         boost.Activate(_speedMultiplier, _boostDuration);
-
-        if (shield != null && _shieldAmount > 0f)
-        {
-            shield.Activate(_shieldAmount, _shieldDuration);
-        }
 
         if (_passClip != null)
         {

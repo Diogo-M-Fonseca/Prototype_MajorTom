@@ -24,6 +24,8 @@ public class Asteroid : MonoBehaviour, IDamageable
     [Header("Feedback")]
     [SerializeField] private AudioClip _breakClip;
     [SerializeField] private ParticleSystem _breakEffect;
+    [Tooltip("Força da explosão para o screen shake do jogador (0 = sem abanão).")]
+    [SerializeField, Min(0f)] private float _explosionPower = 0.5f;
 
     private AsteroidField _field;
     private Rigidbody _body;
@@ -193,6 +195,9 @@ public class Asteroid : MonoBehaviour, IDamageable
 
     private void PlayFeedback(Vector3 center)
     {
+        if (_explosionPower > 0f)
+            ExplosionEvents.Raise(center, _explosionPower);
+
         AudioClip clip = BreakClip;
 
         if (clip != null)

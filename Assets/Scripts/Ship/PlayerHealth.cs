@@ -14,6 +14,11 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     public event Action<float, float> OnHealthChanged;
     public event Action OnDamaged;
+
+    /// <summary>
+    /// Golpe recebido, com o dano ANTES do escudo. Dispara mesmo que o escudo absorva tudo (usado no screen shake).
+    /// </summary>
+    public event Action<float> OnHit;
     public event Action OnDied;
 
     public float CurrentHealth => _currentHealth;
@@ -22,9 +27,6 @@ public class PlayerHealth : MonoBehaviour, IDamageable
 
     private void Awake()
     {
-        if (_shield == null)
-            _shield = GetComponent<PlayerShield>();
-
         if (_stats == null)
         {
             Debug.LogError($"{name}: falta o ShipStats.", this);
@@ -34,12 +36,23 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         _currentHealth = _stats.MaxHealth;
     }
 
+    /// <summary>
+    /// Chamado pelo PlayerShield ao aparecer (null quando desaparece).
+    /// </summary>
+    public void SetShield(PlayerShield shield)
+    {
+        _shield = shield;
+    }
+
     public void TakeDamage(float damage)
     {
         if (_invincible) return;
 
         if (_currentHealth <= 0f)
             return;
+
+        if (damage > 0f)
+            OnHit?.Invoke(damage);
 
         if (_shield != null)
             damage = _shield.Absorb(damage);

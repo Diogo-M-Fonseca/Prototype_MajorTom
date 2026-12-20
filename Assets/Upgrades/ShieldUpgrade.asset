@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa9db77111ef5be45a24666ec781e339, type: 3}
+  m_Name: ShieldUpgrade
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeData
+  _id: shield
+  _displayName: Escudo
+  _description: "Cria uma barra de escudo que absorve tiros e colis\xF5es e recarrega
+    depois de uns segundos sem levar dano."
+  _icon: {fileID: 0}
+  _color: {r: 0.25, g: 0.65, b: 1, a: 1}
+  _cost:
+    _money: 250
+    _resources: 100
+  _shape: {fileID: 11400000, guid: e330c58f80ca41146b5871b74974ba14, type: 2}
+  _effects:
+  - {fileID: 11400000, guid: 6b730fb79d2c9ca4fa101075bac29044, type: 2}

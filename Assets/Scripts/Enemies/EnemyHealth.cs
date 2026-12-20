@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 public class EnemyHealth : MonoBehaviour, IDamageable
 {
@@ -8,11 +7,13 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
     [Header("Score")]
     [SerializeField, Min(0)] private int _scoreValue = 10;
-    [FormerlySerializedAs("scoreManager")]
     [SerializeField] private ScoreManager _scoreManager;
 
+    [Header("Feedback")]
+    [Tooltip("Força da explosão ao morrer, para o screen shake do jogador (0 = sem abanão).")]
+    [SerializeField, Min(0f)] private float _explosionPower = 1f;
+
     [Header("Audio")]
-    [FormerlySerializedAs("deathClip")]
     [SerializeField] private AudioClip _deathClip;
 
     private float _currentHealth;
@@ -58,6 +59,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         OnDied?.Invoke();
 
+        if (_explosionPower > 0f)
+            ExplosionEvents.Raise(transform.position, _explosionPower);
+
         if (_scoreManager != null)
         {
             _scoreManager.AddScore(_scoreValue);
@@ -67,8 +71,6 @@ public class EnemyHealth : MonoBehaviour, IDamageable
         {
             AudioSource.PlayClipAtPoint(_deathClip, transform.position);
         }
-
-        ExplosionManager.Explode(gameObject);
 
         Destroy(gameObject);
     }
