@@ -77,10 +77,11 @@ MonoBehaviour:
   _scatterSpeed: 12
   _maxSpinSpeed: 90
   _resourceCount: {x: 1, y: 2}
-  _dropChance: 0.5
+  _dropChance: 1
   _resourceScatterSpeed: 6
   _breakClip: {fileID: 8300000, guid: 0819fe5f4bc821e4b88144fc760cbbca, type: 3}
   _breakEffect: {fileID: 0}
+  _explosionPower: 0.5
 --- !u!114 &6733826395755526415
 MonoBehaviour:
   m_ObjectHideFlags: 0

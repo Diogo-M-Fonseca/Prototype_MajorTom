@@ -50,10 +50,8 @@ MonoBehaviour:
   _innerRadius: 5.004037
   _oneShot: 0
   _cooldown: 5
-  _speedMultiplier: 10
-  _boostDuration: 4
-  _shieldAmount: 50
-  _shieldDuration: 10
+  _speedMultiplier: 3
+  _boostDuration: 2
   _passClip: {fileID: 0}
   _passEffect: {fileID: 0}
   _passed:

@@ -127,11 +127,11 @@ Material:
     - _OutlineZTest: 4
     - _Parallax: 0.005
     - _PassFilter: 0
-    - _PatternAngle: 130.2
-    - _PatternDensity: 17.9
-    - _PatternScroll: 0.5
+    - _PatternAngle: 59
+    - _PatternDensity: 20.8
+    - _PatternScroll: 0.32
     - _PatternSpace: 0
-    - _PatternThickness: 0.605
+    - _PatternThickness: 0.645
     - _PatternType: 0
     - _QueueOffset: 0
     - _ReceiveShadows: 1
