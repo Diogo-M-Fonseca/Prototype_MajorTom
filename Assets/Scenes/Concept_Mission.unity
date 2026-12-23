@@ -1723,6 +1723,10 @@ PrefabInstance:
       propertyPath: _projectilePool
       value: 
       objectReference: {fileID: 1076024386}
+    - target: {fileID: 4133265862874995515, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
+      propertyPath: _manualDelivery
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4250518174741037064, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}
       propertyPath: _fireAction
       value: 
@@ -8158,8 +8162,6 @@ GameObject:
   - component: {fileID: 1394200600}
   - component: {fileID: 1394200598}
   - component: {fileID: 1394200602}
-  - component: {fileID: 1394200604}
-  - component: {fileID: 1394200603}
   - component: {fileID: 1394200605}
   m_Layer: 8
   m_Name: SpaceStation
@@ -8227,39 +8229,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AimLockTarget
   _lockPoint: {fileID: 0}
   _showLead: 0
---- !u!114 &1394200603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1394200597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 186d63455f0312b4fb4ac6d70fd04f7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourcePlanetPrompt
-  _format: '[{0}] Entregar recursos  ({1}/{2})'
-  _screenOffset: {x: 0, y: 40}
-  _color: {r: 0.4, g: 1, b: 0.6, a: 1}
-  _showInfoWhenLocked: 1
-  _infoOffset: {x: 0, y: -90}
-  _infoColor: {r: 0.7, g: 0.9, b: 1, a: 1}
---- !u!114 &1394200604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1394200597}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9fadfd70d6e97a149b2a81c0a5f87d15, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResourcePlanet
-  _capacity: 10
-  _deliveryRadius: 3000
-  _delivered: 0
 --- !u!114 &1394200605
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9148,10 +9117,42 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: eb3492b2b2b52f942b251a21d8974dff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1526725832}
     - targetCorrespondingSourceObject: {fileID: 6404822118335648330, guid: eb3492b2b2b52f942b251a21d8974dff, type: 3}
       insertIndex: -1
       addedObject: {fileID: 309795701}
   m_SourcePrefab: {fileID: 100100000, guid: eb3492b2b2b52f942b251a21d8974dff, type: 3}
+--- !u!1 &1526725831 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: eb3492b2b2b52f942b251a21d8974dff, type: 3}
+  m_PrefabInstance: {fileID: 1526725830}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1526725832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1526725831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc5633583353925428ae5ba55c1af724, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpaceStationResourceRelay
+  _planet: {fileID: 0}
+  _collectPoint: {fileID: 0}
+  _axis: 1
+  _holeRadius: 20
+  _cooldown: 2
+  _maxPerPass: 0
+  _consumeIfNoPlanet: 1
+  _toSatelliteSpeed: 90
+  _toPlanetSpeed: 60
+  _toPlanetAcceleration: 120
+  _launchInterval: 0.08
+  _collectClip: {fileID: 0}
 --- !u!114 &1527942630 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1421385548236850798, guid: 0659de65450119048af1d1a3e0f1c4f9, type: 3}

@@ -4,14 +4,17 @@ using UnityEngine.InputSystem;
 public class ResourceDelivery : MonoBehaviour
 {
     [SerializeField] private ResourceCollector _collector;
+    [SerializeField] private InputActionReference _deliverAction;
     [SerializeField] private AudioClip _deliverClip;
+
+    [Header("Entrega")]
+    [Tooltip("Ligado: entrega com a tecla perto de um planeta. Desligado: só entregam as estações.")]
+    [SerializeField] private bool _manualDelivery = true;
 
     [Header("Voo ate ao planeta")]
     [SerializeField, Min(1f)] private float _flySpeed = 60f;
     [SerializeField, Min(1f)] private float _flyAcceleration = 120f;
     [SerializeField, Min(0f)] private float _launchInterval = 0.12f;
-
-    private InputAction _deliver;
 
     private readonly System.Collections.Generic.List<ResourcePickup> _launching = new();
 
@@ -20,9 +23,9 @@ public class ResourceDelivery : MonoBehaviour
     {
         get
         {
-            if (_deliver == null) return "?";
+            if (_deliverAction == null) return "?";
 
-            var bindings = _deliver.bindings;
+            var bindings = _deliverAction.action.bindings;
             for (int i = 0; i < bindings.Count; i++)
             {
                 if (bindings[i].path.Contains("<Keyboard>"))
@@ -31,7 +34,7 @@ public class ResourceDelivery : MonoBehaviour
                 }
             }
 
-            return _deliver.GetBindingDisplayString();
+            return _deliverAction.action.GetBindingDisplayString();
         }
     }
 
@@ -46,12 +49,13 @@ public class ResourceDelivery : MonoBehaviour
 
     private void OnEnable()
     {
-        _deliver = ProjectInput.Get("Player/Interact", this);
+        if (_deliverAction != null)
+            _deliverAction.action.Enable();
     }
 
     private void Update()
     {
-        NearbyPlanet = FindNearestPlanet();
+        NearbyPlanet = _manualDelivery ? FindNearestPlanet() : null;
 
         if (NearbyPlanet != null && _collector != null && _collector.Count > 0)
         {
@@ -64,7 +68,7 @@ public class ResourceDelivery : MonoBehaviour
 
     private bool WasPressed()
     {
-        return _deliver != null && _deliver.WasPressedThisFrame();
+        return _deliverAction != null && _deliverAction.action.WasPressedThisFrame();
     }
 
     private ResourcePlanet FindNearestPlanet()
@@ -113,5 +117,21 @@ public class ResourceDelivery : MonoBehaviour
             AudioSource.PlayClipAtPoint(_deliverClip, planet.transform.position);
 
         OnDelivered?.Invoke(planet, released);
+    }
+
+    /// <summary>
+    /// Usado pelo SpaceStationResourceRelay avisa que recursos foram entregues (planeta pode ser null).
+    /// </summary>
+    public void NotifyDelivered(ResourcePlanet planet, int count)
+    {
+        OnDelivered?.Invoke(planet, count);
+    }
+
+    /// <summary>
+    /// Usado pelo SpaceStationResourceRelay avisa que a entrega foi recusada.
+    /// </summary>
+    public void NotifyRejected(ResourcePlanet planet)
+    {
+        OnRejected?.Invoke(planet);
     }
 }
