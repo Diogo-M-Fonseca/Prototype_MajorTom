@@ -20,6 +20,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Ship_Upgrades.unity
     guid: 6681311fb86718949bdad2018f7c9ee5
+  - enabled: 1
+    path: Assets/Scenes/Mission_Map.unity
+    guid: 3bd4c8c015377f24e961ddb5055aa32a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
