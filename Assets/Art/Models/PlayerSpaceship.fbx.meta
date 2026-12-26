@@ -23,7 +23,7 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: WindShield
-    second: {fileID: 2100000, guid: 1647dadc97a716343b01e9c621834055, type: 2}
+    second: {fileID: 2100000, guid: a3e42f6475d14f44e86b993642413029, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
