@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: BlasterMain
+    second: {fileID: 2100000, guid: 6033f5d4fa23a48439776505527d5140, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: GlowMaterial
     second: {fileID: 2100000, guid: c68d7f804c0dd8648befb9b659944580, type: 2}
   - first:
