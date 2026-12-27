@@ -72,6 +72,9 @@ public class EnemyHealth : MonoBehaviour, IDamageable
             AudioSource.PlayClipAtPoint(_deathClip, transform.position);
         }
 
+        // Efeito visual da explosão (antes de destruir, porque usa o tamanho do modelo).
+        ExplosionManager.Explode(gameObject);
+
         Destroy(gameObject);
     }
 }

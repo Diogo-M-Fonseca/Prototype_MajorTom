@@ -78,6 +78,18 @@ public class PlayerHealth : MonoBehaviour, IDamageable
         if (_deathClip != null)
             AudioSource.PlayClipAtPoint(_deathClip, transform.position);
 
+        ExplosionManager.Explode(gameObject);
+        HideShip();
+
         OnDied?.Invoke();
+    }
+
+    /// <summary>
+    /// Esconde o modelo da nave para se ver a explosão no lugar dela.
+    /// </summary>
+    private void HideShip()
+    {
+        foreach (Renderer shipRenderer in GetComponentsInChildren<Renderer>())
+            shipRenderer.enabled = false;
     }
 }

@@ -26,4 +26,4 @@ MonoBehaviour:
   - _behaviour: {fileID: 11400000, guid: 7ceafd9157a83ba45a06075e4fd381cc, type: 2}
     _weight: 5
   _throttleMin: 0
-  _throttleMax: 1
+  _throttleMax: 0.4

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class AIGunTrigger : MonoBehaviour
@@ -12,6 +13,9 @@ public class AIGunTrigger : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float _rangeFraction = 0.95f;
 
     [Header("Dificuldade")]
+    [Tooltip("Graus que o cano pode rodar para acertar onde o alvo vai estar. Mais = acertam mais (0 = disparam só em frente).")]
+    [SerializeField, Range(0f, 45f)] private float _aimCorrection = 10f;
+
     [Tooltip("Tempo seguido a disparar antes de uma pausa (0 = dispara sempre que puder).")]
     [SerializeField, Min(0f)] private float _burstDuration = 1.5f;
 
@@ -28,6 +32,8 @@ public class AIGunTrigger : MonoBehaviour
     private float _timeInCone;
     private float _burstTimer;
     private bool _inPause;
+    private Vector3 _aimPoint;
+    private readonly Dictionary<Transform, Quaternion> _restRotations = new Dictionary<Transform, Quaternion>();
 
     private void Awake()
     {
@@ -45,10 +51,44 @@ public class AIGunTrigger : MonoBehaviour
         if (_weapons == null)
             return;
 
-        _weapons.SetFiring(ApplyDiscipline(ShouldFire(), Time.deltaTime));
+        bool wantsToFire = ShouldFire();
+        AimMuzzles(wantsToFire);
+        _weapons.SetFiring(ApplyDiscipline(wantsToFire, Time.deltaTime));
     }
 
-    // Reação e rajadas: o inimigo não abre fogo no instante em que a mira passa e faz pausas.
+    /// <summary>
+    /// Roda cada ponto de disparo para o ponto de mira, até ao limite de correção. Sem alvo, volta ao repouso.
+    /// </summary>
+    private void AimMuzzles(bool hasShot)
+    {
+        Transform ship = _agent != null ? _agent.transform : transform;
+
+        foreach (WeaponMount mount in _weapons.Mounts)
+        {
+            Transform muzzle = mount.FiringPoint;
+
+            // Se o ponto de disparo for a própria nave, rodá-lo rodava a nave inteira.
+            if (muzzle == ship)
+                continue;
+
+            if (!_restRotations.TryGetValue(muzzle, out Quaternion rest))
+            {
+                rest = muzzle.localRotation;
+                _restRotations.Add(muzzle, rest);
+            }
+
+            muzzle.localRotation = rest;
+
+            if (!hasShot)
+                continue;
+
+            Vector3 wanted = _aimPoint - muzzle.position;
+            Vector3 direction = Vector3.RotateTowards(muzzle.forward, wanted.normalized, _aimCorrection * Mathf.Deg2Rad, 0f);
+            muzzle.rotation = Quaternion.LookRotation(direction, ship.up);
+        }
+    }
+
+    // O inimigo não abre fogo no instante em que a mira passa e faz pausas.
     private bool ApplyDiscipline(bool wantsToFire, float dt)
     {
         if (!wantsToFire)
@@ -92,8 +132,16 @@ public class AIGunTrigger : MonoBehaviour
 
     private void OnDisable()
     {
-        if (_weapons != null)
-            _weapons.SetFiring(false);
+        if (_weapons == null)
+            return;
+
+        _weapons.SetFiring(false);
+
+        foreach (KeyValuePair<Transform, Quaternion> rest in _restRotations)
+        {
+            if (rest.Key != null)
+                rest.Key.localRotation = rest.Value;
+        }
     }
 
     private bool ShouldFire()
@@ -111,7 +159,7 @@ public class AIGunTrigger : MonoBehaviour
 
         Transform muzzle = _weapons.FiringPoint != null ? _weapons.FiringPoint : transform;
         Vector3 muzzlePos = muzzle.position;
-        Vector3 muzzleFwd = muzzle.forward;
+        Vector3 shipForward = _agent.transform.forward;
 
         Vector3 targetPos = target.position;
         Rigidbody targetRb = target.GetComponentInParent<Rigidbody>();
@@ -128,6 +176,8 @@ public class AIGunTrigger : MonoBehaviour
             aimPoint = intercept;
         }
 
+        _aimPoint = aimPoint;
+
         Vector3 toAim = aimPoint - muzzlePos;
         float distance = toAim.magnitude;
 
@@ -143,7 +193,7 @@ public class AIGunTrigger : MonoBehaviour
             return false;
         }
 
-        float angle = Vector3.Angle(muzzleFwd, toAim);
+        float angle = Vector3.Angle(shipForward, toAim);
         bool inCone = angle <= _coneAngle;
 
         if (_debug && Time.frameCount % 60 == 0)

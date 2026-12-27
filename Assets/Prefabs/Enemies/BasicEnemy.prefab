@@ -200,6 +200,7 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: 2f67e9d1b1a8c93479067ee3cc24ce01, type: 2}
   _scoreValue: 10
   _scoreManager: {fileID: 0}
+  _explosionPower: 1
   _deathClip: {fileID: 0}
 --- !u!135 &9072559946352936213
 SphereCollider:
@@ -256,7 +257,7 @@ MonoBehaviour:
   _coneAngle: 10
   _rangeFraction: 0.9
   _burstDuration: 1.5
-  _burstPause: 1
+  _burstPause: 0.5
   _reactionDelay: 0.35
   _debug: 0
 --- !u!114 &2250159113281988105
