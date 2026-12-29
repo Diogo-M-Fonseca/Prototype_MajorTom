@@ -12,6 +12,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: GlowPlane
+    second: {fileID: 2100000, guid: 77b9f5b075a427a4f8d1ae9d3f5ca1bc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Material
     second: {fileID: 2100000, guid: 22efe5a38a9ea6842b684d2bc05911ae, type: 2}
   - first:
