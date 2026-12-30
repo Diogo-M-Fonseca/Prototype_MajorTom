@@ -8,13 +8,13 @@ public class AttackTelegraph : MonoBehaviour
     [SerializeField] private WeaponSystem _weapons;
 
     [Header("Som")]
-    [Tooltip("Som de aviso tocado ao entrar no estado de aviso.")]
+    [Tooltip("Som de aviso tocado ao entrar no estado de aviso. Deve existir em todos os inimigos.")]
     [SerializeField] private AudioClip _warningClip;
 
     [Tooltip("Volume do som de aviso.")]
     [SerializeField, Range(0f, 1f)] private float _volume = 1f;
 
-    [Header("Brilho")]
+    [Header("Brilho (opcional)")]
     [Tooltip("Liga uma luz que pulsa nos pontos de disparo durante o aviso.")]
     [SerializeField] private bool _useGlow;
 
@@ -114,7 +114,7 @@ public class AttackTelegraph : MonoBehaviour
             return;
 
         if (_warningClip != null)
-            AudioSource.PlayClipAtPoint(_warningClip, transform.position, _volume);
+            GameAudio.PlayAt(_warningClip, transform.position, _volume);
 
         if (_useGlow && _weapons != null)
         {

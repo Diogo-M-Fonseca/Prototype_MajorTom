@@ -103,6 +103,10 @@ public class WeaponSystem : MonoBehaviour
 
     private void Awake()
     {
+        // Os tiros saem pelo canal de efeitos.
+        if (_audioSource != null && _audioSource.outputAudioMixerGroup == null)
+            _audioSource.outputAudioMixerGroup = GameAudio.SfxGroup;
+
         Rigidbody body = GetComponentInParent<Rigidbody>();
         _shipTransform = body != null ? body.transform : transform.root;
         _shipBody = body;

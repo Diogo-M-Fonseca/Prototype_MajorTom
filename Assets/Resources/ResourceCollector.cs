@@ -121,7 +121,7 @@ public class ResourceCollector : MonoBehaviour
             changed = true;
 
             if (_collectClip != null)
-                AudioSource.PlayClipAtPoint(_collectClip, pickup.transform.position);
+                GameAudio.PlayAt(_collectClip, pickup.transform.position);
         }
 
         if (changed)

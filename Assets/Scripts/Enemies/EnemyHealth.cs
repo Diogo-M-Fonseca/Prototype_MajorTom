@@ -69,7 +69,7 @@ public class EnemyHealth : MonoBehaviour, IDamageable
 
         if (_deathClip != null)
         {
-            AudioSource.PlayClipAtPoint(_deathClip, transform.position);
+            GameAudio.PlayAt(_deathClip, transform.position);
         }
 
         // Efeito visual da explosão (antes de destruir, porque usa o tamanho do modelo).

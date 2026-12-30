@@ -27,6 +27,10 @@ public class ShipEngineAudioSource : MonoBehaviour
         {
             _engineAudioSource = GetComponent<AudioSource>();
         }
+
+        // O motor sai pelo canal de efeitos.
+        if (_engineAudioSource != null && _engineAudioSource.outputAudioMixerGroup == null)
+            _engineAudioSource.outputAudioMixerGroup = GameAudio.SfxGroup;
     }
 
     private void Update()

@@ -114,7 +114,7 @@ public class ResourceDelivery : MonoBehaviour
         _launching.Clear();
 
         if (_deliverClip != null)
-            AudioSource.PlayClipAtPoint(_deliverClip, planet.transform.position);
+            GameAudio.PlayAt(_deliverClip, planet.transform.position);
 
         OnDelivered?.Invoke(planet, released);
     }

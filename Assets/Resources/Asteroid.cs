@@ -201,7 +201,7 @@ public class Asteroid : MonoBehaviour, IDamageable
         AudioClip clip = BreakClip;
 
         if (clip != null)
-            AudioSource.PlayClipAtPoint(clip, center);
+            GameAudio.PlayAt(clip, center);
 
         ParticleSystem effectPrefab = BreakEffect;
 

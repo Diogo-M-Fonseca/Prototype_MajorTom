@@ -157,7 +157,7 @@ public class SpaceStationResourceRelay : MonoBehaviour
             StartCoroutine(Relay(batch[i], planet, i * _launchInterval));
 
         if (_collectClip != null)
-            AudioSource.PlayClipAtPoint(_collectClip, CollectPoint.position);
+            GameAudio.PlayAt(_collectClip, CollectPoint.position);
 
         if (delivery != null)
             delivery.NotifyDelivered(planet, batch.Count);
@@ -179,7 +179,7 @@ public class SpaceStationResourceRelay : MonoBehaviour
             StartCoroutine(FlyAndConsume(batch[i], i * _launchInterval));
 
         if (_collectClip != null)
-            AudioSource.PlayClipAtPoint(_collectClip, CollectPoint.position);
+            GameAudio.PlayAt(_collectClip, CollectPoint.position);
 
         if (delivery != null)
             delivery.NotifyDelivered(null, batch.Count);

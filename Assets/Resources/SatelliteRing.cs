@@ -54,7 +54,7 @@ public class SatelliteRing : MonoBehaviour
 
         if (_passClip != null)
         {
-            AudioSource.PlayClipAtPoint(_passClip, position);
+            GameAudio.PlayAt(_passClip, position);
         }
 
         if (_passEffect != null)

@@ -82,7 +82,7 @@ public class Projectile : MonoBehaviour
         {
             if (_hitClip != null)
             {
-                AudioSource.PlayClipAtPoint(_hitClip, hit.point);
+                GameAudio.PlayAt(_hitClip, hit.point);
             }
 
             damageable.TakeDamage(_damage);

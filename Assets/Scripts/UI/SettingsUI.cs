@@ -8,6 +8,10 @@ public class SettingsUI : MonoBehaviour
     [Header("UI Elements")]
     [SerializeField] private GameObject _settingsPanel;
     [SerializeField] private Slider _volumeSlider;
+    [Tooltip("Volume da música.")]
+    [SerializeField] private Slider _musicSlider;
+    [Tooltip("Volume dos efeitos.")]
+    [SerializeField] private Slider _sfxSlider;
     [SerializeField] private Slider _sensitivitySlider;
 
     [Header("Buttons")]
@@ -15,7 +19,7 @@ public class SettingsUI : MonoBehaviour
     [SerializeField] private Button _mainMenuButton;
 
     [Header("Configurações do Menu")]
-    [Tooltip("Se for verdade, o jogo pausa quando as settings abrem (usar no jogo). Desligar no Main Menu.")]
+    [Tooltip("Se for verdade, o jogo pausa quando as settings abrem. Desligar no Main Menu.")]
     [SerializeField] private bool _isPauseMenu = true;
 
     [SerializeField] private string _mainMenuSceneName = "MainMenu";
@@ -52,6 +56,18 @@ public class SettingsUI : MonoBehaviour
         {
             _volumeSlider.value = GameSettings.Volume;
             _volumeSlider.onValueChanged.AddListener(OnVolumeChanged);
+        }
+
+        if (_musicSlider != null)
+        {
+            _musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
+            _musicSlider.onValueChanged.AddListener(value => GameSettings.MusicVolume = value);
+        }
+
+        if (_sfxSlider != null)
+        {
+            _sfxSlider.SetValueWithoutNotify(GameSettings.SfxVolume);
+            _sfxSlider.onValueChanged.AddListener(value => GameSettings.SfxVolume = value);
         }
 
         if (_sensitivitySlider != null)

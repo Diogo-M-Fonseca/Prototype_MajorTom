@@ -76,7 +76,7 @@ public class PlayerHealth : MonoBehaviour, IDamageable
     private void Die()
     {
         if (_deathClip != null)
-            AudioSource.PlayClipAtPoint(_deathClip, transform.position);
+            GameAudio.PlayAt(_deathClip, transform.position);
 
         ExplosionManager.Explode(gameObject);
         HideShip();
