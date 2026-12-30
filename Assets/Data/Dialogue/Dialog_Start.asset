@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fc1b99c24cce0a49ae9f44b49af4e64, type: 3}
+  m_Name: Dialog_Start
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueData
+  _blocksPlayer: 1
+  _lines:
+  - _side: 1
+    _speaker: Player
+    _text: Systems online. Awaiting mission parameters.
+    _portrait: {fileID: 0}
+  - _side: 0
+    _speaker: Ally
+    _text: About time you showed up. Let's move.
+    _portrait: {fileID: 0}
+  - _side: 0
+    _speaker: Ally
+    _text: 'First things first. See that asteroid field? Head over there and start
+      mining. '
+    _portrait: {fileID: 0}
+  - _side: 1
+    _speaker: Player
+    _text: Mining?...
+    _portrait: {fileID: 0}
+  - _side: 0
+    _speaker: Ally
+    _text: As a official memeber of A.I.D. your job is to AID the planets under our
+      jurisdiction, sometimes that includes mining yes.
+    _portrait: {fileID: 0}
+  - _side: 1
+    _speaker: Player
+    _text: On it!
+    _portrait: {fileID: 0}

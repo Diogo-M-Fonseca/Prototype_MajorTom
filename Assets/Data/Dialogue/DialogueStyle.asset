@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbd2a747598e50e41bebab5a81004962, type: 3}
+  m_Name: DialogueStyle
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueStyle
+  _background: {fileID: 21300000, guid: 402cc96230d0b7a4cbd329415ba264ab, type: 3}
+  _playerFrame: {fileID: 21300000, guid: 25b9784dea1086c4481a776dac4d55bd, type: 3}
+  _allyFrame: {fileID: 21300000, guid: 0c87b04d878dbfb4c945e589aebbade5, type: 3}
+  _enemyFrame: {fileID: 21300000, guid: 90c96cee4be7b9047bd60a41ae7606e9, type: 3}

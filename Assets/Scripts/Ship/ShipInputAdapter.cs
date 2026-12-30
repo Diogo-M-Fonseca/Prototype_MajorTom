@@ -35,6 +35,13 @@ public class ShipInputAdapter : MonoBehaviour
             return;
         }
 
+        // Em pausa o rato não pode acumular rotação para quando o jogo retomar.
+        if (LevelManager.Instance != null && LevelManager.Instance.IsPaused)
+        {
+            if (_ship != null) _ship.SetInput(0f, 0f);
+            return;
+        }
+
         if (LevelManager.Instance != null && LevelManager.Instance.HasEnded)
         {
             if (_ship != null) _ship.SetInput(0f, 0f);

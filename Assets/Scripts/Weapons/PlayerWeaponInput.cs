@@ -36,6 +36,13 @@ public class PlayerWeaponInput : MonoBehaviour
         if (_weapons == null)
             return;
 
+        // Em pausa o clique não dispara.
+        if (LevelManager.Instance != null && LevelManager.Instance.IsPaused)
+        {
+            _weapons.SetFiring(false);
+            return;
+        }
+
         bool primary = _attack != null && _attack.IsPressed();
         bool secondary = _attackSecondary != null && _attackSecondary.IsPressed();
 
